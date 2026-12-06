@@ -6,6 +6,7 @@ import { createHttpPort } from '@/comfy/http-port';
 import { preloadLazyParts } from '@/components/ui/lazy-part';
 import { RenderProbe } from '@/components/ui/render-probe';
 import { activeLocale, initLocale } from '@/i18n';
+import { whenShown } from '@/lib/host';
 import { installTrustedTypes } from '@/lib/trusted-types';
 import { createBrowserEmbeddingPort } from '@/llm/browser-embedding';
 import { createGatewayHost } from '@/llm/gateway-host';
@@ -65,6 +66,7 @@ async function restoreDefinitions(): Promise<void> {
 }
 
 async function start(root: HTMLElement): Promise<void> {
+  await whenShown();
   const presetsLoaded = usePresetsStore.getState().load();
   await Promise.all([
     initLocale(),

@@ -27,4 +27,15 @@ describe('欄の写し', () => {
   it('送りのバーが無ければ、欄の余白のまま', () => {
     expect(createTextMirror(fieldSized(200, 198)).style.paddingRight).toBe('4px');
   });
+
+  it('欄の列の倍率を写しにも掛け、置く位置は倍率で割る', () => {
+    const field = fieldSized(200, 198);
+    Object.defineProperty(field, 'currentCSSZoom', { value: 1.5 });
+    field.getBoundingClientRect = () => new DOMRect(300, 90, 300, 60);
+
+    const mirror = createTextMirror(field);
+    expect(mirror.style.zoom).toBe('1.5');
+    expect(mirror.style.left).toBe('200px');
+    expect(mirror.style.top).toBe('60px');
+  });
 });

@@ -45,13 +45,18 @@ describe('モデルの情報（下に置いたとき）', () => {
     expect(screen.queryByRole('heading', { name: 'ss_tag_frequency' })).toBeNull();
   });
 
-  it('name・type・base model は 1 つの行に横に並べる', () => {
+  it('name・type・base model は縦に並べ、それぞれ名前の右に値を出す（入り切らなければ折り返す）', () => {
     render(<ModelInfoPanel item={item()} folder="loras" onClose={vi.fn()} />);
 
-    const line = screen.getByText('name').parentElement?.parentElement?.parentElement;
-    expect(line?.className).toContain('flex-wrap');
-    expect(line?.children).toHaveLength(3);
-    expect(line?.textContent).not.toContain('ss_tag_frequency');
+    for (const label of ['name', 'type']) {
+      const line = screen.getByText(label).parentElement?.parentElement;
+      expect(line?.className).toContain('flex-wrap');
+      expect(line?.children).toHaveLength(2);
+    }
+    const name = screen.getByText('name').parentElement?.parentElement;
+    const type = screen.getByText('type').parentElement?.parentElement;
+    expect(name?.parentElement).toBe(type?.parentElement);
+    expect(name?.parentElement?.className).toContain('space-y-1');
   });
 
   it('Lora の段は JSON・txt・model data の順', () => {

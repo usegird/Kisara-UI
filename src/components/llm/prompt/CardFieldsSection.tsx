@@ -176,7 +176,7 @@ function BookField({
         <BookRow
           key={book.id}
           book={book}
-          name={book.name || (chat.preset?.name ?? '')}
+          name={book.name || (chat.presetName ?? '')}
           onEnable={(enabled) => change(book.id, { off: enabled ? undefined : true })}
           onEdit={() => setEditing(book.id)}
         />
@@ -194,7 +194,7 @@ function BookField({
           key={edited.id}
           dictionary={{
             ...lorebookDictionary(edited),
-            name: edited.name || (chat.preset?.name ?? ''),
+            name: edited.name || (chat.presetName ?? ''),
           }}
           onSave={({ name, entries, scanDepth }) => change(edited.id, { name, entries, scanDepth })}
           onRemove={() => write(books.filter((book) => book.id !== edited.id))}

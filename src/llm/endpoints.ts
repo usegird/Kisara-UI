@@ -1,3 +1,4 @@
+import { isLoopbackHost } from '@/lib/remote-host';
 import { parseHttpBaseUrl } from '@/lib/web-url';
 
 export function normalizeLlmBaseUrl(baseUrl: string): string | null {
@@ -21,10 +22,8 @@ export function propsUrl(base: string): string {
   return `${base.replace(/\/v1$/, '')}/props`;
 }
 
-const LOOPBACK = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/i;
-
 export function isMixedContent(target: string, pageProtocol: string | null): boolean {
   if (pageProtocol !== 'https:') return false;
   const url = new URL(target);
-  return url.protocol === 'http:' && !LOOPBACK.test(url.hostname);
+  return url.protocol === 'http:' && !isLoopbackHost(url.hostname);
 }

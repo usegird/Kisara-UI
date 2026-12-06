@@ -187,6 +187,11 @@ function buildInputs(
       setOwn(inputs, input.name, widgets.byInput.get(input.name));
       continue;
     }
+    if (input.autogrow) {
+      const prefix = `${input.name}.`;
+      const linked = [...entry.sources.keys()].filter((name) => name.startsWith(prefix)).length;
+      if (!input.required || linked >= input.autogrow.min) continue;
+    }
     if (input.required && widgets.ok) {
       diagnostics.push({
         code: 'missing-input',

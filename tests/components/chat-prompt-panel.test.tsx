@@ -104,7 +104,7 @@ describe('ChatPromptPanel の開いている項目', () => {
     const items = base.prompt.items.map((item, at) =>
       at === 0 ? { ...item, content: 'X' } : item,
     );
-    setChat({ ...base, prompt: { ...base.prompt, items }, preset: { id: 'p1', name: 'カード' } });
+    setChat({ ...base, prompt: { ...base.prompt, items }, presetName: 'カード' });
     const { container } = render(<ChatPromptPanel chatId="c1" />);
     expect(container.querySelectorAll('button[aria-expanded="true"]').length).toBe(0);
     act(() => useChatSidePanelStore.getState().requestExpand('c1'));

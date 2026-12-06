@@ -125,6 +125,10 @@ export function parseUnitLink(raw: unknown): UnitLink | null {
   return { id: raw.id, name: typeof raw.name === 'string' ? raw.name : '' };
 }
 
+export function parsePresetName(raw: unknown): string | null {
+  return typeof raw === 'string' && raw.length > 0 ? raw : null;
+}
+
 export function compositionOf(raw: Record<string, unknown>): PromptComposition {
   return parseComposition(raw.prompt) ?? defaultComposition();
 }

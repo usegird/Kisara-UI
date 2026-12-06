@@ -5,7 +5,7 @@ import type { NodeDefinitionMap, NodeId, Workflow } from '@/graph/types';
 import { stablePartition } from '@/lib/stable-partition';
 import { readTabList } from '@/lib/tab-id';
 import { createTabsChatSlice } from '@/store/slices/tabs-chat';
-import { newSession, nextId, PAST_SESSIONS_KEY } from '@/store/slices/tabs-kit';
+import { newSession, newStateKey, nextId, PAST_SESSIONS_KEY } from '@/store/slices/tabs-kit';
 import { createTabsSessionSlice } from '@/store/slices/tabs-sessions';
 import { createTabsSwitchSlice } from '@/store/slices/tabs-switch';
 import type { AppValues } from '@/store/use-app-values-store';
@@ -14,12 +14,12 @@ import { useSettingsStore } from '@/store/use-settings-store';
 
 export {
   EMPTY_SNAPSHOT,
-  holdsSession,
+  holdsState,
   lineageOf,
   nextActiveId,
   PAST_SESSIONS_KEY,
-  SESSION_LOCK_PREFIX,
-  whenSessionsClaimed,
+  STATE_LOCK_PREFIX,
+  whenStatesClaimed,
 } from '@/store/slices/tabs-kit';
 
 export type TabKind = 'workflow' | 'image' | 'chat';
@@ -42,6 +42,7 @@ export interface Tab {
   readonly id: string;
   readonly kind: TabKind;
   readonly runSession?: string | undefined;
+  readonly stateKey?: string | undefined;
   readonly origin?: string | undefined;
   readonly chatId?: string | undefined;
   readonly chatComfyUrl?: string | undefined;
@@ -78,7 +79,7 @@ export interface TabsState {
     snapshots: Readonly<Record<string, TabSnapshot>>,
   ) => void;
   readonly adopt: (
-    entries: readonly { readonly session: string; readonly snapshot: TabSnapshot }[],
+    entries: readonly { readonly stateKey: string; readonly snapshot: TabSnapshot }[],
   ) => Promise<string[]>;
   readonly pastSessions: readonly string[];
   readonly renewSession: (id: string) => void;
@@ -96,7 +97,7 @@ export interface TabLabel {
 const firstId = nextId();
 
 export const useTabsStore = create<TabsState>()((...store) => ({
-  tabs: [{ id: firstId, kind: 'workflow', runSession: newSession() }],
+  tabs: [{ id: firstId, kind: 'workflow', runSession: newSession(), stateKey: newStateKey() }],
   activeId: firstId,
   snapshots: {},
   pastSessions: readTabList(PAST_SESSIONS_KEY),

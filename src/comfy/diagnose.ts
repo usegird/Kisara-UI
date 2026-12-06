@@ -1,5 +1,5 @@
 import type { Reachability } from '@/comfy/health';
-import { isPrivateHost } from '@/lib/remote-host';
+import { isLoopbackHost, isPrivateHost } from '@/lib/remote-host';
 import type { ConnectionDiagnosis, RequestFailure } from '@/port/connection';
 
 export interface PageContext {
@@ -22,6 +22,12 @@ function targetProtocol(targetUrl: string): string | null {
   } catch {
     return null;
   }
+}
+
+function isBlockedAsMixedContent(targetUrl: string, page: PageContext): boolean {
+  if (page.protocol !== 'https:' || targetProtocol(targetUrl) !== 'http:') return false;
+  const hostname = targetHostname(targetUrl);
+  return hostname === null || !isLoopbackHost(hostname);
 }
 
 export function diagnoseFailure(
@@ -51,10 +57,9 @@ export function diagnoseFailure(
     return { ...base, code: 'offline' };
   }
 
-  const protocol = targetProtocol(targetUrl);
   const hostname = targetHostname(targetUrl);
 
-  if (page.protocol === 'https:' && protocol === 'http:') {
+  if (isBlockedAsMixedContent(targetUrl, page)) {
     return { ...base, code: 'mixed-content' };
   }
 

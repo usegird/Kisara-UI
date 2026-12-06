@@ -1,4 +1,3 @@
-import { TextCursor } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 
@@ -6,6 +5,10 @@ import { caretRectOf } from '@/lib/caret-rect';
 import { INSERT_CARET_MARK } from '@/lib/text-drag-session';
 
 const MIN_SIZE = 14;
+
+const OVERHANG = 1;
+
+const BAR_WIDTH = 3;
 
 const EDGE_SLACK = 1;
 
@@ -58,11 +61,14 @@ export function InsertCaretMarker({
     <span
       aria-hidden
       {...{ [INSERT_CARET_MARK]: '' }}
-      className="text-success pointer-events-none fixed z-40"
-      style={{ left: spot.left - spot.height / 2, top: spot.top }}
-    >
-      <TextCursor style={{ width: spot.height, height: spot.height }} strokeWidth={2.5} />
-    </span>,
+      className="bg-success pointer-events-none fixed z-40"
+      style={{
+        left: spot.left - BAR_WIDTH / 2,
+        top: spot.top - OVERHANG,
+        width: BAR_WIDTH,
+        height: spot.height + OVERHANG * 2,
+      }}
+    />,
     field.ownerDocument.body,
   );
 }

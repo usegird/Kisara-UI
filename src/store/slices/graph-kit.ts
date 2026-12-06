@@ -1,6 +1,7 @@
 import type { StoreApi } from 'zustand';
 
 import { dropLinkedAppInputs } from '@/graph/app-inputs';
+import { withAutogrowSlots } from '@/graph/autogrow';
 import { withMatchedTypes } from '@/graph/match-types';
 import { unpinMoved } from '@/graph/node-flags';
 import { settleLayout } from '@/graph/order';
@@ -42,7 +43,8 @@ export function createGraphKit(
     const before = get().workflow;
     const after = patch.workflow;
     if (before && after && after !== before) {
-      const matched = withMatchedTypes(after, useDefinitionsStore.getState().definitions);
+      const definitions = useDefinitionsStore.getState().definitions;
+      const matched = withMatchedTypes(withAutogrowSlots(after, definitions), definitions);
       rawSet({ ...patch, workflow: unpinMoved(before, matched) });
       return;
     }

@@ -8,7 +8,7 @@ import { isRecord, isUnknownArray } from '@/lib/guards';
 import { hostKeyOf } from '@/lib/remote-host';
 import { withAppStore } from '@/store/persist/app-db';
 
-const RECORD_VERSION = 7;
+const RECORD_VERSION = 8;
 
 export const definitionsKey = hostKeyOf;
 
@@ -59,6 +59,7 @@ function parseInput(raw: unknown): InputDefinition | null {
     config: isRecord(raw.config) ? raw.config : {},
     ...branchesOf(raw.branches),
     ...matchTypeOf(raw.matchType),
+    ...autogrowOf(raw.autogrow),
   };
 }
 
@@ -188,4 +189,24 @@ export function createMemoryCache(): DefinitionCache {
 
 function matchTypeOf(raw: unknown): { readonly matchType?: string } {
   return typeof raw === 'string' ? { matchType: raw } : {};
+}
+
+function autogrowOf(raw: unknown): Pick<InputDefinition, 'autogrow'> {
+  if (!isRecord(raw) || typeof raw.min !== 'number' || typeof raw.max !== 'number') return {};
+  const inputs = (isUnknownArray(raw.inputs) ? raw.inputs : []).flatMap((input) => {
+    const parsed = parseInput(input);
+    return parsed ? [parsed] : [];
+  });
+  const names = isUnknownArray(raw.names)
+    ? raw.names.filter((entry): entry is string => typeof entry === 'string')
+    : undefined;
+  return {
+    autogrow: {
+      inputs,
+      ...(names === undefined ? {} : { names }),
+      ...(typeof raw.prefix === 'string' ? { prefix: raw.prefix } : {}),
+      min: raw.min,
+      max: raw.max,
+    },
+  };
 }

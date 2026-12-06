@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { t } from '@/i18n';
 import { safeStorage } from '@/lib/safe-storage';
 
-export const DEMO_INTRO_KEY = 'kisara.demo.introDismissed';
+export const DEMO_INTRO_KEY = 'kisaraui.demo.introDismissed';
 
 const storage = safeStorage();
 

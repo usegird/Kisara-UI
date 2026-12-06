@@ -158,6 +158,15 @@ export interface InputDefinition {
   readonly config: Readonly<Record<string, unknown>>;
   readonly branches?: readonly InputBranch[];
   readonly matchType?: string;
+  readonly autogrow?: AutogrowSpec;
+}
+
+export interface AutogrowSpec {
+  readonly inputs: readonly InputDefinition[];
+  readonly names?: readonly string[];
+  readonly prefix?: string;
+  readonly min: number;
+  readonly max: number;
 }
 
 export interface InputBranch {

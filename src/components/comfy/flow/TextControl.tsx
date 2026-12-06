@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 
+import { BraceBars } from '@/components/comfy/flow/BraceBars';
 import { TagCompleteList } from '@/components/comfy/flow/TagCompleteList';
 import { widgetControl, type WidgetAppearance } from '@/components/comfy/flow/widget-style';
 import type { Commit } from '@/components/comfy/flow/WidgetControl';
@@ -44,33 +45,33 @@ export function TextControl({
   const tagComplete = useTagComplete(row.multiline);
 
   if (row.multiline) {
+    const look = { appearance, multiline: true, dirty: draft !== formatEditValue(current) };
     return (
       <>
-        <textarea
-          className={widgetControl({
-            appearance,
-            multiline: true,
-            dirty: draft !== formatEditValue(current),
-          })}
-          style={height === undefined ? undefined : { height }}
-          rows={4}
-          value={draft}
-          placeholder={placeholder}
-          aria-label={row.label}
-          {...tagComplete.field}
-          onChange={(event) => onDraft(event.target.value)}
-          onBlur={() => {
-            tagComplete.field.onBlur();
-            commitIfChanged(row, current, draft, onCommit);
-          }}
-          onKeyDown={(event) => {
-            if (adjustWeightByKey(event)) return;
-            if (tagComplete.onKeyDown(event)) return;
-            if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') return;
-            event.preventDefault();
-            commitIfChanged(row, current, draft, onCommit);
-          }}
-        />
+        <div className="relative grid">
+          <textarea
+            className={widgetControl(look)}
+            style={height === undefined ? undefined : { height }}
+            rows={4}
+            value={draft}
+            placeholder={placeholder}
+            aria-label={row.label}
+            {...tagComplete.field}
+            onChange={(event) => onDraft(event.target.value)}
+            onBlur={() => {
+              tagComplete.field.onBlur();
+              commitIfChanged(row, current, draft, onCommit);
+            }}
+            onKeyDown={(event) => {
+              if (adjustWeightByKey(event)) return;
+              if (tagComplete.onKeyDown(event)) return;
+              if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 's') return;
+              event.preventDefault();
+              commitIfChanged(row, current, draft, onCommit);
+            }}
+          />
+          <BraceBars text={draft} fieldClassName={widgetControl(look)} appearance={appearance} />
+        </div>
         <TagCompleteList complete={tagComplete} />
       </>
     );

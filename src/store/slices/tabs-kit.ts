@@ -14,7 +14,7 @@ export const PAST_SESSIONS_KEY = 'kisaraui.session.past';
 
 const PAST_SESSION_LIMIT = 50;
 
-export const SESSION_LOCK_PREFIX = 'kisaraui.session:';
+export const STATE_LOCK_PREFIX = 'kisaraui.state:';
 
 const TAB_ID_PREFIX = 'tab-';
 
@@ -35,28 +35,32 @@ interface TabsStoreAccess {
 
 let counter = 0;
 
-let sessionsClaimed: Promise<void> = Promise.resolve();
+let statesClaimed: Promise<void> = Promise.resolve();
 
-const heldSessions = new Set<string>();
+const heldStates = new Set<string>();
 
-export function whenSessionsClaimed(): Promise<void> {
-  return sessionsClaimed;
+export function whenStatesClaimed(): Promise<void> {
+  return statesClaimed;
 }
 
-export function holdsSession(session: string): boolean {
-  return heldSessions.has(session);
+export function holdsState(stateKey: string): boolean {
+  return heldStates.has(stateKey);
 }
 
 export function newSession(): string {
-  const session = newShortId();
-  heldSessions.add(session);
-  void hold(sessionLock(session));
-  return session;
+  return newShortId();
 }
 
-export async function claimSession(session: string): Promise<boolean> {
-  if (!(await hold(sessionLock(session)))) return false;
-  heldSessions.add(session);
+export function newStateKey(): string {
+  const stateKey = newShortId();
+  heldStates.add(stateKey);
+  void hold(stateLock(stateKey));
+  return stateKey;
+}
+
+export async function claimState(stateKey: string): Promise<boolean> {
+  if (!(await hold(stateLock(stateKey)))) return false;
+  heldStates.add(stateKey);
   return true;
 }
 
@@ -79,8 +83,8 @@ export function advanceCounter(tabs: readonly Tab[]): void {
   }
 }
 
-export function startClaimingSessions(store: TabsStoreAccess): void {
-  sessionsClaimed = claimSessions(store);
+export function startClaimingStates(store: TabsStoreAccess): void {
+  statesClaimed = claimStates(store);
 }
 
 export function nextActiveId(
@@ -98,7 +102,7 @@ export function nextActiveId(
 }
 
 export function lineageOf(tab: Tab): string | undefined {
-  return tab.origin ?? tab.runSession;
+  return tab.origin ?? tab.stateKey;
 }
 
 export function tabPlace(place: ChatPlace): Pick<Tab, 'chatComfyUrl' | 'chatBoth'> {
@@ -155,31 +159,34 @@ export function forgetClosed(snapshots: Readonly<Record<string, TabSnapshot>>): 
 }
 
 function newTabOf(id: string, kind: TabKind, chatId: string | undefined): Tab {
-  if (kind === 'workflow') return { id, kind, runSession: newSession() };
+  if (kind === 'workflow') return { id, kind, runSession: newSession(), stateKey: newStateKey() };
   if (kind === 'chat') return { id, kind, chatId };
   return { id, kind };
 }
 
-async function claimSessions(store: TabsStoreAccess): Promise<void> {
+async function claimStates(store: TabsStoreAccess): Promise<void> {
   for (const tab of store.get().tabs) {
-    const session = tab.runSession;
-    if (session === undefined || heldSessions.has(session)) continue;
-    if (await hold(sessionLock(session))) {
-      heldSessions.add(session);
+    const stateKey = tab.stateKey;
+    if (stateKey === undefined || heldStates.has(stateKey)) continue;
+    if (await hold(stateLock(stateKey))) {
+      heldStates.add(stateKey);
       continue;
     }
     store.set({
-      tabs: store
-        .get()
-        .tabs.map((item) =>
-          item.id === tab.id
-            ? { ...item, runSession: newSession(), origin: lineageOf(item) }
-            : item,
-        ),
+      tabs: store.get().tabs.map((item) =>
+        item.id === tab.id
+          ? {
+              ...item,
+              stateKey: newStateKey(),
+              runSession: newSession(),
+              origin: lineageOf(item),
+            }
+          : item,
+      ),
     });
   }
 }
 
-function sessionLock(session: string): string {
-  return `${SESSION_LOCK_PREFIX}${session}`;
+function stateLock(stateKey: string): string {
+  return `${STATE_LOCK_PREFIX}${stateKey}`;
 }

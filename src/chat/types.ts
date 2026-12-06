@@ -196,7 +196,7 @@ export interface ChatExpressionChoice {
 export interface Chat {
   readonly name: string;
   readonly prompt: PromptComposition;
-  readonly preset: UnitLink | null;
+  readonly presetName: string | null;
   readonly character: CharacterFields | null;
   readonly persona: Persona | null;
   readonly messages: readonly ChatMessage[];
@@ -272,7 +272,7 @@ export function defaultComposition(): PromptComposition {
 export const EMPTY_CHAT: Chat = {
   name: '',
   prompt: defaultComposition(),
-  preset: null,
+  presetName: null,
   character: null,
   persona: null,
   messages: [],

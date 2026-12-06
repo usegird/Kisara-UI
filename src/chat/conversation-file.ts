@@ -98,7 +98,7 @@ export function toConversation(id: string, chat: Chat): Record<string, unknown> 
     kisara: {
       version: CONVERSATION_KISARA_VERSION,
       prompt: chat.prompt,
-      ...(chat.preset === null ? {} : { preset: chat.preset }),
+      ...(chat.presetName === null ? {} : { presetName: chat.presetName }),
       ...(chat.character === null ? {} : { character: chat.character }),
       ...(chat.persona === null ? {} : { persona: chat.persona }),
       ...(chat.summary === undefined ? {} : { summary: chat.summary }),

@@ -6,8 +6,8 @@ import { lineageOf, useTabsStore, type Tab } from '@/store/use-tabs-store';
 
 export const EDIT_KEY_PREFIX = 'edit:';
 
-export function editKey(session: string): string {
-  return `${EDIT_KEY_PREFIX}${session}`;
+export function editKey(stateKey: string): string {
+  return `${EDIT_KEY_PREFIX}${stateKey}`;
 }
 
 interface EditMark {
@@ -30,11 +30,11 @@ interface EditWatch {
   readonly check: () => Promise<void>;
 }
 
-type HeldSessions = () => Promise<ReadonlySet<string> | null>;
+type HeldStates = () => Promise<ReadonlySet<string> | null>;
 
 export function createEditWatch(
   store: SessionStore,
-  held: HeldSessions,
+  held: HeldStates,
   now: () => number = Date.now,
 ): EditWatch {
   const since = now();
@@ -42,22 +42,20 @@ export function createEditWatch(
 
   const mark = async (tab: Tab, name: string): Promise<void> => {
     const lineage = lineageOf(tab);
-    if (lineage === undefined || tab.runSession === undefined) return;
+    if (lineage === undefined || tab.stateKey === undefined) return;
     const value: EditMark = {
       lineage,
       writer: useSettingsStore.getState().clientId,
       name,
       savedAt: now(),
     };
-    await store.put(editKey(tab.runSession), value);
+    await store.put(editKey(tab.stateKey), value);
   };
 
   const check = async (): Promise<void> => {
     const clientId = useSettingsStore.getState().clientId;
     const tabs = useTabsStore.getState().tabs;
-    const mine = new Set(
-      tabs.flatMap((tab) => (tab.runSession === undefined ? [] : [tab.runSession])),
-    );
+    const mine = new Set(tabs.flatMap((tab) => (tab.stateKey === undefined ? [] : [tab.stateKey])));
     const notices: SaveNotice[] = [];
 
     for (const key of await store.keys()) {

@@ -27,6 +27,8 @@ const MENU_ITEM_CLASS = `data-highlighted:bg-accent data-highlighted:text-accent
   cursor-default items-center gap-1.5 rounded px-2 py-1 outline-none select-none
   data-disabled:opacity-50`;
 
+const MENU_COLLISION = { side: 'flip', align: 'shift', fallbackAxisSide: 'none' } as const;
+
 export interface ControlPanelProps {
   readonly connected: boolean;
   readonly handle?: React.ReactNode;
@@ -52,24 +54,24 @@ export function ControlPanel({ connected, handle }: ControlPanelProps): React.Re
   const activeTabId = useTabsStore((state) => state.activeId);
   const repeating = useRepeatStore((state) => state.jobs.some((job) => job.tabId === activeTabId));
   const stopRepeat = useRepeatStore((state) => state.stop);
-  const runGroup = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   const blocked = blockedReason(hasWorkflow, connected, busy);
   const runBlocked = connected ? blocked : null;
   const label = runLabelOf(connected, running);
 
   return (
-    <div className="bg-card flex items-center gap-1.5 rounded-md border p-1.5 text-2xs shadow-lg">
+    <div
+      ref={panel}
+      className="bg-card flex items-center gap-1.5 rounded-md border p-1.5 text-2xs shadow-lg"
+    >
       {handle}
 
-      <div
-        ref={runGroup}
-        className="flex items-stretch rounded-md has-[button:disabled]:opacity-50"
-      >
+      <div className="flex items-stretch rounded-md">
         <button
           type="button"
           className="hover:bg-accent inline-flex items-center justify-center gap-1.5 whitespace-nowrap
-            rounded-l-md py-1 pr-1.5 pl-2"
+            rounded-l-md py-1 pr-1.5 pl-2 disabled:opacity-50"
           disabled={runBlocked !== null}
           title={
             connected
@@ -99,7 +101,7 @@ export function ControlPanel({ connected, handle }: ControlPanelProps): React.Re
         <Menu.Root>
           <Menu.Trigger
             className="border-border hover:bg-accent inline-flex items-center rounded-r-md
-              border-l px-[5px]"
+              border-l px-[5px] data-disabled:opacity-50"
             disabled={blocked !== null}
             aria-label={t('run.control.chooseMethod')}
             title={blocked ?? t('run.control.chooseMethodHint')}
@@ -109,10 +111,11 @@ export function ControlPanel({ connected, handle }: ControlPanelProps): React.Re
           <Menu.Portal>
             <Menu.Positioner
               className="z-50 outline-none"
-              anchor={runGroup}
+              anchor={panel}
               side="bottom"
-              align="start"
+              align="end"
               sideOffset={4}
+              collisionAvoidance={MENU_COLLISION}
             >
               <Menu.Popup
                 className="bg-popover text-popover-foreground min-w-40 rounded-md border p-1

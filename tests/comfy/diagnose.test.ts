@@ -35,6 +35,16 @@ describe('接続失敗の原因推定', () => {
     expect(diagnosis.code).toBe('mixed-content');
   });
 
+  it('https ページから http のループバックは mixed content にせず Local Network Access', () => {
+    for (const url of [
+      'http://localhost:8188/object_info',
+      'http://127.0.0.1:8188/object_info',
+      'http://[::1]:8188/object_info',
+    ]) {
+      expect(diagnoseFailure(unreachable(url), HOSTED).code, url).toBe('local-network');
+    }
+  });
+
   it('公開オリジンからプライベート IP は Local Network Access', () => {
     const diagnosis = diagnoseFailure(unreachable('https://192.168.1.5:8188/object_info'), HOSTED);
     expect(diagnosis.code).toBe('local-network');

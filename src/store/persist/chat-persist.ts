@@ -68,11 +68,11 @@ async function backupChat(target: Writer, chatId: string, chat: Chat): Promise<v
   }
 }
 
-type PromptKey = 'prompt' | 'character' | 'preset' | 'persona' | 'updatedAt';
+type PromptKey = 'prompt' | 'character' | 'presetName' | 'persona' | 'updatedAt';
 
 function withoutPrompt(chat: Chat): Omit<Chat, PromptKey> {
-  const { prompt, character, preset, persona, updatedAt, ...rest } = chat;
-  void [prompt, character, preset, persona, updatedAt];
+  const { prompt, character, presetName, persona, updatedAt, ...rest } = chat;
+  void [prompt, character, presetName, persona, updatedAt];
   return rest;
 }
 

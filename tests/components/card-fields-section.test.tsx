@@ -28,10 +28,10 @@ beforeEach(() => {
   const lorebooks = [
     { id: 'b1', name: '', entries: [loreEntry({ keys: ['castle'], content: 'A castle.' })] },
   ];
-  const preset = usePresetsStore.getState().add('Aria', fields, null, lorebooks);
+  usePresetsStore.getState().add('Aria', fields, null, lorebooks);
   useChatStore.setState({
     chats: {
-      c1: chat([], { preset: { id: preset.id, name: 'Aria' }, character: fields, lorebooks }),
+      c1: chat([], { presetName: 'Aria', character: fields, lorebooks }),
       c2: chat(),
     },
   });
@@ -58,7 +58,7 @@ describe('カードの欄', () => {
       { name: '新しい辞書', entries: [] },
     ]);
     expect(useDictionariesStore.getState().dictionaries).toEqual({});
-    expect(useChatStore.getState().chats.c2?.preset).toBeNull();
+    expect(useChatStore.getState().chats.c2?.presetName).toBeNull();
     expect(screen.getByRole('dialog', { name: '新しい辞書' })).toBeTruthy();
   });
 

@@ -39,8 +39,9 @@ export function caretRectOf(field: HTMLTextAreaElement, index: number): CaretRec
 
   const rect = marker.getClientRects()[0] ?? marker.getBoundingClientRect();
   mirror.remove();
-  const left = rect.left - field.scrollLeft;
-  const top = rect.top - field.scrollTop;
+  const zoom = cssZoomOf(field);
+  const left = rect.left - field.scrollLeft * zoom;
+  const top = rect.top - field.scrollTop * zoom;
   return { left, top, bottom: top + rect.height };
 }
 
@@ -54,15 +55,22 @@ export function createTextMirror(field: HTMLTextAreaElement): HTMLDivElement {
   if (scrollbar > 0) {
     mirror.style.paddingRight = `${String(parseFloat(style?.paddingRight ?? '0') + scrollbar)}px`;
   }
+  const zoom = cssZoomOf(field);
   Object.assign(mirror.style, {
+    zoom: String(zoom),
     position: 'fixed',
-    left: `${String(box.left)}px`,
-    top: `${String(box.top)}px`,
+    left: `${String(box.left / zoom)}px`,
+    top: `${String(box.top / zoom)}px`,
     whiteSpace: 'pre-wrap',
     overflowWrap: 'break-word',
     overflow: 'hidden',
   });
   return mirror;
+}
+
+function cssZoomOf(field: HTMLElement): number {
+  const zoom = 'currentCSSZoom' in field ? Number(field.currentCSSZoom) : 1;
+  return Number.isFinite(zoom) && zoom > 0 ? zoom : 1;
 }
 
 function scrollbarWidthOf(

@@ -32,19 +32,24 @@ const widgetControlVariants = cva('w-full text-xs disabled:opacity-60', {
     },
   },
   compoundVariants: [
-    { appearance: 'box', multiline: true, className: 'min-h-12' },
+    { appearance: 'box', multiline: true, className: 'min-h-12 pl-[10px]' },
     {
       appearance: 'underline',
       multiline: true,
-      className: 'min-h-12 rounded-md border border-input px-1.5 py-1',
+      className: 'min-h-12 rounded-md border border-input px-1.5 pl-[8px] py-1',
     },
     {
       multiline: true,
       dirty: true,
       className: 'border-edited focus:border-edited border-2 focus:outline-none',
     },
-    { appearance: 'box', multiline: true, dirty: true, className: 'px-[7px] py-[3px]' },
-    { appearance: 'underline', multiline: true, dirty: true, className: 'px-[5px] py-[3px]' },
+    { appearance: 'box', multiline: true, dirty: true, className: 'px-[7px] pl-[9px] py-[3px]' },
+    {
+      appearance: 'underline',
+      multiline: true,
+      dirty: true,
+      className: 'px-[5px] pl-[7px] py-[3px]',
+    },
   ],
   defaultVariants: {
     appearance: 'box',

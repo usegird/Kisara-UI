@@ -59,7 +59,7 @@ describe('カードを開く', () => {
 
     const tab = useTabsStore.getState().tabs.find((item) => item.kind === 'chat');
     const chat = tab?.chatId === undefined ? undefined : useChatStore.getState().chats[tab.chatId];
-    expect(chat).toMatchObject({ name: 'Aria', preset: { id: presets[0]?.id, name: 'Aria' } });
+    expect(chat).toMatchObject({ name: 'Aria', presetName: 'Aria' });
     expect(chat?.messages[0]?.candidates.map((candidate) => candidate.content)).toEqual([
       'Hi User',
       'Hey',

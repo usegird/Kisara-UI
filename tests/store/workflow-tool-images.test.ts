@@ -59,7 +59,7 @@ beforeEach(() => {
       uploadTemp: (_baseUrl, file, subfolder) => uploadTemp(file, subfolder),
     },
   });
-  useChatStore.getState().put('c1', chat([], { preset: { id: 'p1', name: 'P' }, imageId: null }));
+  useChatStore.getState().put('c1', chat([], { presetName: 'P', imageId: null }));
 });
 
 afterEach(() => {
@@ -117,7 +117,7 @@ describe('受け取った画像を渡す', () => {
     const received = toolCallMessage('a1', [
       { id: 'c1', name: 'make_image', arguments: '{}', state: { kind: 'done', images: [output] } },
     ]);
-    useChatStore.getState().put('c1', chat([received], { preset: { id: 'p1', name: 'P' } }));
+    useChatStore.getState().put('c1', chat([received], { presetName: 'P' }));
   }
 
   it('選べる参照名はアバターが先、受け取った画像が後', () => {

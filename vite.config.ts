@@ -172,6 +172,7 @@ export default defineConfig(({ mode }) => {
       pool: 'vmForks',
       include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
       setupFiles: [
+        'tests/setup/no-network.ts',
         'tests/setup/locale.ts',
         'tests/setup/tab-ui.ts',
         'tests/setup/comfy-port.ts',
@@ -184,6 +185,7 @@ export default defineConfig(({ mode }) => {
       silent: 'passed-only',
       diff: { expand: false, truncateThreshold: 40, printBasicPrototype: false },
       execArgv: ['--expose-gc'],
+      experimental: { fsModuleCache: true },
     },
   };
 });

@@ -1,10 +1,9 @@
 import { cardComposition, characterView, EMPTY_CHARACTER } from '@/chat/card';
 import { greetingMessage } from '@/chat/card-greeting';
 import { CARD_FILE_MAX_BYTES, readCard } from '@/chat/card-read';
-import { characterOf, chatImageId, chatLorebooks, chatNameSources } from '@/chat/chat-sources';
+import { characterOf, chatNameSources } from '@/chat/chat-sources';
 import { NO_SOURCES } from '@/chat/macros';
-import { defaultComposition, type CharacterFields, type Preset } from '@/chat/types';
-import { t } from '@/i18n';
+import { defaultComposition, type CharacterFields } from '@/chat/types';
 import { isTooLarge } from '@/lib/file-size';
 import { newShortId } from '@/lib/id';
 import { uniqueName } from '@/lib/unique-name';
@@ -32,7 +31,7 @@ export async function openCardFile(file: File): Promise<boolean> {
     {
       ...chat,
       name: view.name,
-      preset: { id: preset.id, name: preset.name },
+      presetName: preset.name,
       character: preset.fields,
       lorebooks: preset.lorebooks,
       imageId: preset.imageId,
@@ -53,7 +52,7 @@ export function linkPreset(chatId: string, presetId: string): void {
   const persona = useChatStore.getState().chats[chatId]?.persona ?? null;
   if (preset === undefined) return;
   useChatStore.getState().update(chatId, {
-    preset: { id: preset.id, name: preset.name },
+    presetName: preset.name,
     character: preset.fields,
     lorebooks: preset.lorebooks,
     imageId: preset.imageId,
@@ -95,26 +94,13 @@ export function freePresetName(base: string): string {
   );
 }
 
-export function relinkPreset(chatId: string, preset: Preset | null): void {
-  useChatStore
-    .getState()
-    .update(chatId, { preset: preset === null ? null : { id: preset.id, name: preset.name } });
-}
-
-export function linkNewPreset(chatId: string, imageId?: string | null): void {
-  const chat = useChatStore.getState().chats[chatId];
-  if (chat === undefined) return;
-  const name = freePresetName(t('llm.prompt.preset.untitled'));
-  const fields = characterOf(chat) ?? EMPTY_CHARACTER;
-  const image = imageId === undefined ? chatImageId(chat) : imageId;
-  const created = usePresetsStore.getState().add(name, fields, image, chatLorebooks(chat));
-  relinkPreset(chatId, created);
-  useChatStore.getState().update(chatId, { imageId: image });
+export function setPresetName(chatId: string, name: string | null): void {
+  useChatStore.getState().update(chatId, { presetName: name });
 }
 
 export function resetPrompt(chatId: string): void {
   useChatStore.getState().update(chatId, {
-    preset: null,
+    presetName: null,
     character: null,
     prompt: defaultComposition(),
   });

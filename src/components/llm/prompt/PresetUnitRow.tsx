@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { EMPTY_CHARACTER } from '@/chat/card';
 import { CARD_FILE_MAX_BYTES } from '@/chat/card-read';
 import { characterOf, chatImageId, chatLorebooks } from '@/chat/chat-sources';
-import type { CharacterFields, Chat, Preset } from '@/chat/types';
+import type { CharacterFields, Chat } from '@/chat/types';
 import { ActionButton } from '@/components/llm/prompt/PromptItemCard';
 import { HistoryCombobox } from '@/components/ui/history-combobox';
 import { toastError } from '@/components/ui/toast-manager';
@@ -14,15 +14,14 @@ import {
   freePresetName,
   linkCardFile,
   linkPreset,
-  relinkPreset,
   resetPrompt,
+  setPresetName,
 } from '@/store/chat/preset-import';
 import { usePresetsStore } from '@/store/use-presets-store';
 
 export interface PresetUnitRowProps {
   readonly chatId: string;
   readonly chat: Chat;
-  readonly preset: Preset | null;
 }
 
 const ROW = 'flex min-w-0 items-center gap-2 pl-1';
@@ -50,15 +49,14 @@ function fieldsOf(chat: Chat): CharacterFields {
   return characterOf(chat) ?? EMPTY_CHARACTER;
 }
 
-export function PresetUnitRow({ chatId, chat, preset }: PresetUnitRowProps): React.ReactElement {
+export function PresetUnitRow({ chatId, chat }: PresetUnitRowProps): React.ReactElement {
   return (
     <div className={ROW}>
       <div className="min-w-0 flex-1">
         <PresetNameBar
-          key={`name:${preset?.id ?? ''}`}
+          key={`name:${chat.presetName ?? ''}`}
           chatId={chatId}
           chat={chat}
-          preset={preset}
         />
       </div>
     </div>
@@ -68,18 +66,16 @@ export function PresetUnitRow({ chatId, chat, preset }: PresetUnitRowProps): Rea
 function PresetNameBar({
   chatId,
   chat,
-  preset,
 }: {
   readonly chatId: string;
   readonly chat: Chat;
-  readonly preset: Preset | null;
 }): React.ReactElement {
   const presets = usePresetsStore((state) => state.presets);
-  const [name, setName] = useState(preset?.name ?? '');
+  const [name, setName] = useState(chat.presetName ?? '');
   const store = usePresetsStore.getState;
   const list = Object.values(presets).sort((a, b) => b.updatedAt - a.updatedAt);
   const trimmed = name.trim();
-  const renamed = preset === null || trimmed !== preset.name;
+  const target = list.find((item) => item.name === trimmed) ?? null;
 
   const choose = (picked: string): void => {
     const found = list.find((item) => item.name === picked);
@@ -87,27 +83,18 @@ function PresetNameBar({
   };
   const save = (): void => {
     if (trimmed.length === 0) return;
-    if (preset === null) {
-      const created = store().add(
-        freePresetName(trimmed),
-        fieldsOf(chat),
-        chatImageId(chat),
-        chatLorebooks(chat),
-      );
-      relinkPreset(chatId, created);
-      return;
+    if (target === null) {
+      store().add(trimmed, fieldsOf(chat), chatImageId(chat), chatLorebooks(chat));
+    } else {
+      store().update(target.id, trimmed, fieldsOf(chat), {
+        imageId: chatImageId(chat),
+        lorebooks: chatLorebooks(chat),
+      });
     }
-    store().update(preset.id, trimmed, fieldsOf(chat), {
-      imageId: chatImageId(chat),
-      lorebooks: chatLorebooks(chat),
-    });
-    relinkPreset(chatId, { ...preset, name: trimmed });
+    setPresetName(chatId, trimmed);
   };
   const saveAs = (): void => {
-    const base =
-      preset === null || (renamed && trimmed.length > 0)
-        ? trimmed
-        : t('llm.prompt.copyOf', { name: preset.name });
+    const base = target === null ? trimmed : t('llm.prompt.copyOf', { name: target.name });
     if (base.length === 0) return;
     const created = store().add(
       freePresetName(base),
@@ -115,7 +102,7 @@ function PresetNameBar({
       chatImageId(chat),
       chatLorebooks(chat),
     );
-    relinkPreset(chatId, created);
+    setPresetName(chatId, created.name);
   };
 
   return (
@@ -151,23 +138,23 @@ function PresetNameBar({
       <ActionButton
         label={t('llm.prompt.preset.saveAs')}
         visible
-        disabled={preset === null && trimmed.length === 0}
+        disabled={trimmed.length === 0}
         onClick={saveAs}
       >
         <SaveAll className="size-3.5" aria-hidden />
       </ActionButton>
       <ActionButton
         label={
-          preset === null
+          target === null
             ? t('llm.prompt.preset.removeTitle')
-            : t('llm.prompt.preset.remove', { name: preset.name })
+            : t('llm.prompt.preset.remove', { name: target.name })
         }
         visible
-        disabled={preset === null}
+        disabled={target === null}
         onClick={() => {
-          if (preset === null) return;
-          store().remove(preset.id);
-          relinkPreset(chatId, null);
+          if (target === null) return;
+          store().remove(target.id);
+          setPresetName(chatId, null);
         }}
       >
         <Trash2 className="size-3.5" aria-hidden />

@@ -117,10 +117,10 @@ describe('会話に当てる出どころ', () => {
     useSettingsStore.getState().setLoreDictionaryEnabled(global.id, true);
     const own = { id: 'b1', name: '', entries: [loreEntry({ keys: ['castle'], content: 'Own.' })] };
     const lorebooks = [own];
-    const preset = usePresetsStore.getState().add('P', EMPTY_CHARACTER, null, lorebooks);
-    expect(sent({ preset: { id: preset.id, name: 'P' }, lorebooks })).toBe('Global.\n\nOwn.');
-    expect(sent({ preset: { id: preset.id, name: 'P' } })).toBe('Global.');
-    expect(sent({ preset: { id: 'missing', name: 'gone' }, lorebooks })).toBe('Global.\n\nOwn.');
+    usePresetsStore.getState().add('P', EMPTY_CHARACTER, null, lorebooks);
+    expect(sent({ presetName: 'P', lorebooks })).toBe('Global.\n\nOwn.');
+    expect(sent({ presetName: 'P' })).toBe('Global.');
+    expect(sent({ presetName: 'gone', lorebooks })).toBe('Global.\n\nOwn.');
     const second = {
       id: 'b2',
       name: '',

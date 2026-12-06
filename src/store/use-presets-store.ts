@@ -80,7 +80,6 @@ interface PresetsState {
   ) => Preset;
   readonly update: (id: string, name: string, fields: CharacterFields, refs: PresetRefs) => void;
   readonly remove: (id: string) => void;
-  readonly setImage: (id: string, imageId: string | null) => void;
   readonly restore: (preset: Preset) => Promise<RestoreOutcome>;
 }
 
@@ -156,11 +155,6 @@ export const usePresetsStore = create<PresetsState>()((set, get) => {
       if (preset === undefined) return;
       const lorebooks = savedLorebooks(refs.lorebooks);
       put({ ...preset, name, fields, ...refs, lorebooks, updatedAt: Date.now() });
-    },
-
-    setImage: (id, imageId) => {
-      const preset = get().presets[id];
-      if (preset !== undefined) put({ ...preset, imageId, updatedAt: Date.now() });
     },
 
     restore: async (preset) => {

@@ -64,10 +64,11 @@ describe('書き出しと読み戻し', () => {
   it('プリセットの写しの欄も戻る', () => {
     const character = { ...EMPTY_CHARACTER, name: 'ミナ', description: 'd' };
     const original = chat([chatMessage('u1', 'user', ['hi'])], {
-      preset: { id: 'p1', name: 'P' },
+      presetName: 'P',
       character,
     });
     expect(roundTrip(original)?.character).toEqual(character);
+    expect(roundTrip(original)?.presetName).toBe('P');
   });
 
   it('API キーとベース URL は書かない', () => {

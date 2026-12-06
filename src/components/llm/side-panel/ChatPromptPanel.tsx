@@ -34,7 +34,6 @@ import {
   NONE,
   ownLoreOf,
   playbookRow,
-  presetOf,
   summaryOf,
   toolDefinitionsOf,
   toolTokensOf,
@@ -51,7 +50,6 @@ import { newShortId } from '@/lib/id';
 import { useChatSidePanelStore } from '@/store/use-chat-side-panel-store';
 import { chatLoreOf, sourcesOf, useChatStore } from '@/store/use-chat-store';
 import { useDictionariesStore } from '@/store/use-dictionaries-store';
-import { usePresetsStore } from '@/store/use-presets-store';
 import { enabledDictionaryIds, useSettingsStore } from '@/store/use-settings-store';
 import {
   activeWorkflowTools,
@@ -73,7 +71,6 @@ export function ChatPromptPanel({
     useChatStore((state) => state.chats[chatId]),
     sameExceptStreamingText,
   );
-  const presets = usePresetsStore((state) => state.presets);
   const playbook = useChatPlaybook(chatId);
   const dictionaries = useDictionariesStore((state) => state.dictionaries);
   const enabledIds = useSettingsStore(enabledDictionaryIds);
@@ -101,7 +98,6 @@ export function ChatPromptPanel({
   const expressionTool = useExpressionTool(chat);
   if (chat === undefined) return null;
 
-  const preset = presetOf(chat, presets);
   const fields = characterOf(chat);
   const library: LoreLibrary = { dictionaries, enabledIds, on: loreOn };
   const books = chatLorebooks(chat);
@@ -190,7 +186,7 @@ export function ChatPromptPanel({
     >
       <div className="flex flex-col gap-1">
         <div className="pt-1">
-          <PresetUnitRow chatId={chatId} chat={chat} preset={preset} />
+          <PresetUnitRow chatId={chatId} chat={chat} />
         </div>
 
         <div className="flex items-center justify-between gap-2 px-1 py-1 text-xs">

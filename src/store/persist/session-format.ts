@@ -12,8 +12,8 @@ export const TAB_LAYOUT_KEY = 'kisaraui.layout';
 
 const LAYOUT_VERSION = 2;
 
-export function tabKey(session: string): string {
-  return `${TAB_KEY_PREFIX}${session}`;
+export function tabKey(stateKey: string): string {
+  return `${TAB_KEY_PREFIX}${stateKey}`;
 }
 
 export interface StoredSnapshot {
@@ -108,11 +108,13 @@ function parseTab(tab: unknown): Tab | null {
   if (tab.kind !== 'workflow') return null;
 
   const runSession = typeof tab.runSession === 'string' ? tab.runSession : undefined;
+  const stateKey = typeof tab.stateKey === 'string' ? tab.stateKey : undefined;
   const origin = typeof tab.origin === 'string' ? tab.origin : undefined;
   return {
     id: tab.id,
     kind: 'workflow',
     ...(runSession === undefined ? {} : { runSession }),
+    ...(stateKey === undefined ? {} : { stateKey }),
     ...(origin === undefined ? {} : { origin }),
   };
 }

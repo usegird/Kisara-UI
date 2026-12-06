@@ -6,18 +6,10 @@ import { AvatarExpressionDialog } from '@/components/llm/dialogs/AvatarExpressio
 import { AvatarPickerDialog } from '@/components/llm/dialogs/AvatarPickerDialog';
 import { DialogTrigger } from '@/components/ui/dialog';
 import { t } from '@/i18n';
-import { linkNewPreset } from '@/store/chat/preset-import';
 import { useChatStore } from '@/store/use-chat-store';
-import { usePresetsStore } from '@/store/use-presets-store';
 
 const ICON = `text-muted-foreground hover:text-foreground hover:bg-background/80 inline-flex size-6
   items-center justify-center rounded-sm disabled:pointer-events-none disabled:opacity-40`;
-
-function usePresetId(chatId: string): string | null {
-  const linked = useChatStore((state) => state.chats[chatId]?.preset?.id ?? null);
-  const found = usePresetsStore((state) => linked !== null && state.presets[linked] !== undefined);
-  return found ? linked : null;
-}
 
 export function AvatarTools({
   chatId,
@@ -26,14 +18,12 @@ export function AvatarTools({
   readonly chatId: string;
   readonly move: React.ReactNode;
 }): React.ReactElement {
-  const presetId = usePresetId(chatId);
   const imageId = useChatStore((state) => {
     const chat = state.chats[chatId];
     return chat === undefined ? null : chatImageId(chat);
   });
   const setImage = (next: string | null): void => {
     useChatStore.getState().update(chatId, { imageId: next });
-    if (presetId !== null) usePresetsStore.getState().setImage(presetId, next);
   };
   const stop = (event: React.SyntheticEvent): void => event.stopPropagation();
   const [editing, setEditing] = useState(false);
@@ -75,8 +65,7 @@ export function AvatarTools({
         }
         value={imageId ?? ''}
         onPlace={(avatarId) => {
-          if (presetId === null && avatarId !== null) linkNewPreset(chatId, avatarId);
-          else setImage(avatarId);
+          setImage(avatarId);
         }}
       />
       {move}

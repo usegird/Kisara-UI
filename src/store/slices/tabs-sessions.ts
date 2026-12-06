@@ -7,13 +7,14 @@ import { omitKey } from '@/lib/own-key';
 import {
   advanceCounter,
   applySnapshot,
-  claimSession,
+  claimState,
   currentSnapshot,
   EMPTY_SNAPSHOT,
-  holdsSession,
+  holdsState,
   newSession,
+  newStateKey,
   nextId,
-  startClaimingSessions,
+  startClaimingStates,
   withPast,
 } from '@/store/slices/tabs-kit';
 import { useGraphStore } from '@/store/use-graph-store';
@@ -77,14 +78,14 @@ export const createTabsSessionSlice: StateCreator<TabsState, [], [], TabsSession
 
   adopt: async (entries) => {
     const adopted: string[] = [];
-    for (const { session, snapshot } of entries) {
-      if (holdsSession(session) || !(await claimSession(session))) continue;
+    for (const { stateKey, snapshot } of entries) {
+      if (holdsState(stateKey) || !(await claimState(stateKey))) continue;
       const id = nextId();
       set({
-        tabs: [...get().tabs, { id, kind: 'workflow', runSession: session }],
+        tabs: [...get().tabs, { id, kind: 'workflow', runSession: newSession(), stateKey }],
         snapshots: { ...get().snapshots, [id]: snapshot },
       });
-      adopted.push(session);
+      adopted.push(stateKey);
     }
     return adopted;
   },
@@ -95,13 +96,17 @@ export const createTabsSessionSlice: StateCreator<TabsState, [], [], TabsSession
     advanceCounter(tabs);
     const rest = omitKey(snapshots, activeId);
 
-    const withSessions = tabs.map((tab) =>
-      tab.kind === 'workflow' && tab.runSession === undefined
-        ? { ...tab, runSession: newSession() }
+    const withKeys = tabs.map((tab) =>
+      tab.kind === 'workflow'
+        ? {
+            ...tab,
+            runSession: tab.runSession ?? newSession(),
+            stateKey: tab.stateKey ?? newStateKey(),
+          }
         : tab,
     );
-    set({ tabs: withSessions, activeId, snapshots: rest });
+    set({ tabs: withKeys, activeId, snapshots: rest });
     applySnapshot(snapshots[activeId] ?? EMPTY_SNAPSHOT);
-    startClaimingSessions({ set, get });
+    startClaimingStates({ set, get });
   },
 });

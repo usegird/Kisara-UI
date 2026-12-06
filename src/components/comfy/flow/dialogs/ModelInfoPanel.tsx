@@ -59,13 +59,24 @@ interface RowProps {
   readonly value: string;
   readonly actions?: React.ReactNode;
   readonly children?: React.ReactNode;
+  readonly inline?: boolean;
 }
 
-function Row({ label, value, actions, children }: RowProps): React.ReactElement | null {
+const row = cva('', {
+  variants: { inline: { true: 'flex flex-wrap items-center gap-x-2', false: '' } },
+});
+
+function Row({
+  label,
+  value,
+  actions,
+  children,
+  inline = false,
+}: RowProps): React.ReactElement | null {
   if (value.length === 0) return null;
 
   return (
-    <div>
+    <div className={row({ inline })}>
       <div className="flex min-w-0 items-center gap-1">
         <span className="text-muted-foreground min-w-0 break-all">{label}</span>
         {actions}
@@ -158,11 +169,9 @@ function InfoSummary({ item, embedded, insert }: InfoSummaryProps): React.ReactE
   );
   return (
     <section className={ROWS_CLASS}>
-      <div className="flex flex-wrap gap-x-4 gap-y-1 [&>*]:shrink-0 [&>*:first-child]:min-w-0 [&>*:first-child]:flex-1">
-        <Row label={t('modelPicker.info.name')} value={name} actions={copyName} />
-        <Row label={t('modelPicker.info.type')} value={modelTypeOf(item)} />
-        <Row label={t('modelPicker.info.baseModel')} value={embedded?.baseModel ?? ''} />
-      </div>
+      <Row inline label={t('modelPicker.info.name')} value={name} actions={copyName} />
+      <Row inline label={t('modelPicker.info.type')} value={modelTypeOf(item)} />
+      <Row inline label={t('modelPicker.info.baseModel')} value={embedded?.baseModel ?? ''} />
       <TriggerWords words={embedded?.triggers ?? []} insert={insert} />
     </section>
   );

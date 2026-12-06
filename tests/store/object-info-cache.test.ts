@@ -9,7 +9,7 @@ import {
   toDefinitionMap,
 } from '@/store/persist/object-info-cache';
 
-import { switchNodeRaw } from '../helpers/definitions';
+import { batchImagesRaw, switchNodeRaw } from '../helpers/definitions';
 import { loadDefinitions } from '../helpers/fixtures';
 
 describe('履歴から外した接続先の控え', () => {
@@ -60,6 +60,14 @@ describe('控えの読み戻し', () => {
     );
   });
 
+  it('繋ぐたびに増える入力の組の形を落とさずに戻す', () => {
+    const raw = { BatchImagesNode: batchImagesRaw() };
+    const record = toCacheRecord('http://a:8188', buildNodeDefinitions(raw));
+    const restored = fromCacheRecord(JSON.parse(JSON.stringify(record)));
+    const images = restored && toDefinitionMap(restored).get('BatchImagesNode')?.inputs[0];
+    expect(images && images.autogrow).toMatchObject({ prefix: 'image', min: 1, max: 50 });
+    expect(images && images.autogrow?.inputs.map((input) => input.type)).toEqual(['IMAGE']);
+  });
   it('型が揃う口の組の名前を落とさずに戻す', () => {
     const raw = { ComfySwitchNode: switchNodeRaw() };
     const record = toCacheRecord('http://a:8188', buildNodeDefinitions(raw));
@@ -74,9 +82,9 @@ describe('控えの読み戻し', () => {
     expect(read && read.outputs[0]?.matchType).toBe('switch');
   });
 
-  it('前の版の控えは読み捨てる（型が揃う口の組を持たない版を取り直す）', () => {
+  it('前の版の控えは読み捨てる（繋ぐたびに増える入力の組を持たない版を取り直す）', () => {
     const record = toCacheRecord('http://a:8188', buildNodeDefinitions(RAW));
 
-    expect(fromCacheRecord({ ...record, version: 6 })).toBeNull();
+    expect(fromCacheRecord({ ...record, version: 7 })).toBeNull();
   });
 });

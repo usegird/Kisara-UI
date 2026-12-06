@@ -9,6 +9,7 @@ import {
   EMPTY_SNAPSHOT,
   forgetClosed,
   newSession,
+  newStateKey,
   nextActiveId,
   nextId,
   withPast,
@@ -112,7 +113,12 @@ function duplicateTabOf(
     dialogs: undefined,
   };
   const fresh = nextId();
-  const tab: Tab = { id: fresh, kind: 'workflow', runSession: newSession() };
+  const tab: Tab = {
+    id: fresh,
+    kind: 'workflow',
+    runSession: newSession(),
+    stateKey: newStateKey(),
+  };
   set({
     tabs: [...tabs.slice(0, index + 1), tab, ...tabs.slice(index + 1)],
     activeId: fresh,
@@ -131,7 +137,7 @@ function settleClosed(
   if (target === null) {
     const fresh = nextId();
     set({
-      tabs: [{ id: fresh, kind: 'workflow', runSession: newSession() }],
+      tabs: [{ id: fresh, kind: 'workflow', runSession: newSession(), stateKey: newStateKey() }],
       activeId: fresh,
       snapshots: {},
     });

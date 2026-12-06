@@ -189,7 +189,7 @@ export function chat(messages: readonly ChatMessage[] = [], patch: Partial<Chat>
     name: '',
 
     prompt: sampleComposition(),
-    preset: null,
+    presetName: null,
     character: null,
     persona: null,
     messages,

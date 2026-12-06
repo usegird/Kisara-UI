@@ -21,7 +21,6 @@ import { loreRows, type AdditionalInfoInput } from '@/components/llm/prompt/addi
 import type { ItemSummary } from '@/components/llm/prompt/PromptItemList';
 import { t } from '@/i18n';
 import type { ToolDefinition } from '@/port/llm-port';
-import type { usePresetsStore } from '@/store/use-presets-store';
 import type { toChatTools } from '@/store/use-workflow-tools-store';
 
 export const NONE: Pick<ItemSummary, 'source' | 'note' | 'lore' | 'card'> = {
@@ -103,13 +102,6 @@ export function isFilledItem(
   return markerHasContent(card, item.marker, persona);
 }
 
-export function presetOf(
-  chat: Chat,
-  presets: ReturnType<typeof usePresetsStore.getState>['presets'],
-): (typeof presets)[string] | null {
-  return chat.preset === null ? null : (presets[chat.preset.id] ?? null);
-}
-
 export function ownLoreOf(
   chat: Chat,
   books: ReturnType<typeof chatLorebooks>,
@@ -117,7 +109,7 @@ export function ownLoreOf(
   return books.flatMap((book) =>
     book.off === true || book.entries.length === 0
       ? []
-      : [lorebookDictionary({ ...book, name: book.name || (chat.preset?.name ?? '') })],
+      : [lorebookDictionary({ ...book, name: book.name || (chat.presetName ?? '') })],
   );
 }
 

@@ -17,6 +17,9 @@ const DYNAMIC_COMBO_TYPE = 'COMFY_DYNAMICCOMBO_V3';
 
 const MATCH_TYPE = 'COMFY_MATCHTYPE_V3';
 
+const AUTOGROW_TYPE = 'COMFY_AUTOGROW_V3';
+const AUTOGROW_DEFAULT = { min: 1, max: 100 } as const;
+
 const ANY_TYPE = '*';
 
 const BRANCH_SEPARATOR = '.';
@@ -33,6 +36,7 @@ function parseInputSpec(
   const config = isRecord(raw[1]) ? raw[1] : {};
   if (rawType === DYNAMIC_COMBO_TYPE) return parseDynamicCombo(name, config, required, dropOptions);
   if (rawType === MATCH_TYPE) return parseMatchType(name, config, required);
+  if (rawType === AUTOGROW_TYPE) return parseAutogrow(name, config, required, dropOptions);
 
   let type: string;
   let options: readonly unknown[] | null = null;
@@ -92,6 +96,37 @@ function parseMatchType(
   const base = { name, required, isWidget: false, options: null, config: rest };
   if (typeof id !== 'string' || typeof allowed !== 'string') return { ...base, type: ANY_TYPE };
   return { ...base, type: allowed, matchType: id };
+}
+
+function parseAutogrow(
+  name: string,
+  config: Record<string, unknown>,
+  required: boolean,
+  dropOptions: boolean,
+): InputDefinition {
+  const template = isRecord(config.template) ? config.template : {};
+  const inputs = parseGroups(isRecord(template.input) ? template.input : {}, null, dropOptions);
+  const names = isUnknownArray(template.names)
+    ? template.names.filter((entry): entry is string => typeof entry === 'string')
+    : undefined;
+  const min = typeof template.min === 'number' ? template.min : AUTOGROW_DEFAULT.min;
+  const declaredMax = typeof template.max === 'number' ? template.max : AUTOGROW_DEFAULT.max;
+  const rest = Object.fromEntries(Object.entries(config).filter(([key]) => key !== 'template'));
+  return {
+    name,
+    type: inputs[0]?.type ?? ANY_TYPE,
+    required,
+    isWidget: false,
+    options: null,
+    config: rest,
+    autogrow: {
+      inputs,
+      ...(names === undefined ? {} : { names }),
+      ...(typeof template.prefix === 'string' ? { prefix: template.prefix } : {}),
+      min,
+      max: names?.length ?? declaredMax,
+    },
+  };
 }
 
 function parseGroups(

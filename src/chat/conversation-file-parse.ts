@@ -3,7 +3,7 @@ import { parseCharacterFields } from '@/chat/card';
 import { MS_PER_SECOND } from '@/chat/conversation-file';
 import { refsOf } from '@/chat/file';
 import { parseChatPlaybook, parseInstruction } from '@/chat/playbook-parse';
-import { parseComposition, parsePersona, parseUnitLink } from '@/chat/prompt-parse';
+import { parseComposition, parsePersona, parsePresetName } from '@/chat/prompt-parse';
 import { settleInterrupted } from '@/chat/stream-receive';
 import {
   defaultComposition,
@@ -150,7 +150,7 @@ function parseConversation(
   const chat: Chat = {
     name: typeof raw.title === 'string' ? raw.title : '',
     prompt: promptOf(kisara),
-    preset: parseUnitLink(kisara?.preset),
+    presetName: parsePresetName(kisara?.presetName),
     character: parseCharacterFields(kisara?.character),
     persona: parsePersona(kisara?.persona),
     messages,

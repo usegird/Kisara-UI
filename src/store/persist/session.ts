@@ -20,8 +20,8 @@ import { useSettingsStore } from '@/store/use-settings-store';
 import { warnUnsaved } from '@/store/use-storage-warnings-store';
 import {
   EMPTY_SNAPSHOT,
-  holdsSession,
-  SESSION_LOCK_PREFIX,
+  holdsState,
+  STATE_LOCK_PREFIX,
   useTabsStore,
   type Tab,
   type TabSnapshot,
@@ -60,16 +60,16 @@ function keptTabs(tabs: readonly Tab[]): Tab[] {
   return tabs.filter((tab) => tab.kind === 'chat' || snapshotOf(tab).workflow !== null);
 }
 
-export function sessionsOf(tabs: readonly Tab[]): string[] {
-  return tabs.flatMap((tab) => (tab.runSession === undefined ? [] : [tab.runSession]));
+export function stateKeysOf(tabs: readonly Tab[]): string[] {
+  return tabs.flatMap((tab) => (tab.stateKey === undefined ? [] : [tab.stateKey]));
 }
 
-export async function heldSessionLocks(): Promise<Set<string> | null> {
+export async function heldStateLocks(): Promise<Set<string> | null> {
   const names = await heldLockNames();
   if (names === null) return null;
   const held = new Set<string>();
   for (const name of names) {
-    if (name.startsWith(SESSION_LOCK_PREFIX)) held.add(name.slice(SESSION_LOCK_PREFIX.length));
+    if (name.startsWith(STATE_LOCK_PREFIX)) held.add(name.slice(STATE_LOCK_PREFIX.length));
   }
   return held;
 }
@@ -95,7 +95,7 @@ function sameMarks(a: readonly unknown[] | undefined, b: readonly unknown[]): bo
 
 interface ChangedTab {
   readonly tab: Tab;
-  readonly session: string;
+  readonly stateKey: string;
   readonly stored: StoredSnapshot;
   readonly marks: readonly unknown[];
   readonly edited: boolean;
@@ -110,13 +110,13 @@ export function startSessionPersist(
   let queue: Promise<void> = Promise.resolve();
   const written = new Map<string, readonly unknown[]>();
   for (const tab of useTabsStore.getState().tabs) {
-    if (tab.runSession !== undefined) written.set(tab.runSession, snapshotMarks(snapshotOf(tab)));
+    if (tab.stateKey !== undefined) written.set(tab.stateKey, snapshotMarks(snapshotOf(tab)));
   }
-  let previous = new Set(sessionsOf(useTabsStore.getState().tabs));
+  let previous = new Set(stateKeysOf(useTabsStore.getState().tabs));
   const loaded = new Map<string, readonly unknown[]>();
   for (const tab of useTabsStore.getState().tabs)
     loaded.set(tab.id, snapshotMarks(snapshotOf(tab)));
-  const watch = createEditWatch(store, heldSessionLocks);
+  const watch = createEditWatch(store, heldStateLocks);
 
   const write = (): void => {
     if (timer !== null) {
@@ -126,8 +126,8 @@ export function startSessionPersist(
     const { tabs, activeId } = useTabsStore.getState();
     const layout = buildLayout(keptTabs(tabs), activeId);
     const changed = changedTabsOf(layout.tabs, written, loaded);
-    const current = new Set(sessionsOf(layout.tabs));
-    const removed = [...previous].filter((id) => !current.has(id) && holdsSession(id));
+    const current = new Set(stateKeysOf(layout.tabs));
+    const removed = [...previous].filter((key) => !current.has(key) && holdsState(key));
     previous = current;
 
     try {
@@ -186,13 +186,13 @@ function changedTabsOf(
 ): ChangedTab[] {
   const changed: ChangedTab[] = [];
   for (const tab of tabs) {
-    if (tab.runSession === undefined) continue;
+    if (tab.stateKey === undefined) continue;
     const snapshot = snapshotOf(tab);
     const marks = snapshotMarks(snapshot);
-    if (sameMarks(written.get(tab.runSession), marks)) continue;
+    if (sameMarks(written.get(tab.stateKey), marks)) continue;
     const edited = !sameMarks(loaded.get(tab.id), marks);
     if (edited) loaded.delete(tab.id);
-    changed.push({ tab, session: tab.runSession, stored: stamped(snapshot), marks, edited });
+    changed.push({ tab, stateKey: tab.stateKey, stored: stamped(snapshot), marks, edited });
   }
   return changed;
 }
@@ -200,18 +200,18 @@ function changedTabsOf(
 async function saveChanges(target: SaveTarget, plan: SavePlan): Promise<void> {
   const { store, watch, written } = target;
   await store.put(LAYOUT_KEY, plan.layout);
-  for (const { tab, session, stored, marks, edited } of plan.changed) {
-    await store.put(tabKey(session), stored);
-    written.set(session, marks);
+  for (const { tab, stateKey, stored, marks, edited } of plan.changed) {
+    await store.put(tabKey(stateKey), stored);
+    written.set(stateKey, marks);
     useRunReportStore
       .getState()
       .dropSaveNotices((notice) => notice.kind === 'restored' && notice.tabId === tab.id);
     if (edited) await watch.mark(tab, stored.name);
   }
-  for (const session of plan.removed) {
-    await store.delete(tabKey(session));
-    await store.delete(editKey(session));
-    written.delete(session);
+  for (const stateKey of plan.removed) {
+    await store.delete(tabKey(stateKey));
+    await store.delete(editKey(stateKey));
+    written.delete(stateKey);
   }
   await watch.check();
 }

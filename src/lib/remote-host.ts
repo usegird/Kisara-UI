@@ -52,6 +52,12 @@ export function isPrivateHost(host: string): boolean {
   return !name.includes('.') && !name.includes(':') && ipv4(name) === null;
 }
 
+const LOOPBACK = /^(localhost|127\.\d+\.\d+\.\d+|\[::1\])$/i;
+
+export function isLoopbackHost(hostname: string): boolean {
+  return LOOPBACK.test(hostname);
+}
+
 function parseBaseUrl(baseUrl: string): URL | null {
   const trimmed = baseUrl.trim();
   const withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(trimmed) ? trimmed : `http://${trimmed}`;

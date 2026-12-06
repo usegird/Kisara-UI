@@ -1214,10 +1214,10 @@
           "switch": false
         },
         "15": {
-          "string_b": "from behind, over-the-shoulder shot, cowboy shot, a young hero in blue tunic and light armor filling the foreground, back view, sword raised high, round shield on the left arm, red cape fluttering, facing a colossal dark dragon across a ruined castle throne room, the dragon towering with spread wings, glowing eyes and fire in its mouth, embers and torchlight, dramatic confrontation, epic fantasy battle, retro role-playing game mood, cinematic lighting"
+          "string_b": "1boy, solo focus, from behind, facing away, cowboy shot, fighting stance, armor, shoulder armor, blue tunic, red cape, holding sword, sword raised, holding shield, round shield, dragon, black dragon, giant monster, spread wings, glowing eyes, breathing fire, size difference, throne room, castle, ruins, indoors, torch, embers, fantasy, battle, dramatic lighting"
         },
         "16": {
-          "string_b": "bad anatomy, deformed hands, extra fingers"
+          "string_b": "bad anatomy, bad hands, extra digits, fewer digits"
         }
       }
     }

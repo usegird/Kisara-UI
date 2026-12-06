@@ -22,11 +22,16 @@ export function syncChoiceInputs(
 
   const inBranch = (name: string): boolean => prefixes.some((prefix) => name.startsWith(prefix));
   const chosen = new Set(resolved.inputs.map((input) => input.name));
+  const grown = resolved.inputs.flatMap((input) => (input.autogrow ? [`${input.name}.`] : []));
+  const ownerOf = (name: string): string =>
+    grown.find((prefix) => name.startsWith(prefix))?.slice(0, -1) ?? name;
   const slots = nodeInputs(node);
   const stale = new Set(
-    slots.flatMap((slot, at) => (inBranch(slot.name) && !chosen.has(slot.name) ? [at] : [])),
+    slots.flatMap((slot, at) =>
+      inBranch(slot.name) && !chosen.has(ownerOf(slot.name)) ? [at] : [],
+    ),
   );
-  const present = new Set(slots.map((slot) => slot.name));
+  const present = new Set(slots.map((slot) => ownerOf(slot.name)));
   const added = resolved.inputs.filter(
     (input) => !input.isWidget && inBranch(input.name) && !present.has(input.name),
   );

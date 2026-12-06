@@ -14,16 +14,18 @@ import {
 } from '@dnd-kit/core';
 import { CSS } from '@dnd-kit/utilities';
 import { GripVertical } from 'lucide-react';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
 
 import { ControlPanel } from '@/components/comfy/queue/ControlPanel';
 import { dragAccessibility, draggableAttributes } from '@/components/ui/drag-announcements';
 import { ABOVE_DIALOG_WINDOWS_LAYER } from '@/hooks/ui/use-dialog-window';
 import { t } from '@/i18n';
-import type { FloatingPosition } from '@/lib/floating-position';
+import { floatingInside, type FloatingPosition } from '@/lib/floating-position';
 import { useSettingsStore } from '@/store/use-settings-store';
 
 const PANEL_WIDTH = 216;
 const DRAG_ID = 'control-panel';
+const PANEL_MARK = 'data-floating-control';
 const POINTER_OPTIONS = { activationConstraint: { distance: 4 } };
 
 const keepInside: Modifier = ({ transform, containerNodeRect, draggingNodeRect }) => {
@@ -72,10 +74,11 @@ function DraggablePanel({
   return (
     <div
       ref={drag.setNodeRef}
+      {...{ [PANEL_MARK]: '' }}
       className="pointer-events-auto absolute w-max"
       style={{
-        left: `min(${String(position.left)}px, calc(100% - ${String(PANEL_WIDTH)}px))`,
-        bottom: `min(${String(position.bottom)}px, calc(100% - 2.75rem))`,
+        left: `clamp(0px, ${String(position.left)}px, calc(100% - ${String(PANEL_WIDTH)}px))`,
+        bottom: `clamp(0px, ${String(position.bottom)}px, calc(100% - 2.75rem))`,
         transform: CSS.Translate.toString(drag.transform),
       }}
     >
@@ -92,17 +95,28 @@ export function FloatingControl({ connected }: FloatingControlProps): React.Reac
   const saved = useSettingsStore((state) => state.controlPosition);
   const appWidth = useSettingsStore((state) => state.columnWidths.app);
   const moveControl = useSettingsStore((state) => state.moveControl);
+  const layer = useRef<HTMLDivElement>(null);
+  const viewport = useSyncExternalStore(subscribeResize, viewportKey, () => '');
 
   const position = saved ?? { left: Math.max(0, appWidth - PANEL_WIDTH), bottom: 0 };
+
+  useEffect(() => {
+    if (saved === null) return;
+    const inside = insideOf(layer.current, saved);
+    if (inside !== saved) {
+      moveControl(saved, inside.left - saved.left, saved.bottom - inside.bottom);
+    }
+  }, [saved, viewport, moveControl]);
 
   const sensors = useSensors(useSensor(PointerSensor, POINTER_OPTIONS), useSensor(KeyboardSensor));
 
   const onDragEnd = (event: DragEndEvent): void => {
-    moveControl(position, event.delta.x, event.delta.y);
+    moveControl(insideOf(layer.current, position), event.delta.x, event.delta.y);
   };
 
   return (
     <div
+      ref={layer}
       className="pointer-events-none absolute inset-0"
       style={{ zIndex: ABOVE_DIALOG_WINDOWS_LAYER }}
     >
@@ -115,5 +129,24 @@ export function FloatingControl({ connected }: FloatingControlProps): React.Reac
         <DraggablePanel connected={connected} position={position} />
       </DndContext>
     </div>
+  );
+}
+
+function subscribeResize(onChange: () => void): () => void {
+  globalThis.addEventListener('resize', onChange);
+  return () => globalThis.removeEventListener('resize', onChange);
+}
+
+const viewportKey = (): string =>
+  `${String(globalThis.innerWidth)}x${String(globalThis.innerHeight)}`;
+
+function insideOf(layer: HTMLDivElement | null, position: FloatingPosition): FloatingPosition {
+  const panel = layer?.querySelector(`[${PANEL_MARK}]`);
+  if (!layer || !(panel instanceof HTMLElement)) return position;
+  if (layer.clientWidth === 0 || layer.clientHeight === 0) return position;
+  return floatingInside(
+    position,
+    { width: panel.offsetWidth, height: panel.offsetHeight },
+    { width: layer.clientWidth, height: layer.clientHeight },
   );
 }

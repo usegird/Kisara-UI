@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { StaleBackupRow } from '@/components/llm/chat-list/StaleBackupRow';
@@ -239,7 +239,7 @@ describe('削除と適用', () => {
       fireEvent.click(exporter);
       await Promise.resolve();
     });
-    await vi.waitFor(() => expect(downloadBlob).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(downloadBlob).toHaveBeenCalledTimes(1));
     const [blob, name] = vi.mocked(downloadBlob).mock.calls[0] ?? [];
     const values = await readStorageExport(blob!, { area: 'local' }, new Set([SETTINGS_KEY]));
     expect(values.get(SETTINGS_KEY)).toEqual({ a: 1 });
@@ -285,7 +285,7 @@ describe('削除と適用', () => {
     expect(local.textContent).toContain('+1');
     expect(local.textContent).toContain('−1');
     await apply(dialog);
-    await vi.waitFor(() => expect(localStorage.getItem(SETTINGS_KEY)).toBe('{"a":2}'));
+    await waitFor(() => expect(localStorage.getItem(SETTINGS_KEY)).toBe('{"a":2}'));
     expect(reloadPage).toHaveBeenCalledTimes(1);
   });
 
@@ -305,7 +305,7 @@ describe('削除と適用', () => {
     const list = await within(dialog).findByRole('list', { name: '中身' });
     fireEvent.click(within(list).getByRole('button', { name: '「設定」をバックアップから戻す' }));
     await apply(dialog);
-    await vi.waitFor(() => {
+    await waitFor(() => {
       const titles = added.mock.calls.map(([options]) => options.title);
       const hit = titles.some(
         (title) => typeof title === 'string' && title.includes('大きすぎるので 1 件を'),
@@ -330,7 +330,7 @@ describe('削除と適用', () => {
       });
       await Promise.resolve();
     });
-    await vi.waitFor(() =>
+    await waitFor(() =>
       expect(added).toHaveBeenCalledWith(
         expect.objectContaining({ title: 'この種類のエクスポートとして読めませんでした。' }),
       ),
@@ -351,7 +351,7 @@ describe('削除と適用', () => {
       fireEvent.change(input!, { target: { files: [picked] } });
       await Promise.resolve();
     });
-    await vi.waitFor(() =>
+    await waitFor(() =>
       expect(added).toHaveBeenCalledWith(
         expect.objectContaining({ title: 'この種類のエクスポートとして読めませんでした。' }),
       ),

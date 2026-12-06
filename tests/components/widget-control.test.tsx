@@ -36,6 +36,17 @@ describe('カード側', () => {
     expect(screen.getByLabelText('text').tagName).toBe('TEXTAREA');
   });
 
+  it('複数行は {…} の縦線の写しを欄のすぐ後ろに重ねる（読み上げず、押す操作を欄へ通す）', () => {
+    render(<WidgetControl row={row({ value: 'a' })} onCommit={vi.fn()} />);
+
+    const field = screen.getByLabelText('text');
+    const overlay = field.nextElementSibling;
+    expect(overlay?.getAttribute('aria-hidden')).toBe('true');
+    expect(overlay?.className).toContain('pointer-events-none');
+    fireEvent.change(field, { target: { value: '{b\nc}' } });
+    expect(overlay?.querySelectorAll('[data-brace-open]')).toHaveLength(1);
+  });
+
   it('選んで離れただけ（中身が同じ）なら書かない（変更の印を付けない）', () => {
     const onCommit = vi.fn();
     render(<WidgetControl row={row()} onCommit={onCommit} />);

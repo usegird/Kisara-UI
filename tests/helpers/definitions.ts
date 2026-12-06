@@ -56,3 +56,47 @@ export function switchNodeRaw(): Record<string, unknown> {
     display_name: 'If/Else Switch',
   };
 }
+
+export function batchImagesRaw(): Record<string, unknown> {
+  return {
+    input: {
+      required: {
+        images: [
+          'COMFY_AUTOGROW_V3',
+          {
+            template: {
+              input: { required: { image: ['IMAGE', {}] } },
+              prefix: 'image',
+              min: 1,
+              max: 50,
+            },
+          },
+        ],
+      },
+    },
+    input_order: { required: ['images'] },
+    output: ['IMAGE'],
+    output_name: ['IMAGE'],
+    name: 'BatchImagesNode',
+  };
+}
+
+export function stringFormatRaw(): Record<string, unknown> {
+  return {
+    input: {
+      required: {
+        values: [
+          'COMFY_AUTOGROW_V3',
+          {
+            template: { input: { required: { value: ['*', {}] } }, names: ['a', 'b', 'c'], min: 0 },
+          },
+        ],
+        f_string: ['STRING', { default: '{a}', multiline: true }],
+      },
+    },
+    input_order: { required: ['values', 'f_string'] },
+    output: ['STRING'],
+    output_name: ['STRING'],
+    name: 'StringFormat',
+  };
+}

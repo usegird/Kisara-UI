@@ -3,7 +3,7 @@ import { parseCandidate, parseSummary } from '@/chat/candidate-parse';
 import { parseCharacterFields } from '@/chat/card';
 import { parseLorebooks } from '@/chat/dictionary';
 import { parseChatPlaybook, parseInstruction } from '@/chat/playbook-parse';
-import { compositionOf, parsePersona, parseUnitLink } from '@/chat/prompt-parse';
+import { compositionOf, parsePersona, parsePresetName } from '@/chat/prompt-parse';
 import { pickGenerationParams } from '@/chat/request';
 import { settleInterrupted } from '@/chat/stream-receive';
 import type { Chat, ChatExpressionChoice, ChatMessage } from '@/chat/types';
@@ -58,7 +58,7 @@ export function parseChat(raw: unknown): Chat | null {
   const chat: Chat = {
     name: stringOr(raw.name),
     prompt: compositionOf(raw),
-    preset: parseUnitLink(raw.preset),
+    presetName: parsePresetName(raw.presetName),
     character: parseCharacterFields(raw.character),
     persona: parsePersona(raw.persona),
     messages,
