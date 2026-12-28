@@ -53,9 +53,10 @@ describe('保存値の読み戻し', () => {
 
 describe('アプリ入力とカードの間', () => {
   it('他の列と同じく下限・上限に収め、壊れた保存値は既定に落とす', () => {
-    expect(resizeColumn('appGap', 10, -50)).toBe(COLUMN_LIMITS.appGap.min);
+    expect(resizeColumn('appGap', 10, -9999)).toBe(COLUMN_LIMITS.appGap.min);
     expect(resizeColumn('appGap', 10, 40)).toBe(50);
     expect(normalizeColumnWidths({ appGap: 'x' }).appGap).toBe(DEFAULT_COLUMN_WIDTHS.appGap);
+    expect(normalizeColumnWidths({ appGap: -20 }).appGap).toBe(-20);
   });
 });
 

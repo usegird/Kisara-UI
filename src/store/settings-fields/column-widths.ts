@@ -9,9 +9,9 @@ export type ColumnWidths = Readonly<Record<ColumnKey, number>>;
 
 export const COLUMN_LIMITS: Readonly<Record<ColumnKey, { min: number; max: number }>> = {
   app: { min: 0, max: 1600 },
-  appGap: { min: 0, max: 800 },
+  appGap: { min: -48, max: 800 },
   cards: { min: 240, max: 900 },
-  variablesGap: { min: 48, max: 1600 },
+  variablesGap: { min: -42, max: 1600 },
   variables: { min: 120, max: 640 },
   queue: { min: 0, max: 960 },
   chatSide: { min: 0, max: 960 },

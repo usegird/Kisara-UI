@@ -4,6 +4,7 @@ import type { FlowColumnWidths } from '@/components/comfy/flow/flow-canvas-value
 import { ColumnDivider, type ColumnDividerProps } from '@/components/ui/column-divider';
 import { BrokenNotice, ErrorBoundary } from '@/components/ui/error-boundary';
 import { t } from '@/i18n';
+import { COLUMN_LIMITS } from '@/store/settings-fields/column-widths';
 
 const CARDS_DIVIDER_OFFSET = -9;
 
@@ -55,12 +56,12 @@ export function VariableSide({
         onResize={onResize}
       />
 
-      <div className="shrink-0" style={{ width: widths.variablesGap }} aria-hidden />
+      <div className="shrink-0" style={{ marginLeft: widths.variablesGap }} aria-hidden />
 
       <ColumnDivider
         column="variablesGap"
         label={t('flow.canvas.variablesGap')}
-        width={widths.variablesGap}
+        width={widths.variablesGap - COLUMN_LIMITS.variablesGap.min}
         offset={VARIABLES_DIVIDER_OFFSET}
         onResize={onResize}
       />

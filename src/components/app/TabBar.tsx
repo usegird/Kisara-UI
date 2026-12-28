@@ -178,7 +178,7 @@ export function TabBar({
             </Tabs.List>
             {leadCount > 0 && leadCount < tabs.length ? <KindDivider /> : null}
             {tailInStrip ? (
-              <div className="order-2 flex">
+              <div className="order-2 -ml-0.5 flex">
                 <AddTabButton choice={tailChoice} />
               </div>
             ) : null}
@@ -239,7 +239,7 @@ function AdderArea({
   readonly tailChoice: TabKindChoice | null;
 }): React.ReactElement {
   return (
-    <div className="flex shrink-0 items-center gap-0.5 pt-1 pr-2 pl-0.5">
+    <div className="flex shrink-0 items-center gap-0.5 pt-1 pr-2">
       {adder.mode === 'menu' || tailChoice === null ? (
         <KindMenu choices={adder.mode === 'menu' ? adder.choices : []} />
       ) : (

@@ -11,9 +11,8 @@ const addButton = cva(
   'text-muted-foreground hover:text-foreground inline-flex h-7 shrink-0 items-center gap-1 rounded text-sm',
   {
     variants: {
-      plusFirst: { true: 'pr-0 pl-[10px]', false: 'px-[5px]' },
+      toward: { right: 'pr-0 pl-[10px]', left: 'pr-[10px] pl-0', none: 'px-[5px]' },
     },
-    defaultVariants: { plusFirst: false },
   },
 );
 
@@ -44,7 +43,7 @@ export function AddTabButton({
   return (
     <button
       type="button"
-      className={addButton({ plusFirst })}
+      className={addButton({ toward: towardOf(choice, plusFirst) })}
       aria-label={label}
       title={label}
       data-tour={tourTabAdd(choice.key)}
@@ -59,6 +58,11 @@ export function AddTabButton({
   );
 }
 
+function towardOf(choice: TabKindChoice, plusFirst: boolean): 'right' | 'left' | 'none' {
+  if (plusFirst) return 'right';
+  return choice.text === undefined ? 'left' : 'none';
+}
+
 export function KindMenu({
   choices,
 }: {
@@ -67,7 +71,7 @@ export function KindMenu({
   return (
     <Menu.Root>
       <Menu.Trigger
-        className={addButton()}
+        className={addButton({ toward: 'left' })}
         aria-label={t('app.tabs.chooseKind')}
         title={t('app.tabs.chooseKind')}
         data-tour={choices.map((choice) => tourTabAdd(choice.key)).join(' ')}

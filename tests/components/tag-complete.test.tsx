@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { TagCompleteList } from '@/components/comfy/flow/TagCompleteList';
@@ -10,6 +10,7 @@ import { useTagsStore } from '@/store/use-tags-store';
 
 import { tagEntry } from '../helpers/tags';
 
+const DELETE_WAIT_MS = 300;
 const scrollIntoView = vi.fn<(this: Element) => void>();
 
 beforeEach(() => {
@@ -20,6 +21,7 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   useTagsStore.of('').setState({ merged: [] });
 });
 
@@ -39,11 +41,21 @@ function Field({ enabled = true }: { readonly enabled?: boolean }) {
   );
 }
 
-function type(field: HTMLTextAreaElement, value: string): void {
+function type(field: HTMLTextAreaElement, value: string, inputType = 'insertText'): void {
   field.focus();
   field.value = value;
   field.setSelectionRange(value.length, value.length);
-  fireEvent.input(field);
+  fireEvent.input(field, { inputType });
+}
+
+function erase(field: HTMLTextAreaElement, value: string): void {
+  type(field, value, 'deleteContentBackward');
+}
+
+function wait(duration: number): void {
+  act(() => {
+    vi.advanceTimersByTime(duration);
+  });
 }
 
 function field(): HTMLTextAreaElement {
@@ -113,6 +125,43 @@ describe('タグ補完', () => {
     expect(screen.queryByRole('listbox')).toBeNull();
     type(field(), 'smil');
     expect(screen.getByRole('listbox')).not.toBeNull();
+  });
+
+  it('続けて消す間は候補を探さず、消し終わってから出し直す', () => {
+    vi.useFakeTimers();
+    render(<Field />);
+    type(field(), 'smile');
+    const reads = vi.spyOn(HTMLTextAreaElement.prototype, 'getBoundingClientRect');
+
+    for (const value of ['smil', 'smi', 'sm']) {
+      erase(field(), value);
+      expect(screen.queryByRole('listbox')).toBeNull();
+      wait(DELETE_WAIT_MS - 1);
+    }
+    expect(reads).not.toHaveBeenCalled();
+    expect(screen.queryByRole('listbox')).toBeNull();
+
+    wait(1);
+    expect(screen.queryByRole('listbox')).not.toBeNull();
+    reads.mockRestore();
+  });
+
+  it('消した後に打てばすぐ出し、キャレットを動かすか欄を離れれば出さない', () => {
+    vi.useFakeTimers();
+    render(<Field />);
+    erase(field(), 'smi');
+    type(field(), 'smil');
+    expect(screen.queryByRole('listbox')).not.toBeNull();
+
+    erase(field(), 'smi');
+    field().setSelectionRange(2, 2);
+    wait(DELETE_WAIT_MS);
+    expect(screen.queryByRole('listbox')).toBeNull();
+
+    erase(field(), 'sm');
+    fireEvent.blur(field());
+    wait(DELETE_WAIT_MS);
+    expect(screen.queryByRole('listbox')).toBeNull();
   });
 
   it('変換中と、補完を付けない欄では出さない', () => {

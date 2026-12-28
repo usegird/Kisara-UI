@@ -79,6 +79,9 @@ available under the MIT License two years after we make it available.
 This is a summary. The text in [`LICENSE`](LICENSE) governs.
 
 Images, text and other content you generate with KisaraUI are not restricted by this license.
+However, the models you use may have their own licenses or terms, and some of them also cover
+the content you generate. Check the license of each model and comply with it.
+
 The Terms of Service and the Privacy Policy in [`legal/`](legal/) are **not** part of the
 licensed software: they are (c) Usegrid institute, all rights reserved, and apply only to the official
 deployment. If you deploy or redistribute KisaraUI, replace them with your own texts

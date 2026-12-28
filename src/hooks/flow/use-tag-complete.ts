@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import {
   canCompleteWord,
@@ -14,6 +14,8 @@ import { insertAtCaret, isQuietInput } from '@/lib/insert-at-caret';
 import { useTagsStore } from '@/store/use-tags-store';
 
 const MAX_SUGGESTIONS = 20;
+const DELETE_WAIT_MS = 300;
+const DELETE_INPUT_PREFIX = 'delete';
 
 export interface TagSuggestions {
   readonly matches: readonly TagMatch[];
@@ -72,6 +74,33 @@ function isForceKey(event: React.KeyboardEvent): boolean {
   return event.ctrlKey && (event.key === ' ' || event.code === 'Space');
 }
 
+function isDeleteInput(event: React.FormEvent<HTMLTextAreaElement>): boolean {
+  const { nativeEvent } = event;
+  return nativeEvent instanceof InputEvent && nativeEvent.inputType.startsWith(DELETE_INPUT_PREFIX);
+}
+
+interface DeletePause {
+  readonly start: (field: HTMLTextAreaElement, run: () => void) => void;
+  readonly cancel: () => void;
+}
+
+function useDeletePause(onStart: () => void): DeletePause {
+  const timer = useRef<number | undefined>(undefined);
+  const cancel = (): void => window.clearTimeout(timer.current);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  return {
+    cancel,
+    start: (field, run) => {
+      cancel();
+      onStart();
+      const caret = field.selectionStart;
+      timer.current = window.setTimeout(() => {
+        if (field.selectionStart === caret) run();
+      }, DELETE_WAIT_MS);
+    },
+  };
+}
+
 export function useTagComplete(enabled: boolean): TagComplete {
   const merged = useTagsStore((state) => state.merged);
   const [open, setOpen] = useState<OpenState | null>(null);
@@ -79,16 +108,27 @@ export function useTagComplete(enabled: boolean): TagComplete {
   const fieldRef = useRef<HTMLTextAreaElement | null>(null);
   const composing = useRef(false);
   const dismissed = useRef<string | null>(null);
+  const pause = useDeletePause(() => setOpen(null));
 
-  const close = (): void => setOpen(null);
+  const close = (): void => {
+    pause.cancel();
+    setOpen(null);
+  };
 
   const update = (field: HTMLTextAreaElement, forced: boolean): void => {
+    pause.cancel();
     fieldRef.current = field;
     const quiet = composing.current || isQuietInput(field);
     const token = enabled && !quiet ? tokenOf(field) : null;
     if (token !== null && dismissed.current !== token.word) dismissed.current = null;
     const how = { forced, dismissed: dismissed.current };
     setOpen(token === null ? null : openAt(field, token, merged, how));
+  };
+
+  const onInput = (event: React.FormEvent<HTMLTextAreaElement>): void => {
+    const field = event.currentTarget;
+    if (isDeleteInput(event)) pause.start(field, () => update(field, false));
+    else update(field, false);
   };
 
   const pick = (index: number): void => {
@@ -103,15 +143,6 @@ export function useTagComplete(enabled: boolean): TagComplete {
     insertAtCaret(field, text);
   };
 
-  const move = (step: number): void => {
-    setOpen((current) => {
-      if (current === null) return null;
-      const count = current.suggestions.matches.length;
-      const active = (current.suggestions.active + step + count) % count;
-      return { ...current, suggestions: { ...current.suggestions, active } };
-    });
-  };
-
   const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>): boolean => {
     if (event.nativeEvent.isComposing) return false;
     if (isForceKey(event)) {
@@ -121,6 +152,7 @@ export function useTagComplete(enabled: boolean): TagComplete {
       return true;
     }
     if (open === null) return false;
+    const move = (step: number): void => setOpen((current) => movedBy(current, step));
     const handled = keyAction(event.key, open.suggestions.active, { move, pick });
     if (handled === 'escape') dismissed.current = open.token.word;
     if (handled === 'escape') close();
@@ -133,11 +165,11 @@ export function useTagComplete(enabled: boolean): TagComplete {
   return {
     suggestions: open?.suggestions ?? null,
     listId,
-    optionId: (index) => `${listId}-${String(index)}`,
+    optionId: (index) => optionIdOf(listId, index),
     onKeyDown,
     pick,
     field: {
-      onInput: (event) => update(event.currentTarget, false),
+      onInput,
       onSelect: (event) => {
         if (open !== null) update(event.currentTarget, open.forced);
       },
@@ -150,11 +182,31 @@ export function useTagComplete(enabled: boolean): TagComplete {
         composing.current = false;
         update(event.currentTarget, false);
       },
-      'aria-autocomplete': 'list',
-      'aria-controls': open === null ? undefined : listId,
-      'aria-activedescendant':
-        open === null ? undefined : `${listId}-${String(open.suggestions.active)}`,
+      ...listMarks(open, listId),
     },
+  };
+}
+
+function movedBy(open: OpenState | null, step: number): OpenState | null {
+  if (open === null) return null;
+  const count = open.suggestions.matches.length;
+  const active = (open.suggestions.active + step + count) % count;
+  return { ...open, suggestions: { ...open.suggestions, active } };
+}
+
+function optionIdOf(listId: string, index: number): string {
+  return `${listId}-${String(index)}`;
+}
+
+function listMarks(
+  open: OpenState | null,
+  listId: string,
+): Pick<FieldBindings, 'aria-autocomplete' | 'aria-controls' | 'aria-activedescendant'> {
+  return {
+    'aria-autocomplete': 'list',
+    'aria-controls': open === null ? undefined : listId,
+    'aria-activedescendant':
+      open === null ? undefined : optionIdOf(listId, open.suggestions.active),
   };
 }
 

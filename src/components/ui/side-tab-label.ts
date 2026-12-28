@@ -1,7 +1,8 @@
 import { cva } from 'class-variance-authority';
 
 export const sideTabLabel = cva(
-  'inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-sm whitespace-nowrap',
+  `inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-sm whitespace-nowrap
+    [&:lang(en)]:px-1.5 [&:lang(en)]:tracking-tight`,
   {
     variants: {
       active: {

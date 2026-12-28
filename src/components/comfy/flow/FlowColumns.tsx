@@ -18,6 +18,7 @@ import { ErrorBoundary } from '@/components/ui/error-boundary';
 import type { AppInputColumn as AppInputColumnData } from '@/hooks/flow/use-app-input-column';
 import type { NodeEditing } from '@/hooks/flow/use-node-editing';
 import { t } from '@/i18n';
+import { COLUMN_LIMITS } from '@/store/settings-fields/column-widths';
 import { useGraphStore } from '@/store/use-graph-store';
 
 const APP_DIVIDER_OFFSET = -18;
@@ -195,11 +196,11 @@ export function AppGap({
         line="start"
         onResize={onResize}
       />
-      <div className="shrink-0" style={{ width: gapWidth }} aria-hidden />
+      <div className="shrink-0" style={{ marginLeft: gapWidth }} aria-hidden />
       <ColumnDivider
         column="appGap"
         label={t('flow.canvas.appGap')}
-        width={gapWidth}
+        width={gapWidth - COLUMN_LIMITS.appGap.min}
         offset={APP_GAP_DIVIDER_OFFSET + CARD_COLUMN_PADDING_LEFT}
         onResize={onResize}
       />
