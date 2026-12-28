@@ -1,0 +1,162 @@
+@import '../styles/globals.css';
+
+@layer components {
+  .guide-body {
+    @apply bg-background text-foreground;
+  }
+
+  .guide-skip {
+    @apply bg-background text-foreground sr-only z-20 rounded border px-3 py-1.5 focus:not-sr-only
+      focus:fixed focus:top-1 focus:left-1;
+  }
+
+  .guide-header {
+    @apply bg-welcome-header text-welcome-header-foreground sticky top-0 z-10 flex h-10 items-center
+      gap-4 px-4 text-sm sm:px-6 dark:border-b;
+  }
+
+  .guide-header a {
+    @apply underline-offset-4 hover:underline;
+  }
+
+  .guide-languages {
+    @apply ml-auto flex gap-3;
+  }
+
+  .guide-languages [aria-current] {
+    @apply font-semibold;
+  }
+
+  .guide-layout {
+    @apply mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)]
+      xl:grid-cols-[15rem_minmax(0,1fr)_13rem];
+  }
+
+  .guide-side {
+    @apply sticky top-10 hidden h-[calc(100svh-2.5rem)] overflow-y-auto py-6 text-[0.8125rem];
+  }
+
+  .guide-nav {
+    @apply lg:block;
+  }
+
+  .guide-toc {
+    @apply xl:block;
+  }
+
+  .guide-side h2 {
+    @apply mt-5 mb-1 font-semibold first:mt-0;
+  }
+
+  .guide-side a {
+    @apply text-muted-foreground hover:text-foreground block rounded px-2 py-1 leading-snug;
+  }
+
+  .guide-side a[aria-current] {
+    @apply bg-accent text-accent-foreground font-medium;
+  }
+
+  .guide-main {
+    @apply w-full max-w-3xl min-w-0 py-8 text-[0.9375rem] leading-7;
+  }
+
+  .guide-main h1 {
+    @apply mb-6 text-2xl leading-tight font-semibold;
+  }
+
+  .guide-main h2 {
+    @apply mt-10 mb-3 scroll-mt-14 border-b pb-1.5 text-xl leading-snug font-semibold;
+  }
+
+  .guide-main h3 {
+    @apply mt-7 mb-2 scroll-mt-14 text-base font-semibold;
+  }
+
+  .guide-main :is(p, ul, ol, pre, .guide-table, .guide-image) {
+    @apply my-4;
+  }
+
+  .guide-main .guide-place {
+    @apply text-muted-foreground mt-0 mb-2 text-xs;
+  }
+
+  .guide-main ul {
+    @apply list-disc pl-6;
+  }
+
+  .guide-main ol {
+    @apply list-decimal pl-6;
+  }
+
+  .guide-main li {
+    @apply my-1.5;
+  }
+
+  .guide-main :is(p, li, td) a {
+    @apply underline underline-offset-2 hover:opacity-80;
+  }
+
+  .guide-main code {
+    @apply bg-muted rounded px-1 py-0.5 font-mono text-[0.875em] wrap-anywhere;
+  }
+
+  .guide-main pre {
+    @apply bg-muted overflow-x-auto rounded-md border p-3 leading-6;
+  }
+
+  .guide-main pre code {
+    @apply bg-transparent p-0 [overflow-wrap:normal];
+  }
+
+  .guide-table {
+    @apply overflow-x-auto;
+  }
+
+  .guide-table table {
+    @apply w-full border-collapse text-sm leading-6;
+  }
+
+  .guide-table :is(th, td) {
+    @apply min-w-28 border px-3 py-1.5 text-left align-top;
+  }
+
+  .guide-table th {
+    @apply bg-muted font-semibold;
+  }
+
+  .guide-main .guide-note {
+    @apply bg-muted border-muted-foreground rounded-r-md border-l-4 px-4 py-2.5;
+  }
+
+  .guide-main .guide-important {
+    @apply border-warning;
+  }
+
+  .guide-image {
+    @apply block;
+  }
+
+  .guide-image img {
+    @apply h-auto max-w-full rounded-lg border;
+  }
+
+  .guide-icon {
+    @apply mx-0.5 inline size-[1.1em] align-[-0.15em];
+  }
+
+  .guide-pager {
+    @apply mt-12 flex flex-wrap justify-between gap-3 border-t pt-5 text-sm;
+  }
+
+  .guide-pager a {
+    @apply hover:bg-accent flex flex-col rounded border px-4 py-2 leading-snug;
+  }
+
+  .guide-pager span {
+    @apply text-muted-foreground text-xs;
+  }
+
+  .guide-pager [rel='next'] {
+    @apply ml-auto text-right;
+  }
+}

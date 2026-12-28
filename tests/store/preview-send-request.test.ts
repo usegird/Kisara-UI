@@ -1,0 +1,121 @@
+// @vitest-environment jsdom
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { EMPTY_CHARACTER } from '@/chat/card';
+import type { LoreLibrary } from '@/chat/chat-sources';
+import { NO_SEMANTIC_HITS } from '@/chat/semantic';
+import { installLlmPort } from '@/store/ports/llm-port';
+import { previewSendRequest, provideChatTools, useChatStore } from '@/store/use-chat-store';
+import { useConnectionStore } from '@/store/use-connection-store';
+import { useLlmProfilesStore } from '@/store/use-llm-profiles-store';
+import { useSettingsStore } from '@/store/use-settings-store';
+
+import {
+  chat,
+  chatMessage,
+  fakeLlmPort,
+  loreEntry,
+  profile,
+  sampleComposition,
+  setDefaultLlm,
+  type FakeLlmPort,
+} from '../helpers/llm';
+
+const LIBRARY: LoreLibrary = { dictionaries: {} };
+const TOOL = {
+  type: 'function' as const,
+  function: { name: 'make_image', description: 'Make.', parameters: {} },
+};
+
+let port: FakeLlmPort;
+
+beforeEach(() => {
+  port = fakeLlmPort();
+  installLlmPort(port);
+  setDefaultLlm();
+  useLlmProfilesStore.setState({ profiles: [profile()] });
+  useSettingsStore.setState({
+    llmSystemPrompt: 'System.',
+    squashSystemMessages: false,
+    llmParams: { temperature: 0.5 },
+  });
+  provideChatTools({
+    definitions: () => [TOOL],
+    check: () => ({ kind: 'waiting' }),
+  });
+  useConnectionStore.of('').setState({ status: 'connected' });
+  useChatStore.setState({ chats: {}, places: {}, saveStates: {}, pending: {}, drafts: {} });
+});
+
+afterEach(() => {
+  useConnectionStore.of('').setState({ status: 'disconnected' });
+  useChatStore.getState().unload('c1');
+  provideChatTools({
+    definitions: () => [],
+    check: () => ({ kind: 'invalid', problem: { code: 'unknown-tool' } }),
+  });
+  useSettingsStore.setState({ llmSystemPrompt: '', llmParams: {} });
+});
+
+function outlineChat(): ReturnType<typeof chat> {
+  const composition = sampleComposition();
+  const items = composition.items.map((item) =>
+    item.marker === null ? { ...item, content: `item:${item.id}` } : item,
+  );
+  const base = chat(
+    [chatMessage('u0', 'user', ['hello']), chatMessage('a0', 'assistant', ['hi there'])],
+    { prompt: { ...composition, items } },
+  );
+  const step = loreEntry({
+    keys: ['outline'],
+    constant: true,
+    comment: 'Step 1',
+    content: 'STEP ONE',
+    depth: { depth: 0, role: 'system' },
+  });
+  return { ...base, lorebooks: [{ id: 'book', name: '##outline', entries: [step] }] };
+}
+
+describe('送る生データを表示', () => {
+  it('入力欄の文を今回のメッセージとして入れ、送った要求と同じになる（tools・生成の設定を含む）', async () => {
+    useChatStore.getState().put('c1', outlineChat());
+    useChatStore.getState().setDraft('c1', 'TYPED');
+    const preview = previewSendRequest('c1', LIBRARY, NO_SEMANTIC_HITS);
+    expect(preview?.messages.some((message) => message.content === 'TYPED')).toBe(true);
+    expect(preview?.tools).toEqual([TOOL]);
+
+    useChatStore.getState().send('c1');
+    await vi.waitFor(() => expect(port.requests).toHaveLength(1));
+    expect(JSON.stringify(port.requests[0])).toBe(JSON.stringify(preview));
+  });
+
+  it('ComfyUI につないでいない間は Comfy Workflow のツールを送らない', () => {
+    useConnectionStore.of('').setState({ status: 'disconnected' });
+    useChatStore.getState().put('c1', outlineChat());
+    const preview = previewSendRequest('c1', LIBRARY, NO_SEMANTIC_HITS);
+    expect(preview?.tools ?? []).toEqual([]);
+  });
+
+  it('打っていなければ、会話の発言だけで組み立てる', () => {
+    useChatStore.getState().put('c1', outlineChat());
+    const preview = previewSendRequest('c1', LIBRARY, NO_SEMANTIC_HITS);
+    expect(preview?.messages.at(-1)?.role).not.toBe('assistant');
+    expect(preview?.messages.some((message) => message.content === 'STEP ONE')).toBe(true);
+    expect(useChatStore.getState().chats.c1?.messages).toHaveLength(2);
+  });
+
+  it('発言の {{char}}・{{user}} は、送るときと同じく置き換えた形で出す', () => {
+    const direction = chatMessage('u1', 'user', ['{{char}} greets {{user}}.']);
+    const base = outlineChat();
+    useChatStore.getState().put('c1', {
+      ...base,
+      messages: [...base.messages, direction],
+      character: { ...EMPTY_CHARACTER, name: 'Aoi' },
+      persona: { name: 'Noa', description: '' },
+    });
+    const preview = previewSendRequest('c1', LIBRARY, NO_SEMANTIC_HITS);
+    const sent = JSON.stringify(preview?.messages);
+    expect(sent).toContain('Aoi greets Noa.');
+    expect(sent).not.toContain('{{char}}');
+  });
+});

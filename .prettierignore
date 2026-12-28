@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-profiling/
+.dev-data/
+pnpm-lock.yaml
+
+workflow_sample/
+tests/fixtures/
+
+*.md

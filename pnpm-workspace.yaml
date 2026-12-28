@@ -1,0 +1,7 @@
+allowBuilds:
+  onnxruntime-node: false
+  protobufjs: false
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+trustPolicyExclude:
+  - semver@6.3.1

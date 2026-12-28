@@ -1,0 +1,3133 @@
+{
+  "common": {
+    "fileTooLarge": "{name} is too large to open (limit {size} MB).",
+    "imageTooManyPixels": "{name} has too many pixels to open (limit {megapixels} megapixels).",
+    "close": "Close",
+    "clearAllToasts": "Clear all",
+    "toastCount": "×{count}",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "delete": "Delete",
+    "deleteConfirm": "Delete",
+    "clearConfirm": "Clear",
+    "save": "Save",
+    "open": "Open",
+    "retry": "Retry",
+    "loading": "Loading…",
+    "unsaved": {
+      "title": "Unsaved changes",
+      "close": "Your changes are not saved. Close anyway?",
+      "switch": "Your changes are not saved. Switch anyway?"
+    }
+  },
+  "tour": {
+    "label": "Tour",
+    "startNotice": "This starts “{name}”.",
+    "progress": "{current} / {total}",
+    "next": "Next",
+    "back": "Previous step",
+    "forward": "Next step",
+    "done": "Done",
+    "close": "End tour",
+    "perform": "Do it",
+    "returnToTab": "Go back to the tab this tour opened.",
+    "show": "Show",
+    "targetMissing": "What this step points to is not on the screen.",
+    "targetCovered": "What this step points to is hidden behind something else. Close or move what is on top."
+  },
+  "glossary": {
+    "activity": "Activity",
+    "card": "Card",
+    "variablesPanel": "Variables panel",
+    "variableBox": "Variable box",
+    "outputAnchor": "Output anchor",
+    "chip": "Chip",
+    "appInputs": "App inputs",
+    "runPanel": "Run panel",
+    "tab": "Tab",
+    "viewer": "Viewer",
+    "docked": "Docked",
+    "floating": "Floating",
+    "popOut": "Pop-out window",
+    "sideLane": "Side lane",
+    "outline": "Outline"
+  },
+  "format": {
+    "seconds": "{seconds}s",
+    "minutesSeconds": "{minutes}m {seconds}s",
+    "secondsPerStep": "{seconds} s/it",
+    "stepsPerSecond": "{rate} it/s",
+    "elapsed": "{minutes}m {seconds}s",
+    "empty": "(empty)"
+  },
+  "terms": {
+    "title": "Terms of Use",
+    "revisedSummary": "New terms apply from {date}.",
+    "version": "Revision {revision} · effective {date}",
+    "accept": "Agree and start",
+    "conditionsHeading": "Precautions for use (excerpted from the Terms of Use)",
+    "condition2": "The data you create and set in this tool (including chats and images) lives in the browser's storage, so it can be lost when you clear the cache or site data, through mistaken operations, or through defects in the browser or the tool. Some browsers, such as Safari, automatically clean up their storage, so export the data you need each time or save it in some other way.",
+    "condition3": "Unintended incidents such as breakdowns or large bills can occur. Watch the screen while processing is running, and always stop it before leaving your seat.",
+    "condition4": "Use the version delivered from our official domain, in the latest version of a currently maintained browser such as Chrome, Edge, Firefox or Safari. We verify how the tool runs in Chrome.",
+    "consent": "I am at least 18 and of legal age where I live, and I agree to the terms of use and the privacy policy",
+    "noticeTitle": "Usage notes",
+    "noticeCheck": "I have read the {notice}",
+    "noticeCheckLabel": "I have read the usage notes",
+    "noticeIntro": "At first glance this tool may look as if it runs on a server at the URL, but the processing happens in your browser (locally). Please understand that, technically and morally alike, it is much the same as operating downloaded software on your own PC.\nBecause of how it works, we can neither monitor how it runs nor stop it on the spot when something goes wrong (Terms of Use, Article 2). Your operation of the tool, and the fees and any other events it causes at the Destinations, are under your control (Article 4). Fees and other charges at the Destinations are borne by you, and we do not reimburse them (Article 8).\nThe points that need particular attention are excerpted and supplemented below. The exact content is governed by the Terms of Use.",
+    "noticeAi4": "Today's AI has no mind; it only predicts a natural continuation of the text. Avoid conversations that use it for counseling or as an emotional anchor.",
+    "noticeAi3": "Treat the output as a reference only. Do not rely on it for professional judgments such as medical, legal or tax matters, or for decisions that matter to you.",
+    "noticeAi2": "Depending on the provider, input may be used for training and could leak unintentionally. Do not enter confidential information such as personal data or credentials.",
+    "noticeAi1": "AI can be wrong or produce false output. Do not take information at face value, and always check generated content before using it or showing it to others (Article 5).",
+    "noticeAiHeading": "About AI output",
+    "notice1": "Because of how the tool works, a single action may automatically send repeated, multiple requests to the Destination (Article 8).",
+    "noticeConfirm": "I have read this",
+    "agreements": "Terms and notices",
+    "notAgreed": "Not confirmed",
+    "agreedAt": "{date} confirmed",
+    "landingSummary": "Please review the {terms} and {privacy}."
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "version": "Effective {date}"
+  },
+  "accessibility": {
+    "title": "Accessibility statement",
+    "date": "Prepared {date}",
+    "body": "1. Commitment\nKisaraUI is designed with accessibility in mind, and we aim for the node list, the input fields, reordering and adding nodes to be operable with the keyboard alone.\n\n2. Scope\nThe screens of KisaraUI (the whole app running on this page). Content returned by the ComfyUI and LLM servers and services you connect to (generated images and text, node names, etc.) and the screens of those providers are not included.\n\n3. Target and conformance status\nWe aim for WCAG 2.1 Level AA and also take JIS X 8341-3:2016 Level AA into consideration. However, conformance has not been verified or guaranteed. In the wording of the Web Accessibility Infrastructure Committee (WAIC) of Japan, this corresponds to \"配慮\" (taken into consideration).\n\n4. How we check\nDuring development we check that the app can be operated with the keyboard alone, using automated tests and validation tools.\n\n5. Known limitations\n- The links between nodes in a workflow are drawn as a picture; the picture itself is not read aloud. The connections can be followed through names and text.\n- Images generated by the services you connect to are not described in text.\n\n6. Feedback\nPlease send us anything that is hard to use through the contact form (https://contact.kisara-ui.com)."
+  },
+  "settings": {
+    "language": {
+      "label": "Language"
+    },
+    "theme": {
+      "label": "Theme",
+      "system": "Follow system",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "tabs": {
+      "heading": "Tab layout",
+      "chatFirst": "Keep chat tabs on the left",
+      "wrap": "Wrap tabs that do not fit onto more rows"
+    },
+    "loraFormat": {
+      "label": "LoRA prompt format",
+      "note": "Use [] to name a key, such as [activation text]. Separate keys with | to use the key on the right when the value is not set."
+    },
+    "nodeDisplay": {
+      "heading": "Node display"
+    },
+    "passedLines": {
+      "label": "Also show lines to passed nodes",
+      "note": "Also draws variable lines whose target card has scrolled above the card column."
+    },
+    "slideshow": {
+      "label": "Slideshow interval (seconds)",
+      "note": "How often the image viewer slideshow moves to the newer page.",
+      "increase": "Increase by 1 s",
+      "decrease": "Decrease by 1 s"
+    },
+    "outputSave": {
+      "label": "Viewer transfer destination",
+      "note": "Where images saved from the image viewer go. %date:yyyy-MM-dd% becomes the date and %session% the session name; a serial number and the extension are added at the end."
+    },
+    "storage": {
+      "heading": "Browser data",
+      "manage": "Manage storage",
+      "hint": "Shows what KisaraUI keeps in this browser and in the ComfyUI user folder."
+    },
+    "runHistory": {
+      "heading": "History",
+      "label": "Keep prompt history",
+      "note": "When enabled, prompt history keeps being recorded to user/kisara/history.",
+      "limitLabel": "Runs kept per session",
+      "limitNote": "When a session's history exceeds this, the oldest runs are removed."
+    },
+    "safeguards": {
+      "heading": "Safeguards",
+      "note": "The limiters that prevent excessive runs cannot be changed.",
+      "show": "Show",
+      "repeatFailureLimit": "Repeat: stop after consecutive failures",
+      "repeatMinIntervalMs": "Repeat: minimum interval (ms)",
+      "repeatMaxRuns": "Repeat: maximum runs",
+      "llmRequestInputMax": "LLM: max input per request (tokens)",
+      "llmWindowMinutes": "LLM: counting window (minutes)",
+      "llmWindowOutputLimit": "LLM: max output per window (tokens)",
+      "llmWindowInputLimit": "LLM: max input per window (tokens)",
+      "llmSilentMinutes": "LLM: stop when nothing arrives (minutes)",
+      "llmToolRoundMax": "LLM: max follow-ups per message",
+      "toolAutoRunMax": "Workflow: runs without confirmation per reply"
+    },
+    "diagnostics": {
+      "heading": "Log level",
+      "note": "Sets how detailed the logs kept temporarily in the browser are.",
+      "level": {
+        "error": "Error",
+        "warn": "Warning",
+        "info": "Info",
+        "debug": "Debug"
+      },
+      "open": "> Export logs",
+      "verbose": "Collecting detailed logs",
+      "dialog": {
+        "title": "Export logs",
+        "intro": "Exports a file for bug reports. The app does not send it anywhere, so provide it separately, for example through the {form}.",
+        "contactForm": "contact form",
+        "counts": "{faults} errors · {events} recorded operations",
+        "levels": "Log level: ComfyUI {comfy} · LLM {llm}",
+        "sections": "Included in the file",
+        "group": {
+          "general": "General",
+          "comfy": "ComfyUI",
+          "llm": "LLM"
+        },
+        "section": {
+          "format": "File type, export time and log levels",
+          "faults": "Errors that occurred (message, where, and stack trace)",
+          "app": "KisaraUI version",
+          "environment": "Browser type, language, screen size, CPU and memory amount",
+          "settings": "Settings chosen with switches and options (free text is not included)",
+          "comfyEvents": "Operation log (as much as the log level records)",
+          "comfySystem": "ComfyUI version and GPU name",
+          "comfyConnection": "Connection state (whether connected and the kind of the latest failure)",
+          "comfyUrl": "Destination URL",
+          "workflowShape": "Node types and counts in the open workflow",
+          "definitionSources": "Installed custom node names and their node counts",
+          "llmEvents": "Operation log (as much as the log level records)",
+          "llmConnection": "Destination type (local or external, https or not)",
+          "llmUrl": "Destination URL",
+          "llmParams": "Generation settings (numbers such as temperature)"
+        },
+        "content": "Content of the file",
+        "loading": "Reading…",
+        "size": "{size} KB",
+        "export": "Export",
+        "clear": "Clear logs",
+        "clearTitle": "Clear the logs?",
+        "clearDescription": "All recorded errors and operations are deleted. The log levels stay as they are."
+      }
+    }
+  },
+  "connection": {
+    "guide": {
+      "summary": {
+        "httpError": "The server returned an HTTP error.",
+        "httpStatus": "The server returned HTTP {status}.",
+        "cors": "ComfyUI is responding, but it does not allow access from this page (CORS).",
+        "down": "The server is not responding",
+        "downTarget": "{target} is not responding",
+        "corsOrDown": "ComfyUI is not running, or it does not allow access from this page.",
+        "localNetwork": "The browser is blocking access to the local network.",
+        "mixedContent": "The browser does not allow an https page to connect to ComfyUI over http.",
+        "timeout": "The server was found, but it did not respond in time.",
+        "badResponse": "Connected, but something other than ComfyUI is responding.",
+        "offline": "The browser is offline.",
+        "unknown": "Could not connect.",
+        "forbiddenRun": "ComfyUI rejected the run from this page (403)."
+      },
+      "steps": {
+        "addCorsFlag": "Restart ComfyUI with {flag} added to its launch options",
+        "allowThroughProxy": "If a reverse proxy or authentication sits in between, allow access from this page in its settings",
+        "checkUrlIsComfy": "Check that the URL points to ComfyUI itself",
+        "includePathPrefix": "Behind a reverse proxy, include the path prefix (e.g. https://example.com/comfy)",
+        "updateForFeatures": "Older ComfyUI versions may lack /features, which is used to check the connection. Consider updating.",
+        "checkConsole": "Check the ComfyUI console for errors",
+        "waitAndRetry": "If ComfyUI just started, wait a moment and retry",
+        "checkProxy": "Check whether a reverse proxy or authentication sits in between",
+        "restartFully": "After editing the launch batch file or script, stop ComfyUI completely and start it again",
+        "checkTarget": "Check that it is running and that the URL and port are correct",
+        "checkRunning": "Check that ComfyUI is running (opening the server URL directly in the browser shows its page)",
+        "checkUrlAndPort": "Check that the server URL and port are correct (default is 8188)",
+        "allowPrompt": "Choose \"Allow\" in the permission prompt shown in the address bar",
+        "allowFromSiteIcon": "If no prompt appears, allow local network access for this site from the icon on the left of the address bar",
+        "openOnSameMachine": "If it still cannot connect, open this page on the same machine as ComfyUI",
+        "reopenWithHttp": "Reopen this page over http",
+        "publishHttps": "Or serve ComfyUI over https (set up a reverse proxy)",
+        "waitForModels": "Right after startup, model loading can cause delays. Wait a moment and retry.",
+        "checkHeavyWork": "Check the ComfyUI console for other heavy work in progress",
+        "checkPortService": "Check that the URL port does not point to another service",
+        "reconnectNetwork": "Retry after reconnecting to the network",
+        "checkUrlAndRetry": "Check the URL and retry",
+        "restartWithCors": "Restart ComfyUI with --enable-cors-header {origin}",
+        "writesOnlyRejected": "Note that reads may succeed while only write requests such as runs are rejected"
+      }
+    },
+    "status": {
+      "socket": {
+        "connecting": "Connecting",
+        "open": "Receiving",
+        "reconnecting": "Reconnecting",
+        "closed": "Disconnected"
+      },
+      "retry": "Retry ({attempt}/{max})",
+      "unresponsiveRetry": "No response, retry ({attempt}/{max})",
+      "connecting": "Connecting…",
+      "failed": "Connection failed",
+      "connected": "Connected",
+      "timeout": "Timed out",
+      "disconnected": "Not connected",
+      "progress": "Progress: {state}",
+      "progressGaveUp": "Progress: disconnected (no response after {count} reconnect attempts)",
+      "progressDropped": "Progress: disconnected (dropped {count} times while running. Press Connect to use it again)"
+    }
+  },
+  "nodeSearch": {
+    "result": {
+      "inputs": "Inputs: {types}",
+      "outputs": "Outputs: {types}",
+      "none": "none"
+    },
+    "anyType": {
+      "label": "Include *",
+      "title": "Count slots that accept anything (*) as matching types"
+    },
+    "search": {
+      "addPlaceholder": "Search by node name",
+      "referencePlaceholder": "Search by node or slot name"
+    },
+    "listColumn": "Left column",
+    "reference": {
+      "type": "Type",
+      "typeOutputs": "Outputs that can provide this type",
+      "typeInputs": "Inputs that can accept this type",
+      "typeFilter": "Filter by type",
+      "nodes": "Nodes to reference",
+      "outputsList": "Source outputs",
+      "inputsList": "Target inputs",
+      "noOutputs": "No outputs to link",
+      "noInputs": "No inputs to link",
+      "linked": "Linked",
+      "linkedTitle": "Already linked. Choosing this replaces the link."
+    },
+    "filter": {
+      "input": "Input",
+      "inputTitle": "Nodes that can accept this type",
+      "inputFilter": "Filter by input type",
+      "output": "Output",
+      "outputTitle": "Nodes that can output this type",
+      "outputFilter": "Filter by output type",
+      "unspecified": "Any"
+    },
+    "empty": {
+      "noDefinitions": "Node definitions are not loaded. Connect to ComfyUI.",
+      "filtered": "No matching nodes (clear filters to see more)",
+      "none": "No matching nodes"
+    },
+    "mode": {
+      "label": "How to add",
+      "add": "Add node",
+      "reference": "Reference node",
+      "referenceTitle": "Link to an existing node",
+      "referenceDisabled": "Unavailable without a starting slot (available when opened from an input or output triangle)"
+    },
+    "refresh": {
+      "label": "Reload node definitions",
+      "title": "Reload node definitions (not updated automatically)",
+      "failed": "Reloading node definitions failed: {error}"
+    },
+    "nav": {
+      "categories": "Categories",
+      "all": "All"
+    }
+  },
+  "nodeSettings": {
+    "title": "{name} settings",
+    "x": "x",
+    "y": "y",
+    "width": "Width",
+    "height": "Height",
+    "pinned": "Pinned",
+    "pinnedTitle": "Keeps the node from being moved in ComfyUI. Cleared when this app moves the node.",
+    "auto": "Auto",
+    "extra": {
+      "one": "Other fields (read-only, {count} item)",
+      "other": "Other fields (read-only, {count} items)"
+    }
+  },
+  "modelPicker": {
+    "folder": {
+      "loras": "LoRA",
+      "checkpoints": "Model"
+    },
+    "title": "Choose {kind}",
+    "close": "Close {kind} picker",
+    "refresh": {
+      "label": "Reload {kind} list",
+      "title": "Reload the list (not updated automatically)"
+    },
+    "directory": "Directories",
+    "directoryToggle": {
+      "show": "Show folders",
+      "pin": "Pin folders (always show)",
+      "unpin": "Unpin folders (hide)"
+    },
+    "nothingSelected": "Click a card to select it",
+    "decide": {
+      "toolbar": "{kind} confirmation",
+      "label": "Confirm {kind}",
+      "title": "Choose {name} and close (double-click or Enter also works)",
+      "insertTitle": "Set the {kind} and close"
+    },
+    "insert": {
+      "label": "Insert {kind} at the caret without closing"
+    },
+    "filter": {
+      "toolbar": "{kind} filters",
+      "label": "Filter {kind}",
+      "placeholder": "Filter by name"
+    },
+    "sort": {
+      "name": "Name",
+      "modified": "Date modified",
+      "created": "Date created",
+      "size": "Size",
+      "ascending": "{name}, ascending (click for descending)",
+      "descending": "{name}, descending (click for ascending)",
+      "pick": "Sort by {name}",
+      "setAscending": "{name}, ascending",
+      "setDescending": "{name}, descending"
+    },
+    "cardHeight": {
+      "label": "Height",
+      "input": "Card height (px)"
+    },
+    "grid": {
+      "loading": "Loading list…",
+      "empty": "No matching {kind}",
+      "loadingMore": "Loading… {shown} / {total}"
+    },
+    "infoDock": {
+      "bottom": "Show info below",
+      "right": "Show info on the right"
+    },
+    "infoPane": "Info",
+    "field": {
+      "open": "{label}: {value} (choose {kind})",
+      "clear": "{action}: {label}"
+    },
+    "card": {
+      "current": "Current value"
+    },
+    "info": {
+      "panel": "Model info",
+      "preview": "Preview of {name}",
+      "close": "Close info",
+      "type": "type",
+      "copyName": "Copy the name of {name}",
+      "size": "Size",
+      "modified": "Modified date",
+      "created": "Created date",
+      "name": "name",
+      "baseModel": "base model",
+      "network": "Network",
+      "loading": "Loading info…",
+      "error": "Could not get info: {error}",
+      "noEmbedded": "No embedded info",
+      "triggerWords": "ss_tag_frequency",
+      "copyTriggerWords": "Copy all frequent training words",
+      "insertTriggerWords": "Insert all frequent training words at the caret",
+      "notes": "txt",
+      "notesLoading": "Loading txt…",
+      "notesFailed": "Could not read txt: {error}",
+      "notesChanged": "The note was changed elsewhere. Reopen it before editing.",
+      "notesSave": "Save txt",
+      "notesEdit": "Edit txt",
+      "notesCancel": "Stop editing txt",
+      "notesSaving": "Saving…",
+      "notesSaved": "Saved",
+      "notesSaveFailed": "Could not save: {error}",
+      "copyNotes": "Copy txt",
+      "insertNotes": "Insert txt at the caret",
+      "json": "JSON",
+      "jsonLoading": "Loading the JSON…",
+      "jsonFailed": "Could not read the JSON: {error}",
+      "jsonEdit": "Edit {key}",
+      "jsonCancel": "Stop editing {key}",
+      "jsonSave": "Save {key}",
+      "copyActivationText": "Copy the activation text",
+      "insertActivationText": "Insert the activation text at the caret",
+      "allEntries": "model data"
+    }
+  },
+  "imagePicker": {
+    "readFailed": "Could not load the image: {reason}",
+    "directory": "Folders",
+    "card": {
+      "rename": "Rename {name}"
+    },
+    "kind": "Image",
+    "title": "Choose an image",
+    "refresh": {
+      "label": "Reload image list",
+      "title": "Reload the options of this node (not updated automatically)"
+    },
+    "decide": {
+      "toolbar": "Image confirmation",
+      "label": "Confirm image"
+    },
+    "filter": {
+      "toolbar": "Image filters",
+      "label": "Filter images"
+    },
+    "empty": "No matching images",
+    "upload": {
+      "label": "Upload images",
+      "title": "Upload images (you can also drop files here). Saved in the ComfyUI temp folder (cleared on restart)",
+      "drop": "Drop to upload",
+      "renamed": "Saved under a different name: {names}",
+      "notImage": "Only image files can be uploaded",
+      "noConnection": "Not connected to ComfyUI",
+      "failed": "Upload failed: {reason}",
+      "skipped": "Files that are not images were skipped"
+    },
+    "temp": {
+      "saveLabel": "Save {name} to the input folder",
+      "saveTitle": "Save to the input folder (keeps it after ComfyUI restarts)",
+      "saved": "Saved to the input folder: {name}",
+      "saveFailed": "Could not save to the input folder: {reason}",
+      "gone": "This image is gone from ComfyUI (temp is cleared on restart). Choose another image."
+    }
+  },
+  "insertBar": {
+    "label": "Insert",
+    "waiting": "Loading list",
+    "noTarget": "First place the caret in the field to insert into",
+    "lora": {
+      "title": "Choose a LoRA and insert it at the caret",
+      "label": "Insert LoRA",
+      "triggersFailed": "Could not get the frequent training words: {message}",
+      "memoFailed": "Could not get txt: {message}",
+      "jsonFailed": "Could not get the JSON: {message}"
+    },
+    "style": {
+      "title": "Open the style editor (confirm or double-click to insert at the caret)",
+      "label": "Open styles"
+    },
+    "wildcard": {
+      "title": "Open the wildcard list (confirm or double-click to insert at the caret)",
+      "label": "Insert wildcard"
+    },
+    "tag": {
+      "title": "Open the tag dictionaries to view and edit them",
+      "label": "Open tag dictionaries"
+    },
+    "tool": {
+      "label": "Call settings from LLM",
+      "title": "Settings for calling this workflow from the LLM in a chat"
+    },
+    "sources": {
+      "offline": "Not connected",
+      "loraNoRoute": "The server has no route for the model list",
+      "loraUnavailable": "Could not get the model list from the server. Open it to see why and reload.",
+      "stylesUnavailable": "Could not read the style table (styles.csv) on the server. Open it to see why and reload.",
+      "wildcardsNoRoute": "The server has no wildcard route (Impact Pack is required)",
+      "wildcardsFailed": "Could not get the wildcard list from the server. Open it to see why and reload.",
+      "tagsUnavailable": "Could not read the tag dictionaries on the server. Open it to see why and reload."
+    }
+  },
+  "comfy": {
+    "workspace": {
+      "taskDetail": "Task details",
+      "imageView": "Image view",
+      "image": "Image",
+      "workflow": "Workflow",
+      "closeTab": "Close this tab",
+      "closeTabTitle": "Unsaved edits will be lost"
+    },
+    "connection": {
+      "remoteTitle": "Notice on connecting to an external ComfyUI",
+      "remoteNotice": "You are about to connect to a ComfyUI outside your own device or private network. Before connecting, please note:\n- Running workflows uses that ComfyUI's GPU and changes its state.\n- On paid hosting, the provider charges you based on usage time or runs. Checking the fees and managing how often, how long and at what cost you use it is up to you (Terms of Use, Article 4). We do not reimburse fees (Article 8).\n- On a shared server, its administrator and other users may be able to see what you send and generate.\n- Please use the server in line with its terms of use and applicable laws.\n- Our liability for damage arising from your use of external servers is as set out in Article 11 of the Terms of Use.\nIf you agree, please connect.",
+      "remoteAgree": "Agree and connect",
+      "remoteCancel": "Cancel",
+      "urlLabel": "ComfyUI URL to connect to",
+      "connect": "Connect",
+      "needsConnection": "Connect first",
+      "definitionCount": {
+        "one": "{count} node definition",
+        "other": "{count} node definitions"
+      }
+    },
+    "connect": {
+      "heading": "Connect to ComfyUI",
+      "launchStep": "1. Start ComfyUI with access allowed",
+      "launchNote": "Add the launch option to the command that starts ComfyUI, as below.",
+      "launchWhy": "This UI runs locally in your browser, but depending on ComfyUI's settings, the browser blocks requests to another URL, so this option is required.",
+      "securityLink": "About the security risks",
+      "securityCors": "By default, ComfyUI tells the browser not to process requests from a different URL, so the --enable-cors-header option is needed to add an exception.",
+      "securityListen": "--enable-cors-header does not allow network access from other PCs or the internet. That requires exposing ComfyUI on the network with the --listen option, which is very risky; avoid it unless you have enough knowledge and a clear intention.",
+      "securityDirect": "KisaraUI runs in your local browser and sends what you enter directly from the browser to ComfyUI. It is designed not to send what you run to an outside party or relay it.",
+      "securityTamper": "However, if malicious code were embedded in the page through tampering with the website or a malicious update, it would theoretically be possible to send information on the UI elsewhere or to extract information through the ComfyUI API.",
+      "securityScope": "In this way, the risk is limited to what the ComfyUI API can do. This is somewhat more secure than custom nodes, which can gain access to OS resources as part of the ComfyUI process, but please use it with an understanding of the potential risks.",
+      "securityInspect": "If these risks concern you, you can verify them, for example by checking where and what is sent with the browser's developer tools (F12), or by saving this page and having a generative AI analyze the code.",
+      "urlStep": "2. Enter the address and connect",
+      "urlTabHint": "Press Tab while empty to enter the example address",
+      "permissionNote": "If the browser asks for permission to access the local network, choose \"Allow\".",
+      "connectTitle": "Connect to ComfyUI",
+      "connecting": "Connecting…",
+      "target": "Address: {url}",
+      "disconnect": "Disconnect",
+      "disconnectTitle": "Disconnect from this address. Other tabs that use the same address are disconnected too",
+      "useTargetTitle": "Set the address of this tab to {url} without reconnecting",
+      "openHeading": "3. Open a workflow",
+      "fromTemplate": "Open from templates",
+      "fromFile": "Open from file",
+      "empty": "Open empty",
+      "startLabel": "Open a workflow",
+      "emptyDescription": "Start from a blank workflow and add nodes yourself",
+      "fromFileDescription": "Open a workflow JSON or an image that contains a workflow",
+      "fromTemplateDescription": "Choose from KisaraUI's workflows and the templates ComfyUI ships",
+      "requirementsMet": "All required nodes are available",
+      "requirementsMissing": "Missing nodes: {names}",
+      "connected": {
+        "one": "Connected - {count} node definition",
+        "other": "Connected - {count} node definitions"
+      },
+      "connectedPlain": "Connected"
+    },
+    "bar": {
+      "heading": "ComfyUI backend",
+      "reconnectTitle": "Disconnect, connect to ComfyUI again and re-open progress notifications",
+      "connectTitle": "Connect to ComfyUI and re-open progress notifications",
+      "checking": "Checking the connection",
+      "noUrl": "Not set",
+      "openConnectTitle": "Open \"Connect to ComfyUI\" to change the address or connect again",
+      "useTargetTitle": "Switch the backend this tab uses"
+    },
+    "status": {
+      "definitionsCached": {
+        "one": "{count} node definition (cached)",
+        "other": "{count} node definitions (cached)"
+      },
+      "definitionsFetched": {
+        "one": "{count} node definition (fetched)",
+        "other": "{count} node definitions (fetched)"
+      },
+      "definitionsLoading": "Node definitions: loading",
+      "definitionsMissing": "Node definitions: not fetched",
+      "definitionsFailed": "Node definitions: could not fetch ({error})",
+      "noTarget": "No address set",
+      "detail": "({detail})"
+    },
+    "imageTab": {
+      "notKept": "Images are not stored on this device, so they cannot be shown after a reload. Open the file again.",
+      "region": "Image metadata"
+    },
+    "insert": {
+      "noFieldTitle": "Place the caret in a multi-line field outside this dialog first",
+      "title": "Insert at the caret in the selected field and close"
+    },
+    "saveAs": {
+      "title": "Save as",
+      "description": "Saves to the ComfyUI workflows folder.",
+      "nameLabel": "Workflow name"
+    },
+    "side": {
+      "label": "Right column",
+      "queue": "Tasks",
+      "history": "History",
+      "report": "Errors",
+      "settings": "Settings",
+      "dockBottom": "Move to bottom",
+      "dockRight": "Move to right",
+      "tabBoundary": "{name} tab"
+    },
+    "template": {
+      "title": "Open from templates",
+      "fellBack": "No list is available in this language, so it is shown in English",
+      "subtitle": "Workflows bundled with KisaraUI and ComfyUI",
+      "localeLabel": "List language",
+      "localeTitle": "Language of titles, descriptions and category names",
+      "category": "Categories",
+      "toolbar": "Template actions",
+      "close": "Close templates",
+      "all": "All",
+      "filterToolbar": "Template filter",
+      "filterLabel": "Filter templates",
+      "filterPlaceholder": "Filter by title, description, tag or model name",
+      "sortLabel": "Sort",
+      "sort": {
+        "default": "Default",
+        "popular": "Popular",
+        "newest": "Newest",
+        "name": "Name",
+        "size": "Smallest models"
+      },
+      "loading": "Loading list…",
+      "loadFailed": "Could not fetch the list: {message}",
+      "empty": "No matching templates",
+      "loadingMore": "Loading… {shown} / {total}",
+      "builtinCategory": "KisaraUI",
+      "builtin": {
+        "sdxlA1111": {
+          "title": "SDXL (WebUI like)",
+          "description": "A workflow designed with the WebUI feel in mind. Dynamic Prompts and LoRA tags in the prompt, with switches for Hires. fix and Face Detailer.",
+          "requirements": "Requires ComfyUI 0.4.0 or later, Impact Pack, and Impact Subpack."
+        },
+        "sdxlI2iUpscale": {
+          "title": "SDXL i2i Upscale",
+          "description": "A workflow that upscales an image with i2i. A sample for sending a generated image on to run another workflow.",
+          "requirements": "Uses only built-in nodes."
+        },
+        "ltxI2v": {
+          "title": "LTX-2.3 i2v",
+          "description": "An i2v workflow that generates a video from an image. Uses Hires. fix to speed up generation; audio is optional.",
+          "requirements": "Requires ComfyUI 0.26.0 or later."
+        }
+      },
+      "requirements": {
+        "required": "Requires {names}."
+      },
+      "info": {
+        "panel": "Template details",
+        "close": "Close details",
+        "preview": "Thumbnail of {name}",
+        "tags": "Tags",
+        "models": "Models",
+        "date": "Date",
+        "size": "Size",
+        "usage": "Uses",
+        "dockBottom": "Show details below",
+        "dockRight": "Show details on the right",
+        "nodes": {
+          "checking": "Checking the required nodes",
+          "met": "All required nodes are installed.",
+          "failed": "Could not check the required nodes."
+        }
+      },
+      "decide": {
+        "label": "Open the template",
+        "title": "Open {name}",
+        "nothingSelected": "Click a card to select it"
+      }
+    },
+    "fileInput": {
+      "dropHint": "Open file"
+    },
+    "toasts": {
+      "saved": "Saved to ComfyUI",
+      "saveFailed": "Could not save to ComfyUI",
+      "loadFailed": "Could not load the workflow",
+      "fileReason": "{name}: {reason}"
+    },
+    "list": {
+      "label": "Workflow list",
+      "saved": "Workflows saved on ComfyUI",
+      "filterLabel": "Filter workflows",
+      "filterClear": "Clear the filter",
+      "removeOf": "Delete {name}",
+      "removeTitle": "Delete this workflow?",
+      "removeDescription": "workflows/{path} will be deleted from ComfyUI. This cannot be undone.",
+      "removed": "Deleted",
+      "removeFailed": "Could not delete",
+      "removeForeign": "This file was not created with KisaraUI, so it cannot be deleted (workflows/{path})"
+    },
+    "open": {
+      "loadFailed": "Could not fetch the list: {error}",
+      "empty": "No matching workflows"
+    },
+    "tabMenu": {
+      "duplicate": "Duplicate tab",
+      "save": "Save",
+      "saveAs": "Save as…",
+      "export": "Export",
+      "exportTitle": "Download as Workflow JSON"
+    },
+    "saveGuard": {
+      "existsForeign": "A workflow not created by KisaraUI already has this name. Choose another name (workflows/{path}).",
+      "notOwned": "Not overwritten because this file was not created by KisaraUI. Save it under another name (workflows/{path}).",
+      "connectionChanged": "Not saved because the connected ComfyUI changed. Save again.",
+      "notOwnedTitle": "This file was not created by KisaraUI, so it cannot be overwritten. Use Save As.",
+      "otherServerTitle": "This file was opened from another ComfyUI, so it cannot be overwritten. Use Save As."
+    },
+    "tool": {
+      "title": "Call settings from LLM",
+      "name": "Function name (letters, digits, hyphen, underscore)",
+      "purpose": "Workflow description",
+      "purposePlaceholder": "What the workflow does, when or on what trigger to call it, and the format to write in",
+      "result": "Output (images passed back as the result)",
+      "allOutputs": "All",
+      "params": "Input (what to ask for as arguments)",
+      "noInputs": "There are no app inputs.",
+      "noParams": "There are no arguments.",
+      "notEligible": "This type cannot be an argument",
+      "paramName": "Argument name for {label}",
+      "paramNamePlaceholder": "Argument name (letters, digits, -, _)",
+      "paramDescription": "Description for {label}",
+      "paramDescriptionPlaceholder": "Argument description (what to pass to the node and in what form)",
+      "badName": "The function name may use only upper- and lowercase letters, digits, hyphen and underscore (up to 64 characters).",
+      "badParamName": "Argument names may use only upper- and lowercase letters, digits, hyphen and underscore (up to 64 characters).",
+      "duplicateParam": "Two arguments have the same name.",
+      "save": "Save",
+      "reset": "Reset",
+      "tab": "Tab",
+      "tabWithId": "{name} ({id})",
+      "file": "File name",
+      "tabClosed": "(closed)",
+      "unsaved": "(not saved)",
+      "mode": "How to put {label}",
+      "modeOverwrite": "Overwrite",
+      "modePrepend": "Prepend",
+      "modeAppend": "Append",
+      "noOutputs": "There are no output nodes."
+    },
+    "landing": {
+      "title": "Workflows (ComfyUI)",
+      "summary": "Open and run workflows on your own ComfyUI.",
+      "start": "Use ComfyUI",
+      "routeName": "ComfyUI",
+      "routeVia": "HTTP / WebSocket (direct)"
+    },
+    "tour": {
+      "sdxlUpscale": {
+        "card": {
+          "title": "Tour: Upscale a generated image in another workflow",
+          "description": "Generate one 1024×1024 image with SDXL (WebUI like), then pass it to SDXL i2i Upscale in another tab to double its size."
+        },
+        "openUpscaler": {
+          "title": "Open the upscaler first",
+          "body": "First open SDXL i2i Upscale, which doubles the size of an image, from this card."
+        },
+        "pickerOpen": {
+          "title": "Open the model picker",
+          "body": "ckpt_name chooses the checkpoint. Click this field to open the screen for choosing a model."
+        },
+        "pickerChoose": {
+          "title": "Choose a model",
+          "body": "Each card is a checkpoint on your ComfyUI. Click the card of an SDXL model you have and set it with Apply. Double-clicking a card or pressing Enter also sets it. Type in the search field to narrow the list by name. If the default sd_xl_base_1.0.safetensors is not on your ComfyUI, the run fails until you choose another.",
+          "waiting": "The model picker is closed."
+        },
+        "scale": {
+          "title": "Upscale factor",
+          "body": "scale_by in Upscale by is the factor. Leave it at 2 to double the width and height."
+        },
+        "addTab": {
+          "title": "Open the generator in another tab",
+          "body": "Add an Image generation tab with ＋. If a list of tab kinds opens, choose Image generation."
+        },
+        "openGenerator": {
+          "title": "Open SDXL (WebUI like)",
+          "body": "In the new tab, open SDXL (WebUI like) from this card."
+        },
+        "modelGenerator": {
+          "title": "Choose the model here too",
+          "body": "This tab loads its own checkpoint. Click this field to open the screen for choosing a model."
+        },
+        "pickerChooseGenerator": {
+          "title": "Choose the same model",
+          "body": "Choose the card of the same SDXL model as before and set it with Apply, a double-click or Enter."
+        },
+        "size": {
+          "title": "Image size",
+          "body": "width and height in Empty Latent Image set the size. Keep the default 1024×1024."
+        },
+        "stages": {
+          "title": "Leave Hires. fix off",
+          "body": "With Enable Hires. fix and Enable Face Detailer left off, only the 1024×1024 image is generated."
+        },
+        "run": {
+          "title": "Generate",
+          "body": "Run generates one 1024×1024 image."
+        },
+        "openDetail": {
+          "title": "Open the task detail",
+          "body": "When generation finishes, the task card in the queue shows the image. Click the card to open its detail.",
+          "waiting": "Waiting for the generation to finish…"
+        },
+        "detail": {
+          "title": "Read the task detail",
+          "body": "The left side shows the models, the prompts and the run order with settings used for this run. The right side shows the result images."
+        },
+        "openViewer": {
+          "title": "Open the viewer",
+          "body": "This icon on the right of the title bar opens the image large in the viewer."
+        },
+        "handoff": {
+          "title": "Pass it to the upscaler",
+          "body": "Point at the image, click this icon at the top right and choose the SDXL i2i Upscale item. The upscale runs right away."
+        },
+        "columns": {
+          "title": "Show more images side by side",
+          "body": "The up triangle to the right of the columns icon adds one more image across. Set it to 2 to compare the generated image with the upscaled one."
+        },
+        "result": {
+          "title": "The upscaled image",
+          "body": "The viewer is shared by all workflows, so when the upscale finishes, the 2048×2048 image is added to it."
+        }
+      }
+    }
+  },
+  "styles": {
+    "changed": "The style was changed on another screen, so it was not saved. Reload and edit it again.",
+    "unreadable": "The saved file for \"{name}\" cannot be read, so it is not overwritten (check kisara/styles/ in the ComfyUI user folder)",
+    "edit": "Edit styles",
+    "title": "Styles",
+    "newStyle": "New style",
+    "addStyle": "Add style",
+    "close": "Close style editor",
+    "list": "Style list",
+    "insertToolbar": "Insert style",
+    "positive": "Positive",
+    "negative": "Negative",
+    "insertPositive": "Insert the positive text at the caret",
+    "insertNegative": "Insert the negative text at the caret",
+    "positiveText": "Positive text",
+    "negativeText": "Negative text",
+    "copyPositive": "Copy positive text",
+    "copyNegative": "Copy negative text",
+    "filterToolbar": "Style filter",
+    "filterLabel": "Filter styles",
+    "filterPlaceholder": "Filter by name or text",
+    "remove": {
+      "title": "Delete?",
+      "description": "\"{name}\" will be deleted from the table. This cannot be undone."
+    },
+    "refresh": "Reload styles",
+    "refreshTitle": "Reload the table from the server (not reloaded automatically)",
+    "itemTitle": "{name} (double-click or drag onto a field to insert the positive text)",
+    "name": "Name",
+    "nameLabel": "Style name",
+    "saveTitle": "Save this style to the server",
+    "saving": "Saving…",
+    "errors": {
+      "emptyName": "Enter a name",
+      "duplicateName": "A style with the same name already exists (case-insensitive)",
+      "notLoaded": "The styles have not been loaded yet"
+    }
+  },
+  "wildcards": {
+    "title": "Wildcards",
+    "pickPrompt": "Choose one from the list",
+    "close": "Close wildcards",
+    "refresh": "Reload wildcards",
+    "refreshTitle": "Reload the list from the server (not reloaded automatically)",
+    "listFailed": "Could not reload the list: {error}",
+    "tree": "Wildcard folders",
+    "decideToolbar": "Insert wildcard",
+    "insert": "Insert the wildcard at the caret",
+    "filterToolbar": "Wildcard filter",
+    "filterLabel": "Filter wildcards",
+    "filterPlaceholder": "Filter by name",
+    "copy": "Copy wildcard",
+    "noMatch": "No matches",
+    "list": "Wildcard list",
+    "itemTitle": "{name} (double-click or drag onto a field to insert)",
+    "back": "Close the preview and go back to the list",
+    "preview": {
+      "title": "Preview",
+      "note": "Preview (nesting, wildcards, and weights are already applied, so this differs from the actual text in the file)",
+      "loading": "Loading the contents…",
+      "unavailable": "This server cannot expand wildcards, so the preview cannot be shown (you can still insert the name)",
+      "failed": "Could not load the contents: {error}",
+      "empty": "This wildcard has no options",
+      "entries": "Wildcard options"
+    }
+  },
+  "tagComplete": {
+    "list": "Tag suggestions",
+    "count": "{count} suggestions. Press the up and down arrow keys to choose, and Enter or Tab to insert."
+  },
+  "tags": {
+    "title": "Tag dictionaries",
+    "close": "Close tag dictionaries",
+    "refresh": "Reload tag dictionaries",
+    "refreshTitle": "Reload the dictionaries from the server (not reloaded automatically)",
+    "dictionaries": "Dictionaries",
+    "all": "All",
+    "pysssss": "pysssss",
+    "readOnly": "Read only",
+    "confirmToolbar": "Confirm changes",
+    "confirm": "Confirm",
+    "confirmLabel": "Write the changes to the dictionary",
+    "confirmTitle": "Write the changes in the table to the server",
+    "confirmIdleTitle": "Nothing to write. Edit the table first.",
+    "filterToolbar": "Tag filter",
+    "filterLabel": "Filter tags",
+    "filterPlaceholder": "Filter by tag or alias",
+    "list": "Tag table",
+    "more": "{count} more. Type in the filter to narrow the list.",
+    "tag": "Tag",
+    "aliases": "Aliases",
+    "priority": "Priority",
+    "rowActions": "Row actions",
+    "sortTitle": "Sort by {name} (each click: ascending, descending, original order)",
+    "removeRow": "Remove {name}",
+    "removeRowTitle": "Strike out this row. It is removed from the dictionary when you confirm.",
+    "restoreRow": "Restore {name}",
+    "restoreRowTitle": "Remove the strikethrough",
+    "addDictionary": "Add dictionary",
+    "addDictionaryTitle": "Enter a name to add an empty dictionary (written when you confirm)",
+    "dictionaryName": "Dictionary name",
+    "disableDictionary": "Disable {name}",
+    "disableDictionaryTitle": "Stop using this dictionary for completion. Its file is kept.",
+    "enableDictionary": "Enable {name}",
+    "enableDictionaryTitle": "Use this dictionary for completion again",
+    "errors": {
+      "duplicateTag": "The same tag appears twice: {name}",
+      "notLoaded": "The dictionaries are not loaded yet. Reload and try again.",
+      "changed": "A dictionary was changed on another screen, so nothing was written. Reload and apply your edits again.",
+      "existsOnServer": "A dictionary file with the same name already exists on ComfyUI. Reload and try again.",
+      "emptyName": "Enter a name",
+      "duplicateName": "A dictionary with the same name already exists"
+    }
+  },
+  "app": {
+    "tabCount": {
+      "title": "More than {limit} tabs are open",
+      "description": "Close tabs you are not using. Many open tabs slow down the page and saving."
+    },
+    "announcements": {
+      "title": "Announcements",
+      "open": "Read announcements",
+      "openUnread": "Read new announcements",
+      "empty": "There are no announcements.",
+      "loading": "Loading…",
+      "failed": "Could not load the announcements."
+    },
+    "skipToMain": "Skip to main content",
+    "documentTitle": "{name} - KisaraUI",
+    "boundary": "App",
+    "lazy": {
+      "templates": "Templates",
+      "chat": "Chat",
+      "chatSettings": "Chat settings",
+      "chatList": "Chat list",
+      "storage": "Storage management"
+    },
+    "overwrite": {
+      "title": "Overwrite?",
+      "description": "A workflow with the same name already exists in ComfyUI (workflows/{path}). Overwriting it cannot be undone.",
+      "shared": "This file is also open in another tab.\nOverwrite it anyway?",
+      "confirm": "Overwrite"
+    },
+    "rootFallback": {
+      "title": "The screen could not be displayed",
+      "hint": "If an open workflow is in an unreadable state, reloading will stop at the same point. In that case, clear the saved copy of the open tabs (workflows saved in ComfyUI and your files are not deleted, but unsaved changes are lost).",
+      "retry": "Try again",
+      "reload": "Reload",
+      "discard": "Clear saved tabs and reload",
+      "diagnostics": "Export logs",
+      "previewLabel": "Content to export (full text)",
+      "save": "Save"
+    },
+    "tabs": {
+      "untitled": "Untitled",
+      "nameField": "Workflow name",
+      "renameHint": "Double-click to rename. Close it from the right-click menu (Delete on the keyboard)",
+      "menu": "{name} menu",
+      "list": "Open tabs",
+      "chooseKind": "Choose a tab type",
+      "addKind": "New {kind} tab",
+      "add": {
+        "chat": "Chat",
+        "workflow": "Image generation"
+      },
+      "kind": {
+        "workflow": "Workflow",
+        "chat": "Chat",
+        "image": "Image"
+      },
+      "receiving": "Receiving",
+      "running": "Running",
+      "moveLeft": "Move left",
+      "moveRight": "Move right"
+    },
+    "pin": {
+      "pin": "Pin open",
+      "unpin": "Unpin (collapse to icons)"
+    },
+    "landing": {
+      "title": "Choose what to use",
+      "lead": "Pick one and this tab switches to that screen. Where your data goes and what to watch out for are summarized below.",
+      "choicesLabel": "What to use",
+      "routesHeading": "Connection routes",
+      "hostName": "Where this page is served from ({url})",
+      "hostVia": "Page files only",
+      "hostDetail": "It only hands over the files of this screen. Your input and results do not pass through it.",
+      "browserName": "Your browser (this page)",
+      "browserDetail": "Input and results are sent from here directly to where you connect.",
+      "localDevice": "Your device",
+      "notesHeading": "Security notes"
+    },
+    "guidePage": {
+      "contents": "Contents",
+      "onThisPage": "On this page",
+      "previous": "Previous",
+      "next": "Next",
+      "language": "Language",
+      "skip": "Skip to content",
+      "untranslated": "This page is not available in English yet. It is shown in Japanese."
+    },
+    "welcome": {
+      "title": "KisaraUI",
+      "open": "Open the welcome page",
+      "aboutHeading": "What is this?",
+      "about": "KisaraUI is an API frontend for easily running LLM chat and image generation. It runs in your browser and sends requests to your own AI runtime or to cloud APIs.",
+      "usesHeading": "What you can do",
+      "useChatName": "Chat (LLM)",
+      "useChat": "Connect to your own LLM server or to cloud APIs such as OpenRouter and chat.",
+      "useImageName": "Image generation (ComfyUI)",
+      "useImage": "Open workflows on your own ComfyUI, change values and run them.",
+      "featuresHeading": "Features",
+      "featureBrowserName": "No installation",
+      "featureBrowser": "No installation or account sign-up is needed. KisaraUI only sends requests to your own LLM and ComfyUI.",
+      "featurePrivacyName": "Privacy-minded",
+      "featurePrivacy": "JavaScript in your browser communicates directly with your inference environment, so KisaraUI does not relay the traffic or send results anywhere else.",
+      "featureCraftName": "Simplicity and capability",
+      "featureCraft": "Simple to operate, while pursuing transparency and customizability behind the scenes.",
+      "system": "System overview",
+      "systemLink": " ({link})",
+      "startChat": "LLM chat",
+      "startWorkflow": "ComfyUI workflow",
+      "resume": "Resume",
+      "pricingHeading": "Pricing",
+      "pricing": "KisaraUI is free to use.\nYou need your own server or API for LLM chat and image generation.\nWhen you use external cloud services or APIs, the service provider's terms and fees apply.",
+      "guide": "Documentation",
+      "source": "Source code",
+      "shots": "Screenshots",
+      "shotWorkflow": "Edit the values and links of a workflow",
+      "shotCharacter": "Chat with a character",
+      "shotImages": "View generated images side by side",
+      "shotStory": "Write a story along a chapter outline",
+      "shotSubgraph": "Edit the nodes inside a subgraph",
+      "shotGenerate": "Generate images in a chat",
+      "shotHistory": "Check images and seeds in the prompt history",
+      "shotExpression": "Change the avatar expression to match the chat",
+      "shotNodeSearch": "Search for nodes that can be connected",
+      "shotWebSearch": "Search the web and reply with sources",
+      "shotRepeat": "Run repeatedly until you stop it",
+      "shotDice": "Decide success or failure with dice",
+      "shotTaskDetail": "Check how long each node took",
+      "shotProposals": "Apply proposals from the LLM to the prompt",
+      "shotLora": "Insert a LoRA into the prompt",
+      "shotDictionary": "Send dictionary entries for words used in the chat",
+      "shotWildcard": "Insert a wildcard into the prompt",
+      "shotChoices": "Choose what happens next"
+    }
+  },
+  "ui": {
+    "copy": {
+      "copy": "Copy",
+      "copied": "Copied",
+      "tooltip": "Copy to clipboard",
+      "failed": "Copy failed"
+    },
+    "decide": {
+      "caption": "Apply"
+    },
+    "dialog": {
+      "toDocked": "Dock",
+      "toFloating": "Float",
+      "toDockedTitle": "Dock (fit it into the node and variable columns)",
+      "toFloatingTitle": "Float (move it freely over the screen)",
+      "resize": "Drag to resize"
+    },
+    "directory": {
+      "all": "All"
+    },
+    "boundary": {
+      "cannotShow": "Cannot display {label}",
+      "retry": "Try again"
+    },
+    "divider": {
+      "width": "{label} width",
+      "height": "{label} height",
+      "widthTitle": "Drag left or right to change the width",
+      "heightTitle": "Drag up or down to change the height"
+    },
+    "partLoading": {
+      "loading": "Loading {label}…",
+      "failed": "Cannot load {label}",
+      "staleHint": "Right after a new version is deployed, a page that was already open may fail to load it.",
+      "reload": "Reload"
+    },
+    "combobox": {
+      "open": "Open the {name} list",
+      "remove": "Remove {item} from the history",
+      "removeHint": "Remove from the history (Shift+Delete)"
+    },
+    "drag": {
+      "instructions": "To pick up an item, press Space or Enter. While dragging, use the arrow keys to move it. Press Space or Enter again to drop it, or press Escape to cancel.",
+      "sortable": "sortable",
+      "draggable": "draggable",
+      "item": "item",
+      "start": "Picked up {name}.",
+      "overSort": "{name} is now at the position of {target}.",
+      "overDrop": "{name} is over {target}.",
+      "overRejected": "{name} is over {target}. It cannot be connected here.",
+      "overHome": "{name} is back at its original position.",
+      "overNone": "{name} is not over a drop target.",
+      "endSort": "Placed {name} at the position of {target}.",
+      "endDrop": "Dropped {name} onto {target}.",
+      "endRejected": "{name} was not connected to {target}.",
+      "endHome": "Dropped {name} at its original position.",
+      "endNone": "Dropped {name}.",
+      "cancel": "Cancelled. {name} went back to its original position."
+    }
+  },
+  "graph": {
+    "color": {
+      "red": "Red",
+      "brown": "Brown",
+      "green": "Green",
+      "blue": "Blue",
+      "paleBlue": "Pale blue",
+      "cyan": "Cyan",
+      "purple": "Purple",
+      "yellow": "Yellow",
+      "black": "Black"
+    },
+    "rows": {
+      "valueFallback": "Value {index}"
+    },
+    "search": {
+      "groups": {
+        "frequent": "Frequently used",
+        "used": "In use",
+        "custom": "Custom nodes",
+        "partner": "Partner nodes"
+      }
+    },
+    "prompt": {
+      "noOutput": "There is no output node to run",
+      "unknownClass": "Node definition not found (custom node not installed?): {type}",
+      "groupNode": "{type} is a legacy group node. Open and save it once in ComfyUI to turn it into a subgraph.",
+      "presumedFrontend": "{type} looks like a node that exists only in the ComfyUI screen. KisaraUI cannot tell what to send for it, so this node is not sent.",
+      "linkTypeMismatch": "The type of the link into {name} does not match, so ComfyUI may refuse it. Connect it again.",
+      "unresolvedWidgets": "Could not match widget values to their positions, so defaults will be used (expected {expected}, got {actual})",
+      "outerValueUnresolved": "Could not tell which subgraph field value belongs to {name}, so this node was not sent",
+      "appendedDefaults": "Fields added to this node after the workflow was saved run with their defaults: {names}",
+      "missingInput": "Required input \"{name}\" is not connected",
+      "brokenNode": "Cannot convert an unreadable node for running: {message}",
+      "danglingReference": "The node ({source}) connected to input \"{name}\" cannot be run",
+      "namedMismatch": "Not run: the parameter names do not match the definition order (the values may be shifted)",
+      "typeMismatch": "Not run: a parameter value does not match its type in the definition (the values may be shifted)",
+      "linkedChoice": "Not run: a link is connected to a selector that changes the following inputs (ComfyUI cannot pick the inputs from a linked value)",
+      "excludedDownstream": "Not run because its input node {source} is not run",
+      "subgraphCycle": "Subgraph \"{name}\" is malformed (it contains itself, forming a loop)",
+      "noOutputLeft": "Not submitted: no output node is left to run"
+    },
+    "parse": {
+      "notObject": "Workflow JSON is not an object",
+      "noNodes": "nodes[] is missing",
+      "noLinks": "links[] is missing",
+      "invalidNode": "nodes[{index}] has no id or type",
+      "duplicateNode": "Node id {id} is used by more than one node (nodes[{index}])"
+    },
+    "file": {
+      "image": "Workflows cannot be read from {type} images. You can open JSON files and PNG, JPEG, or WebP images",
+      "noWorkflow": "This {type} image does not contain a workflow",
+      "notJson": "Not valid JSON ({reason})"
+    },
+    "png": {
+      "empty": "This PNG contains neither a workflow nor embedded text"
+    }
+  },
+  "api": {
+    "consentRequired": "Not sent, because the required agreement has not been given yet.",
+    "comfyUnreachable": "Not sent because ComfyUI is not connected. Reconnect to ComfyUI.",
+    "request": {
+      "aborted": "The request was cancelled",
+      "timeout": "No response ({ms}ms)",
+      "unreachable": "Cannot reach the server",
+      "parse": "The response is not valid JSON",
+      "fetchFailed": "Failed to fetch ({status})"
+    },
+    "upload": {
+      "unexpected": "The upload response has an unexpected shape"
+    },
+    "baseUrl": {
+      "empty": "The server URL is empty",
+      "unsupportedScheme": "Only http(s) servers are supported: {url}",
+      "invalid": "Invalid server URL: {url}"
+    },
+    "prompt": {
+      "rejected": "The prompt was rejected"
+    },
+    "run": {
+      "error": "Runtime error",
+      "interrupted": "Interrupted"
+    },
+    "workflow": {
+      "exists": "A workflow with the same name exists: {path}",
+      "notOwned": "Not overwritten because this file was not created by KisaraUI: {path}"
+    },
+    "runHistory": {
+      "unexpected": "The prompt history file has an unexpected format"
+    }
+  },
+  "fault": {
+    "where": {
+      "history": "History {id}",
+      "notification": "Notification",
+      "nodeDefinition": "Node definition {name}",
+      "nodeRows": "Display of node {id} ({type})",
+      "nodeVariables": "Variables of node {id} ({type})",
+      "processing": "Processing",
+      "operation": "Communication or operation"
+    },
+    "toast": {
+      "title": "Unexpected failure in {where}",
+      "description": "{message} (see the browser console for details)",
+      "diagnostics": "Export logs"
+    }
+  },
+  "storageWarning": {
+    "settings": "Could not save settings to this browser",
+    "draft": "Could not save the open workflows to this browser",
+    "library": "Could not save to this browser",
+    "description": "Storage may be full or blocked by browser settings. Changes stay while this page is open but are lost on reload."
+  },
+  "writeConflict": {
+    "changed": {
+      "title": "\"{name}\" was changed in another tab",
+      "description": "This tab's changes were not saved. Reloading replaces them with the other tab's version.",
+      "action": "Overwrite with this tab's version"
+    },
+    "removed": {
+      "title": "\"{name}\" was deleted in another tab",
+      "description": "This tab's changes were not saved. If you reload, the item disappears from the list.",
+      "action": "Keep this tab's version"
+    }
+  },
+  "flow": {
+    "canvas": {
+      "nodeSearch": "Node search",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "nodeSettings": "Node settings",
+      "appendTitle": "Node to add at the end",
+      "insertTitle": "Node to add here",
+      "openWorkflow": "Open a workflow",
+      "appColumn": "App inputs column",
+      "appGap": "Gap between app inputs and cards",
+      "cardColumn": "Card column",
+      "variablesGap": "Gap between cards and variables",
+      "variableColumn": "Variables column",
+      "connectors": "Connection lines"
+    },
+    "shared": {
+      "reorder": "Reorder {name}",
+      "addAfter": "Add a node after {name}",
+      "deleteNode": "Delete node"
+    },
+    "card": {
+      "insertAboveLabel": "Add a node before {name} (unconnected)",
+      "toggleSelect": "Add {name} to the selection or remove it",
+      "selectLabel": "Select {name}",
+      "insertAboveTitle": "Add a node here (without connecting it)",
+      "state": {
+        "running": "Running",
+        "error": "Failed",
+        "selected": "Selected"
+      },
+      "broken": "This node cannot be shown because its data is unreadable: {reason}",
+      "visibleTextLabel": "{text} ({action})",
+      "showParams": "Show parameters of {name}",
+      "hideParams": "Hide parameters of {name}",
+      "toggleParamsTitle": "Click to show or hide parameters",
+      "missingDefinition": "Node definition not found (not connected, or a custom node not installed on this ComfyUI)",
+      "noServerDefinition": "The server has no definition for this node (e.g. a UI-only node). It does not take part in execution.",
+      "unlinkedValue": "Not connected. Connect the output to a parameter to hold a value of that type.",
+      "groupNode": "Legacy group node. Open and save it once in ComfyUI to turn it into a subgraph.",
+      "presumedFrontend": "Looks like a node that exists only in the ComfyUI screen. KisaraUI cannot tell what to send for it, so it cannot be run.",
+      "menu": "Menu for {name}",
+      "settingsTitle": "Other detailed settings",
+      "settings": "Settings…",
+      "cloneSelectedTitle": "Adds the selected nodes after the last one (links between the copies are reconnected)",
+      "cloneTitle": "Adds an identical node right after this one (input links are kept; outputs are not connected)",
+      "clone": "Clone",
+      "groupTitle": "Puts the selected nodes into one group",
+      "group": "Group"
+    },
+    "row": {
+      "markdown": "Markdown note",
+      "insertBeforeLabel": "Add a node before {name}",
+      "insertBeforeTitle": "Add a node before this input",
+      "addEntrance": "Make {name} an entrance of the subgraph",
+      "addEntranceTitle": "Show this field on the subgraph card",
+      "addAppInput": "Add {name} to app inputs",
+      "removeAppInput": "Remove {name} from app inputs",
+      "appInputOnTitle": "This is an app input (App Mode). Edit it in the left column.",
+      "appInputOffTitle": "Make this an app input (App Mode)",
+      "disconnectLabel": "Disconnect {name}",
+      "disconnect": "Disconnect",
+      "dragLinkLabel": "Also connect the source of {name} to another row",
+      "unconnected": "Not connected",
+      "unconnectedRequired": "Not connected (required)",
+      "readOnly": "(read-only) {value}",
+      "readOnlyEmpty": "(read-only)"
+    },
+    "list": {
+      "nodeLabel": "Node {index} ({name})",
+      "addNode": "Add node",
+      "addNodeTitle": "Add a node at the end (without connecting it)",
+      "firstNode": "Add the first node."
+    },
+    "appInput": {
+      "dragToReorder": "Drag to reorder",
+      "importLabel": "Copy the card value into {name}",
+      "menu": "Actions for app inputs",
+      "importTitle": "Copy the card value: {value}",
+      "toStyleLabel": "Send {name} to a new style",
+      "toStyleTitle": "Open a new style with this text as the positive prompt",
+      "editCommentTitle": "{name} (click to edit the comment)",
+      "editCommentLabel": "Edit the comment of {name}",
+      "commentLabel": "Comment of {name} (app input frame)",
+      "empty": "Use the icon to the left of a parameter name to choose app inputs.",
+      "frame": "App input frame ({name})",
+      "remove": "Remove from app inputs",
+      "closeFrameLabel": "Close the {name} frame (remove from app inputs)",
+      "closeFrameTitle": "Removes this frame's items from app inputs (card values are kept)",
+      "argument": "LLM argument: {name}"
+    },
+    "cardGroup": {
+      "label": "Group {title}",
+      "reorder": "Reorder group {title}",
+      "menu": "Menu for group {title}",
+      "ungroupTitle": "Removes only the frame (the cards stay as they are)",
+      "ungroup": "Ungroup",
+      "rename": "Rename group {title}",
+      "name": "Name of group {title}",
+      "toSubgraph": "Convert to subgraph",
+      "toSubgraphTitle": "Move the members and the group into a new subgraph",
+      "deleteGroup": "Delete group and members",
+      "deleteGroupTitle": "Delete the frame and all the cards in it",
+      "bypass": "Bypass all",
+      "bypassTitle": "Bypasses all the cards in this group (including inner groups)",
+      "enable": "Enable all",
+      "enableTitle": "Sets all the cards in this group back to normal (muted cards too)"
+    },
+    "subgraph": {
+      "mark": "subgraph",
+      "open": "Open subgraph {name}",
+      "openTitle": "Show the nodes inside as cards in a frame",
+      "openMenu": "Open as frame",
+      "frame": "Subgraph {name}",
+      "close": "Return subgraph {name} to a card",
+      "closeTitle": "Return to a single card",
+      "closeMenu": "Return to card",
+      "uses": "×{count}",
+      "usesTitle": "Used in {count} places. Changes inside apply to all of them.",
+      "toGroup": "Convert to group",
+      "toGroupTitle": "Move the nodes inside out into a group"
+    },
+    "style": {
+      "color": "Color",
+      "defaultColor": "Default",
+      "custom": "Custom…",
+      "mode": "Mode",
+      "modeNormal": "Normal",
+      "modeBypass": "Bypass",
+      "modeMute": "Mute"
+    },
+    "variables": {
+      "addAfterTitle": "Add a node that receives this variable",
+      "group": "Variable group ({name})",
+      "revealTitle": "{name} (double-click to go to the card)",
+      "cardGroupReveal": "{title} (double-click to go to the group's cards)"
+    },
+    "output": {
+      "dragTitle": "{name} (drag onto a parameter to connect)",
+      "addAfterTitle": "Add a node after this output"
+    },
+    "connector": {
+      "appLine": "App input → {name}",
+      "insertLabel": "Insert a node into {name}",
+      "insertTitle": "Insert a node into this link",
+      "menu": "Line menu",
+      "menuInsert": "Add node",
+      "menuDisconnect": "Delete connection",
+      "menuDisconnectAll": "Delete connections ({count})"
+    },
+    "resize": {
+      "columnWidth": "Width of {name}",
+      "spanWidth": "Width of {name}",
+      "height": "Height of {name}",
+      "heightTitle": "Drag up or down to change the height",
+      "frameWidth": "Width of the {name} frame"
+    },
+    "comment": {
+      "none": "No comment",
+      "emptyTitle": "Click to write a comment",
+      "editLabel": "Edit the comment of {name}",
+      "write": "Write a comment",
+      "label": "Comment of {name}"
+    },
+    "connectSlot": {
+      "title": "Where should it connect?",
+      "pickInput": "Choose an input of {name} (starting from {type})",
+      "pickOutput": "Choose an output of {name} (starting from {type})",
+      "addUnconnected": "Add without connecting"
+    },
+    "toggles": {
+      "controlLabel": "Show UI control nodes",
+      "controlShown": "Showing UI control nodes (e.g. group switches)",
+      "controlHidden": "Hiding UI control nodes (e.g. group switches)",
+      "unlinkedLabel": "Show unconnected nodes",
+      "unlinkedShown": "Showing unconnected nodes (e.g. notes)",
+      "unlinkedHidden": "Hiding unconnected nodes (e.g. notes)"
+    },
+    "sort": {
+      "label": "Sort by execution order",
+      "title": "Reorders cards by execution order (upstream first)",
+      "confirmTitle": "Sort by execution order?",
+      "confirmDescription": "Cards will be reordered by execution order (upstream first). The current order will be replaced.",
+      "confirm": "Sort",
+      "fromOriginTitle": "Lays out from the top left instead of keeping the current vertical positions",
+      "fromOrigin": "Reposition all node coordinates"
+    },
+    "widget": {
+      "loadOptionsLabel": "{name}: {value} (load options)",
+      "loadOptionsTitle": "Loads the options",
+      "loadOptionsFailed": "Could not load the options: {error} (press to try again)",
+      "imagePreview": "Choose the image for {name}",
+      "unselected": "Not selected",
+      "clear": "Clear",
+      "resetToCard": "Reset to unset",
+      "stray": "This value is not one of the options. If you run the workflow as is, ComfyUI will refuse it."
+    },
+    "valueTooltip": {
+      "muted": "(muted)",
+      "bypassed": "(bypassed)"
+    },
+    "missingDefinitions": "Node definitions are not loaded. Connect to ComfyUI to show and edit parameters."
+  },
+  "run": {
+    "execution": {
+      "nodeError": "An error occurred while running the node",
+      "unknown": "Status unknown: could not confirm the result (notifications may have been interrupted)",
+      "timeout": "Status unknown: no response from ComfyUI (gave up after {count} reconnect attempts)",
+      "dropped": "Status unknown: disconnected because notifications dropped {count} times while running. Choose \"Connect\" to use it again.",
+      "closed": "Status unknown: disconnected while running. Connect again to check the result."
+    },
+    "report": {
+      "fieldLine": "{field}: {text}",
+      "rejected": "Not accepted: {reason}",
+      "missingDefinition": "Node definition not found: {classType} (not installed on the connected ComfyUI, or the node definitions need refreshing)",
+      "missingDefinitionDisabled": "No definition for {classType} (disabled, so it is not part of the run)",
+      "otherWriter": "The temporary save of \"{name}\" was updated by another browser tab ({time})",
+      "parallelEdit": "\"{name}\" is also being edited in another browser tab (last edit {time})",
+      "untitledTab": "Untitled",
+      "noIssues": "No issues",
+      "dismiss": "Dismiss",
+      "reveal": "Scroll to {name}",
+      "revealTitle": "Scroll the card column to this node",
+      "convertible": "{classType} keeps its values in the extension's UI, so they cannot be sent as they are. It can be converted to standard nodes.",
+      "convert": {
+        "button": "Convert to standard nodes",
+        "targets": "Converts to {targets}.",
+        "rewire": "Reconnects the links to the source of the Set's input and removes the Set and Get nodes with this name.",
+        "loss": "Information that only the extension keeps is not carried over."
+      },
+      "missingModel": "{name} was not found on the connected ComfyUI",
+      "movedToFolder": "Not found in the root folder, so changed to {path}",
+      "modelElsewhere": "The connected ComfyUI has this model under another name: {actual} (the field says {name}). Choose it again in the field.",
+      "model": {
+        "place": "Put it in: models/{directory}/",
+        "openSource": "Open download page",
+        "copyUrl": "Copy the download URL",
+        "copyPlace": "Copy the folder path",
+        "source": "Download from: {url}",
+        "estimated": "Estimated from the ComfyUI-Manager list",
+        "lookingUp": "Looking up the download source in the ComfyUI-Manager list…",
+        "lookupFailed": "Could not look up the download source in the ComfyUI-Manager list: {error}"
+      },
+      "manager": {
+        "title": "Missing nodes: {count} types",
+        "find": "Find with ComfyUI-Manager",
+        "finding": "Looking up…",
+        "noManager": "ComfyUI-Manager is not installed on the connected ComfyUI. Install the missing node packs yourself.",
+        "failed": "Could not look up: {reason}",
+        "version": "ComfyUI-Manager {version}",
+        "packNodes": "Provides: {nodes}",
+        "install": "Install",
+        "installing": "Installing…",
+        "installed": "Installed (restart to use)",
+        "installFailed": "Install failed: {reason}",
+        "startFailed": "Added to the install queue but could not start it: {reason} (press install again to start it)",
+        "unresolved": "Not found in any pack: {nodes}",
+        "forbidden": "ComfyUI-Manager refused (security_level). Check config.ini and the ComfyUI terminal log.",
+        "restart": "Restart ComfyUI",
+        "restarting": "Restarting…",
+        "restarted": "Restart requested. After ComfyUI reconnects, reload the node definitions.",
+        "restartFailed": "Could not restart: {reason}",
+        "refreshDefinitions": "Reload node definitions",
+        "confirmInstallTitle": "Install a node pack",
+        "confirmInstall": "Install \"{title}\" into the connected ComfyUI through ComfyUI-Manager?\nThis adds files to the ComfyUI server. A restart is needed before the nodes can be used.",
+        "confirmRestartTitle": "Restart ComfyUI",
+        "confirmRestart": "Restart the connected ComfyUI?\nRunning and queued jobs stop, and other users of this ComfyUI are disconnected."
+      }
+    },
+    "control": {
+      "repeatHint": "Keeps running the workflow over and over until you stop it\n(it keeps the load on, so stop it when you leave your seat)",
+      "repeatStop": "Stop repeating",
+      "blocked": {
+        "noWorkflow": "Open a workflow",
+        "notConnected": "Connect first",
+        "sending": "Sending the run…"
+      },
+      "enqueueHint": "Add to the queue (runs after the current one finishes)",
+      "runHint": "Run the workflow (uses the GPU)",
+      "queue": "Queue",
+      "run": "Run",
+      "repeat": "Run repeatedly",
+      "interrupt": "Interrupt",
+      "interruptHint": "Stops only this task",
+      "errors": {
+        "one": "{count} error (open the Errors tab)",
+        "other": "{count} errors (open the Errors tab)"
+      },
+      "errorsHint": "There are errors. Click to open the Errors tab in the right column.",
+      "panel": "Run controls",
+      "move": "Move the run controls",
+      "moveHint": "Drag to move (with the keyboard, press Space to grab and the arrow keys to move)"
+    },
+    "convertFailed": "Could not convert to a runnable prompt: {message}",
+    "missingNodes": {
+      "notSent": "Not sent because these nodes are not installed on the connected ComfyUI: {nodes}",
+      "blocked": "These nodes are not installed on the connected ComfyUI, and the workflow cannot run even if they are bypassed: {nodes}",
+      "needsConversion": "Not sent because these nodes must be converted to standard nodes before they can run. Use “Convert to standard nodes” in the Errors tab: {nodes}",
+      "title": "Some nodes cannot be processed",
+      "body": "The following nodes are not installed, so the workflow cannot run. Bypass all of them and run it? The workflow may behave in unexpected ways.",
+      "bodyConvertible": "The following nodes cannot run as they are. Bypass all of them and run it? The workflow may behave in unexpected ways.\nNodes marked “Can be converted to standard nodes” keep the values you set if you cancel and convert them in the Errors tab.",
+      "listHeading": "Nodes that cannot run",
+      "reasonNotInstalled": "Not installed on the connected ComfyUI",
+      "reasonConvertible": "Can be converted to standard nodes",
+      "reasonDependent": "An input is missing because its source node cannot run",
+      "row": "#{index} {name}: {reason}",
+      "rowUnnumbered": "{name}: {reason}",
+      "confirm": "Bypass and run"
+    }
+  },
+  "queue": {
+    "dialog": {
+      "closeEsc": "Close (Esc)",
+      "notFollowing": "Following is off",
+      "noImages": "No images"
+    },
+    "card": {
+      "openImage": "Open image",
+      "openImageHint": "Open the image in the viewer",
+      "openLatest": "Open the latest image",
+      "openLatestHint": "Open the newest image in the viewer",
+      "openDetailHint": "Click to open what was run and its results",
+      "cancel": "Remove from queue",
+      "cancelHint": "Removes this task from the queue before it runs",
+      "nodeProgress": "{finished}/{total}"
+    },
+    "panel": {
+      "fetchFailed": "Could not get the queue: {error}",
+      "empty": "The queue is empty",
+      "connectToShow": "Connect to show the queue",
+      "loading": "Loading…",
+      "others": "Other runs: {running} running, {pending} waiting",
+      "interruptFailed": "Could not interrupt the run",
+      "cancelFailed": "Could not remove the task from the queue"
+    },
+    "session": {
+      "placeholder": "session: {id}",
+      "name": "Session name",
+      "nameHint": "You can name this session.",
+      "off": "Turn on \"Keep prompt history\" in Settings to name this session.",
+      "rotate": "Switch to the next session",
+      "rotateHint": "Switches to the next session."
+    },
+    "repeat": {
+      "untitled": "Untitled",
+      "running": "Repeating",
+      "count": "Run {count}",
+      "stop": "Stop repeating",
+      "stopHint": "Stops the repeat run after the current task."
+    },
+    "detail": {
+      "title": "Task details",
+      "fetchFailed": "Could not get the details: {error}",
+      "running": "Generation is currently running.",
+      "pending": "This task has not run yet.",
+      "fromImage": "Not in the ComfyUI history, so the details were read from the data embedded in the generated image",
+      "notFound": "Not in the ComfyUI history, and could not be read from the generated image either",
+      "historyFailed": "Could not fetch the ComfyUI history ({error}), and could not read the details from the generated image either",
+      "imageWidth": "Image width",
+      "imageWidthHint": "Drag left or right to change the image width",
+      "newer": "Newer task",
+      "newerHint": "Newer task (←)",
+      "older": "Older task",
+      "olderHint": "Older task (→)",
+      "unknownWorkflow": "(workflow name unknown)",
+      "follow": "Follow new tasks",
+      "following": "Following: moves to each task when it finishes",
+      "openViewer": "Open in viewer",
+      "openViewerHint": "Switch to the viewer to see the images",
+      "playVideo": "Play {name}",
+      "output": {
+        "temp": "Temporary (temp)",
+        "pixels": "{width}×{height}",
+        "megabytes": "{value} MB",
+        "kilobytes": "{value} KB",
+        "label": "Output details"
+      },
+      "skipped": "(skip)",
+      "copyOutputText": "Copy the output text",
+      "section": {
+        "models": "Models",
+        "prompts": "Prompts",
+        "outputTexts": "Output text",
+        "settingsTimed": "Run order, duration, and settings",
+        "settings": "Settings (seed, steps, etc.)"
+      },
+      "role": {
+        "positive": "Positive",
+        "negative": "Negative"
+      }
+    },
+    "failure": {
+      "interruptedLabel": "Interruption details",
+      "failedLabel": "Failure details",
+      "interruptedNode": "Interrupted node",
+      "stoppedNode": "Failed node",
+      "copyInterrupted": "Copy interruption details",
+      "copyError": "Copy error details",
+      "exception": "Exception",
+      "unknownType": "(unknown type)",
+      "stepsHeading": "Steps up to that point ({order})",
+      "orderObserved": "in run order",
+      "orderDependency": "ordered by links",
+      "stoppedAs": "{node} ({state})",
+      "interrupted": "interrupted",
+      "failed": "failed",
+      "dependencyNote": "The ComfyUI history does not record the run order, so the steps are ordered by links",
+      "cached": {
+        "one": "{count} node used the cache: {nodes}",
+        "other": "{count} nodes used the cache: {nodes}"
+      },
+      "notRun": {
+        "one": "{count} node did not run",
+        "other": "{count} nodes did not run"
+      },
+      "inputs": "Inputs when it stopped",
+      "traceback": {
+        "one": "Traceback ({count} frame)",
+        "other": "Traceback ({count} frames)"
+      },
+      "rejection": {
+        "label": "Reason for rejection",
+        "heading": "The run was not accepted",
+        "copy": "Copy reason for rejection",
+        "notRun": "Rejected before entering the ComfyUI queue, so nothing was run"
+      },
+      "notes": {
+        "label": "Run notes",
+        "heading": "Notes (when converting for the run)"
+      }
+    },
+    "copyText": {
+      "unknown": "(unknown)",
+      "innerLabel": "#{label} (inner #{id})",
+      "headingLine": "{heading}: {node}",
+      "exception": "Exception: {type}",
+      "orderDependency": "in dependency order",
+      "stepsHeading": "Steps up to that point ({order}):",
+      "cached": "Nodes that used the cache: {nodes}",
+      "notRun": "Nodes that did not run: {count}",
+      "inputs": "Inputs when it stopped:",
+      "traceback": "Traceback:",
+      "rejection": "Reason for rejection: {reason}"
+    },
+    "viewer": {
+      "title": "Image viewer",
+      "cannotOpenWindow": "Cannot open a separate window",
+      "imageMissing": "{name} is not on ComfyUI any more",
+      "videoOffline": "{name} loads when ComfyUI is connected",
+      "allowInBrowser": "Allow it in your browser settings",
+      "openWindow": "Open in a separate window",
+      "avatarChat": {
+        "label": "Start a new chat with this image as the avatar",
+        "title": "Start a new chat with this image as the avatar (saves the image in browser storage)",
+        "opened": "Opened a new chat with this image as the avatar",
+        "failed": "Could not start a chat with this image"
+      },
+      "saveOutput": {
+        "label": "Save {name} to the output folder",
+        "title": "Save to the output folder (keeps it after ComfyUI restarts)",
+        "saved": "Saved to the output folder: {name}",
+        "failed": "Could not save to the output folder"
+      },
+      "handoff": {
+        "label": "Run the workflow with this image",
+        "hint": "Run a workflow with this image as the app input",
+        "none": "No open workflow has an image field in its app inputs",
+        "target": "{tab} - #{number} {node}"
+      },
+      "gone": {
+        "hint": "Gone from ComfyUI, so it cannot be sent (temp images are removed when ComfyUI restarts)",
+        "failed": "This image is gone from ComfyUI and cannot be sent"
+      },
+      "openWindowHint": "Opens in a separate window",
+      "grid": {
+        "increase": "Increase {label}",
+        "decrease": "Decrease {label}",
+        "title": "{label}: {value} ({hint})",
+        "rows": "Rows",
+        "rowsHint": "images stacked vertically",
+        "cols": "Columns",
+        "colsHint": "images side by side"
+      },
+      "backToGrid": "Back to the grid",
+      "toFirst": "Go to the first (of {total})",
+      "toFirstHint": "Go to the first (newest) page",
+      "enlarge": "View {name} larger",
+      "noImagesToShow": "No images to show",
+      "newer": "Newer",
+      "newerHint": "Newer (←)",
+      "older": "Older",
+      "olderHint": "Older (→)",
+      "follow": "Follow new images",
+      "fit": "Fit to screen",
+      "fitHint": "Fit to screen (f)",
+      "actualSize": "View at actual size",
+      "actualSizeHint": "View at actual size (f)",
+      "filter": {
+        "label": "Image types",
+        "all": "All",
+        "temp": "temp",
+        "output": "output"
+      },
+      "followHint": "Moves the view forward as new images arrive.",
+      "slideshow": {
+        "label": "Slideshow",
+        "title": "Slideshow: moves to the newer page every {seconds} s",
+        "unit": "s"
+      }
+    }
+  },
+  "history": {
+    "card": {
+      "unnamed": "Untitled",
+      "openImages": "Open the images of {name}",
+      "openImagesHint": "Open the images in the viewer",
+      "openDetailHint": "Open the details of this workflow's runs",
+      "runsWorkflow": "{runs} / {workflow}",
+      "remove": "Delete the history of {name}",
+      "removeHint": "Delete this session's prompt history file",
+      "removeTitle": "Delete history",
+      "removeDescription": "Delete the prompt history of \"{name}\". This cannot be undone."
+    },
+    "detail": {
+      "title": "History details",
+      "runCount": "{count} runs",
+      "openWorkflow": "Open this workflow",
+      "openWorkflowHint": "Open the workflow embedded in the selected run's image",
+      "openFailed": "Could not read a workflow from this run's images (no PNG, image removed, or no workflow embedded).",
+      "readFailed": "Could not read this run's images from ComfyUI: {error}",
+      "notRestored": "The content of this run could not be displayed",
+      "newer": "Newer card",
+      "older": "Older card",
+      "runs": "Runs",
+      "seeds": "Seed {seeds}",
+      "seedSection": "Seeds",
+      "seedNode": "node {id}",
+      "copyPrompt": "Copy this prompt",
+      "nodeOnly": "node {id}",
+      "nodeLabel": "node {id} {name}",
+      "nodeLabelComment": "node {id} {name} / {comment}",
+      "images": "{count} results",
+      "kindModel": "Model",
+      "kindLora": "LoRA",
+      "kindOther": "Other",
+      "session": "session: {id}",
+      "sessionNamed": "{name} ({id})",
+      "sessionLabel": "Session",
+      "typeLabel": "Type",
+      "rename": "Rename the session",
+      "renameInput": "Session name"
+    },
+    "panel": {
+      "notRecording": "Prompt history is off.",
+      "writeFailed": "Could not save the prompt history: {error}",
+      "fetchFailed": "Could not read the history: {error}",
+      "connectToShow": "Connect to show the history",
+      "loading": "Loading…",
+      "empty": "No recorded runs yet",
+      "refresh": "Reload history",
+      "filterLabel": "Search history (session name, workflow name, model, prompt, seed)",
+      "filtering": "Searching…",
+      "filterEmpty": "No matching history",
+      "rangeAll": "All",
+      "rangeUpTo": "Records up to {date}",
+      "rangeLabel": "Newest end of the range",
+      "enableRecording": "Turn on prompt history",
+      "rangeFromLabel": "Oldest end of the range",
+      "rangeFrom": "Records from {date}"
+    }
+  },
+  "llm": {
+    "side": {
+      "label": "Chat settings",
+      "generation": "Parameters",
+      "prompt": "Prompt",
+      "tabBoundary": "{name} tab",
+      "settings": "Settings",
+      "extension": "Features"
+    },
+    "connection": {
+      "baseUrl": "Base URL",
+      "baseUrlHint": "Up to just before /chat/completions (usually ends with /v1)",
+      "none": "Not connected",
+      "apiKey": "API key",
+      "showKey": "Show API key",
+      "hideKey": "Hide API key",
+      "enterKey": "Set API key",
+      "keyEntered": "Key set",
+      "keyVerified": "API key verified",
+      "removeKey": "Remove API key",
+      "entryBlocked": "Could not open the key window. Allow pop-ups for this site, then try again.",
+      "entryUnready": "Not connected to the gateway yet. Wait a moment and press it again. If this keeps happening, reload the page.",
+      "noModels": "Connected - no model list (type the model name)",
+      "noKey": "No API key",
+      "model": "Model",
+      "modelPlaceholder": "Model name",
+      "connect": "Connect",
+      "reconnect": "Reconnect",
+      "connecting": "Connecting…",
+      "connected": {
+        "one": "Connected - {count} model",
+        "other": "Connected - {count} models"
+      },
+      "permissionNote": "If the browser asks for permission to access your local network, choose \"Allow\".",
+      "cloudNotice": "You are about to connect to an external cloud service. Before connecting, please note:\n- What you enter and your settings will be sent to the service.\n- The service will charge you based on your usage. Please check the provider's page for exact pricing. A single action may send several requests.\n- Please use the service in line with its terms of use and applicable laws.\n- Our liability for damage arising from your use of external services is as set out in Article 11 of the Terms of Use.\nConditions for connecting with an API key (Terms of Use, Article 5):\n- Where the destination lets you set a spending limit, use an API key with a limit set\n- Do not use a setting that automatically tops up your balance when the limit is reached\n- Give API keys an expiry date, and revoke them at the destination when you stop using them\nIf you agree, please connect.",
+      "cloudTitle": "Notice on external cloud services",
+      "cloudAgree": "Agree and connect",
+      "cloudCancel": "Cancel"
+    },
+    "generation": {
+      "set": "Set {name}",
+      "reset": "Unset {name}",
+      "stopHint": "One per line",
+      "compatHeading": "Model compatibility",
+      "squash": "Squash system messages"
+    },
+    "prompt": {
+      "system": "System prompt",
+      "none": "None",
+      "items": {
+        "main": "Main Prompt",
+        "tone": "Tone",
+        "rules": "Task description & rules",
+        "examples": "Examples",
+        "task": "Instruction with input",
+        "thinking": "Thinking steps",
+        "format": "Output format",
+        "jailbreak": "Post-History Instructions",
+        "nsfw": "Auxiliary Prompt",
+        "enhanceDefinitions": "Enhance Definitions",
+        "chatSummary": "Session summary",
+        "chatHistory": "Session history",
+        "currentInput": "Message to send",
+        "personaDescription": "Persona Description",
+        "charDescription": "Char Description",
+        "charPersonality": "Char Personality",
+        "scenario": "Current situation",
+        "dialogueExamples": "Chat Examples",
+        "additionalInfo": "Additional dictionary",
+        "untitled": "Untitled item"
+      },
+      "prefill": "Prefill",
+      "prefillHint": "Sets how the reply begins, so it continues from this text.",
+      "source": {
+        "noPreset": "No preset",
+        "messages": {
+          "one": "History: {count}",
+          "other": "History: {count}"
+        },
+        "history": "History: {kept}, excluded: {dropped}"
+      },
+      "depth": "Depth {depth}",
+      "total": "Total ≈{count} tokens",
+      "totalOfLimit": "Total ≈{count} / {limit} tokens",
+      "limitDetail": "Input limit = context length {context} − max_tokens {maxTokens}",
+      "limitDetailNoMax": "Input limit = context length {context} − reply reserve {reserve} (max_tokens not set)",
+      "lastActual": "Last sent: {count}",
+      "add": "Add item",
+      "depthValue": "Depth",
+      "depthHint": "How many replies before the end to insert at. 0 inserts after the content you send.",
+      "content": "Content",
+      "locked": "Fixed item (cannot be moved)",
+      "reorder": "Reorder {name}",
+      "preset": {
+        "overridden": "Replaced by {name}",
+        "choose": "(Preset)",
+        "fromFile": "Open from file…",
+        "notCard": "{name} is not a character card",
+        "changeImage": "Change the image of {name}",
+        "addImage": "Choose an avatar image",
+        "untitled": "New preset",
+        "nameField": "Preset name (Enter to save)",
+        "save": "Save (overwrite)",
+        "saveAs": "Save as new",
+        "createNew": "Create new",
+        "remove": "Delete {name}",
+        "removeTitle": "Delete preset"
+      },
+      "notes": {
+        "chatHistory": "The chat messages ({count}) go here.",
+        "noPreset": "This field of the preset goes here. No preset is selected."
+      },
+      "preview": "Show raw request data",
+      "previewTitle": "What will be sent",
+      "card": {
+        "variables": "Variables / replacements",
+        "variableName": "Variable name",
+        "variableValue": "Value of {name}",
+        "removeVariable": "Remove {name}",
+        "addVariable": "Add a variable",
+        "restoreVariable": "Restore",
+        "restoreVariableHint": "Send {name} to the LLM as the text on the right, and show {name} again on screen",
+        "restoreVariableOf": "Restore {name}",
+        "restoreNameHint": "To send a different name, add a restore row below with this name on the left",
+        "restoreNameExample": "Red fruit A",
+        "restoreValueExample": "apple",
+        "greeting": "First message",
+        "notes": "Comment",
+        "lore": "Additional dictionaries",
+        "loreEnable": "Use {name} in this chat",
+        "respond": "Set as the latest message",
+        "sharedLore": "Shared dictionaries",
+        "promoteTitle": "Convert to a shared dictionary",
+        "promoteNotice": "This dictionary will be converted to a shared dictionary that can also be used elsewhere. This cannot be undone.",
+        "promoteConfirm": "Convert",
+        "restoreHint": "Restore text replaced before sending when it is shown"
+      },
+      "lore": {
+        "hits": {
+          "other": "{count} additional info"
+        },
+        "none": "No entries match yet.",
+        "overBudget": {
+          "one": "Skipped {count} entry over the limit",
+          "other": "Skipped {count} entries over the limit"
+        },
+        "reason": {
+          "constant": "always",
+          "semantic": "semantic",
+          "chance": "{percent}%: {value}"
+        },
+        "tip": {
+          "dictionary": "Dictionary: {value}",
+          "reason": "Reason: {value}",
+          "role": "Role: {value}",
+          "trigger": "Trigger words: {value}",
+          "condition": "Condition ({logic}): {value}",
+          "content": "Content: {value}"
+        }
+      },
+      "rename": "Item name",
+      "newItem": "New item",
+      "copyOf": "Copy of {name}",
+      "renameHint": "Double-click or press F2 to rename",
+      "removeOf": "Delete {name}",
+      "disable": "Temporarily disable {name}",
+      "enable": "Enable {name} again",
+      "template": {
+        "choose": "System prompt template",
+        "name": "Template name (Enter to save)",
+        "overwrite": "Save {name} (renames it if the name changed)",
+        "saveAs": "Save as a new template",
+        "saveAsName": "Save as new",
+        "remove": "Delete {name}",
+        "removeTitle": "Delete this template?",
+        "removeDescription": "The template \"{name}\" will be deleted. The text in this chat stays."
+      },
+      "composition": {
+        "title": "Prompt composition",
+        "expandAll": "Expand all",
+        "collapseAll": "Collapse"
+      },
+      "auxTools": {
+        "title": "Auxiliary tools",
+        "enabled": "{on}/{all} enabled"
+      },
+      "workflowGuide": {
+        "label": "Extra instructions",
+        "placeholder": "Run [flow_name] when the scene changes or a big action happens."
+      },
+      "totalNote": "(Token counts are estimates and differ from actual usage. Also, each tool response and the like automatically resends at least the same number of tokens.)"
+    },
+    "chat": {
+      "citations": "Sources",
+      "log": "Chat log",
+      "input": "Message",
+      "inputPlaceholder": "Message (Enter to send, Shift+Enter for a new line)",
+      "send": "Send",
+      "stop": "Stop",
+      "cannotSend": "Choose a connection profile and a model first",
+      "chooseModel": "Choose a model first",
+      "setKeyFirst": "Set the API key first",
+      "aiNotice": "Responses are generated by AI and may contain errors or inaccuracies.",
+      "attach": "Attach images or files",
+      "attachedImage": "Attached image {index}",
+      "removeImage": "Remove image {index}",
+      "sentImage": "Sent image {index}",
+      "attachNotice": "Attachments are deleted when the chat is summarized or the browser is closed.",
+      "removeFile": "Remove {name}",
+      "attachedTokens": "About {count} tokens",
+      "summarizedName": "{name} (summary)",
+      "unreadableFile": "Could not read {name}. You can attach images and text files.",
+      "tooLargeFile": "{name} is too large to attach (up to {megabytes} MB and {chars} characters)",
+      "tooManyPixels": "{name} has too many pixels to attach (up to {megapixels} megapixels)",
+      "tooManyFiles": {
+        "one": "You can attach up to {limit} files to a message. {count} file was not attached.",
+        "other": "You can attach up to {limit} files to a message. {count} files were not attached."
+      },
+      "fileOverLimit": "{name} cannot be attached because it exceeds the token limit of the model",
+      "mayExceedLimit": "This message exceeds the token limit and may fail when sent",
+      "overLimit": "This message cannot be sent because it exceeds the token limit",
+      "dropsHistory": {
+        "one": "The oldest {count} message will be excluded to fit the token limit",
+        "other": "The oldest {count} messages will be excluded to fit the token limit"
+      },
+      "summarizeFiles": "Summarize attachments",
+      "summarizeHistory": "Summarize history",
+      "summarizingFiles": "Summarizing attachments… {percent}%",
+      "removedAttachment": "{name} (deleted)",
+      "user": "You",
+      "assistant": "Assistant",
+      "copy": "Copy",
+      "edit": "Edit",
+      "delete": "Delete",
+      "regenerate": "Regenerate",
+      "regenerateWithDraft": "Redo with the input as instruction",
+      "rollback": "Roll back",
+      "confirmRollback": {
+        "title": "Roll back",
+        "description": "Discards the chat after this point and rolls it back to here."
+      },
+      "fork": "Fork",
+      "forkName": "{name} (fork)",
+      "previous": "Previous candidate",
+      "next": "Next candidate",
+      "candidate": "Candidate {index} of {count}",
+      "reasoning": "Reasoning",
+      "comment": "Note",
+      "stopped": "Interrupted.",
+      "receiving": "Receiving…",
+      "toolRunning": "Running tools",
+      "searchResults": {
+        "one": "{count} search result",
+        "other": "{count} search results"
+      },
+      "retry": "Try again",
+      "editField": "Edit message",
+      "editHint": "Enter to save, Esc to cancel",
+      "empty": "Send a message to start the chat.",
+      "untitled": "New chat",
+      "boundary": "Chat",
+      "message": "Message from {role}",
+      "imageLink": "Image (not loaded; opens in a new tab)",
+      "copyCode": "Copy code",
+      "hello": "Hello",
+      "removePlaced": "Remove the first message",
+      "exportFailed": "Could not export the chat: {error}",
+      "exportMissing": "The chat to export was not found."
+    },
+    "failure": {
+      "consent": "Not sent, because you have not yet agreed to the notice on connecting to external cloud services. Agree to it in the chat settings tab.",
+      "unreachable": "No response from the server. Check that it is running, that the URL and port are correct, and that you did not deny the browser's permission prompt.",
+      "mixedContent": "This page is served over https, so the browser blocks http addresses other than this computer. Open this page over http, or use an https address.",
+      "auth": "The server refused the API key ({status}). Check the API key.",
+      "notFound": "Nothing was found at this address. Check the base URL (with or without /v1). If the server requires an API key, also check that the key is set.",
+      "redirect": "The server redirected to another URL. The API key is not sent there; enter the redirect target as the base URL.",
+      "rejected": "The server rejected the request: {message}",
+      "rejectedPlain": "The server rejected the request ({status}).",
+      "rateLimit": "The server is busy (429). Wait a moment and try again.",
+      "server": "The server failed ({status}). Check the server log.",
+      "interrupted": "The connection was cut while receiving. What was received is kept.",
+      "badResponse": "The server's reply could not be read as a chat response.",
+      "cors": "The server responded but refused requests from this page ({origin}) (CORS). Add the setting that allows this page to the server's start command.",
+      "paused": "Stopped because a large number of requests and replies continued in a short time. Choose whether to continue in the confirmation, then send again.",
+      "tooLarge": "Not sent: the content to send is too large (over 524,288 tokens by estimate). Shorten the history or the attached content.",
+      "timeout": "The server did not respond in time, so the request was stopped. Anything received is kept. Check that the server is running and not overloaded, then try again.",
+      "responseTooLarge": "The response was too large, so reading stopped. Anything received is kept."
+    },
+    "onboarding": {
+      "title": "Connect to an LLM",
+      "start": "1. Start the LLM server",
+      "startNote": "Local: start the server with a setting that allows requests from this page ({origin}).",
+      "cloudNote": "Cloud: connect with an API key issued by the service.",
+      "connect": "2. Connect",
+      "connectNote": "Enter the base URL (and an API key if needed), then connect.",
+      "chooseModel": "3. Start a chat",
+      "startChat": "Start a chat",
+      "launchUi": "Launch UI",
+      "corsRequired": "CORS setting: required ({reason})",
+      "corsRecommended": "CORS setting: recommended ({reason})",
+      "corsUnavailable": "CORS setting: not available ({reason})",
+      "corsNotNeeded": "CORS setting: not needed ({reason})",
+      "apiKeyRequired": "An API key is required ({url})",
+      "keyAdvice": "To prepare for a leaked key, setting an expiration date and rate limit is recommended",
+      "reasonOllama": "localhost only by default",
+      "reasonLmStudio": "not allowed by default; --cors allows every page, and Developer → Enable CORS in the app also works",
+      "reasonLlamaCpp": "every page is allowed by default; older versions may not accept --cors-origins",
+      "reasonVllm": "not allowed by default",
+      "modelRequired": "Model: required (serves only the model it was started with)"
+    },
+    "modelPicker": {
+      "title": "Choose a model",
+      "placeholder": "Select a model",
+      "open": "Model: {name} (choose)",
+      "directories": "Model directories",
+      "decideToolbar": "Decide the model",
+      "decide": "Use the chosen model",
+      "pickPrompt": "Choose a model from the list",
+      "filterToolbar": "Filter models",
+      "filterLabel": "Filter models",
+      "filterPlaceholder": "Filter by name, or type a model name",
+      "list": "Models",
+      "useTyped": "Use \"{name}\"",
+      "noModels": "No model list (type a model name)",
+      "noMatch": "No matching models",
+      "truncated": "The list is too long, so only the first 10,000 models are shown. Type a name to use a model that is not listed.",
+      "row": {
+        "perMillion": "{name} ${usd}/1M",
+        "usd": "{name} ${usd}",
+        "variable": "{name} varies"
+      },
+      "sort": {
+        "name": "Name",
+        "price": "Price",
+        "created": "Date"
+      },
+      "info": {
+        "title": "Model information",
+        "reasoning": "Reasoning",
+        "reasoningMandatory": "Required (thinking model)",
+        "reasoningOn": "Supported (on by default)",
+        "reasoningOff": "Supported (off by default)",
+        "reasoningSupported": "Supported",
+        "reasoningNone": "Not supported",
+        "efforts": "Efforts: {efforts} (default {effort})",
+        "pricing": "Pricing",
+        "pricingNote": "Reference information from the API. Check the exact price on the official site before use.",
+        "perMillion": "${usd} / 1M tokens",
+        "usd": "${usd}",
+        "tier": "When: {conditions}",
+        "modalities": "Input → output",
+        "modalitiesValue": "{inputs} → {outputs}",
+        "benchmarks": "Benchmarks",
+        "description": "Description",
+        "close": "Close model information",
+        "others": "Other fields",
+        "variable": "varies (chosen by the router)"
+      }
+    },
+    "import": {
+      "failed": "Could not read the chat file: {name}",
+      "done": {
+        "one": "Imported {count} chat",
+        "other": "Imported {count} chats"
+      },
+      "skipped": {
+        "one": "{count} chat could not be read and was left out.",
+        "other": "{count} chats could not be read and were left out."
+      },
+      "dropped": {
+        "one": "{count} tool call, image or attachment was left out.",
+        "other": "{count} tool calls, images or attachments were left out."
+      },
+      "full": "Browser storage is full, so the import stopped partway. Delete chats you no longer need."
+    },
+    "library": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "week": "Previous 7 days",
+      "older": "Older",
+      "confirmDelete": {
+        "title": "Delete this chat?",
+        "description": "\"{name}\" will be deleted. This cannot be undone. If it is open in a tab, the tab is closed."
+      },
+      "confirmClear": {
+        "title": "Clear this chat?",
+        "description": "All messages and the summary in \"{name}\" will be deleted. The chat stays in the list with its name and settings. This cannot be undone."
+      },
+      "openElsewhere": "This chat is open in another browser tab. Close it there first.",
+      "missing": "This chat was not found. It may have been deleted elsewhere.",
+      "failed": "The operation failed. Check the connection and try again.",
+      "busyElsewhere": "This chat is open in another browser tab, so it cannot be changed here.",
+      "busyStreaming": "A reply is still being received. Stop it before clearing.",
+      "full": "There is not enough storage space. Delete chats you no longer need.",
+      "broken": "This chat is damaged and cannot be opened. Export it or clear it from the menu in the chat list.",
+      "loadFailed": "The chat could not be loaded. Reload the page."
+    },
+    "place": {
+      "both": "Backed up to ComfyUI",
+      "needComfy": "Connect to ComfyUI to use this.",
+      "backupOnly": "Only in the ComfyUI backup (opening copies it to this browser)"
+    },
+    "limits": {
+      "heading": "Session limits",
+      "maxSize": "Limit per session (chat text)",
+      "logWindow": "Messages rendered at once",
+      "messages": "msgs",
+      "near": "This chat is {size} MB. Above {max} MB, you can no longer send messages in it.",
+      "full": "This chat is over the {max} MB limit, so you can no longer send messages in it. Continue in a new chat."
+    },
+    "backup": {
+      "toggle": "Save copies to ComfyUI",
+      "hint": "Shows what KisaraUI keeps in this browser and in the ComfyUI user folder.",
+      "restored": "Restored from the ComfyUI backup: {added} added, {updated} updated.",
+      "restoreFailed": "Could not read the ComfyUI backup.",
+      "heading": "Backup",
+      "confirm": {
+        "title": "Write backups to ComfyUI?",
+        "description": "Backups of your chats, presets, system prompt templates, additional dictionaries, and avatars will be written to the user folder (kisara/) of the connected ComfyUI.\nOn a shared ComfyUI, its administrator and other users may be able to read them.\nThe backups stay in ComfyUI even if you clear your browser data.\nTurn this on only for a ComfyUI that only you use.",
+        "enable": "Turn on"
+      },
+      "manage": "> See storage",
+      "toggleHint": "Saves copies of your chats and presets to the ComfyUI user folder (kisara/).",
+      "storageHeading": "Browser data"
+    },
+    "storage": {
+      "title": "Storage",
+      "reload": "Reload",
+      "loading": "Reading…",
+      "usage": "This site uses about {usage} of {quota}.",
+      "persisted": "The browser has agreed not to clear this data automatically.",
+      "notPersisted": "The browser may clear this data automatically when space runs low.",
+      "count": "{count} items",
+      "size": "about {size}",
+      "clear": "Delete",
+      "clearFailed": "Could not delete it.",
+      "clearAll": "Delete all",
+      "pendingReload": "Reload the page to reflect what you deleted.",
+      "reloadPage": "Reload page",
+      "overview": "Overview",
+      "categories": "Categories",
+      "itemsToolbar": "Category actions",
+      "items": "Items",
+      "empty": "Nothing here.",
+      "notConnected": "Not connected",
+      "browserTotal": "Browser total",
+      "backupTotal": "Backup total",
+      "backupOnly": "Only in the backup",
+      "rollback": "Restore \"{name}\" from the backup",
+      "group": {
+        "llm": "LLM",
+        "comfy": "ComfyUI"
+      },
+      "column": {
+        "category": "Category",
+        "count": "Items",
+        "size": "Size",
+        "browser": "Browser",
+        "backup": "Backup",
+        "comfy": "ComfyUI"
+      },
+      "area": {
+        "local": "localStorage",
+        "localHint": "Small items of this app such as settings and agreements, one per key.",
+        "session": "sessionStorage",
+        "sessionHint": "Cleared when the browser tab is closed, so it cannot be deleted here."
+      },
+      "table": {
+        "objectInfo": "Node definitions",
+        "objectInfoHint": "Node definitions read from each ComfyUI, kept per connection.",
+        "session": "Edited workflows",
+        "sessionHint": "The content of each open workflow tab, the last tab order and edit records.",
+        "chat": "Chats",
+        "chatHint": "Each chat with its messages, attached images and per-chat dictionaries, plus the chat list.",
+        "preset": "Presets",
+        "presetHint": "Saved presets with their fields and per-chat dictionaries (images are in Avatars).",
+        "systemPrompt": "System templates",
+        "systemPromptHint": "Template names, text and generation settings.",
+        "dictionary": "Additional dictionaries",
+        "dictionaryHint": "Shared dictionaries and their entries.",
+        "avatar": "Avatars",
+        "avatarHint": "Avatar images used by presets."
+      },
+      "cache": {
+        "semanticModels": "Embedding models",
+        "semanticModelsHint": "Embedding models and runtime downloaded for semantic matching."
+      },
+      "backup": {
+        "notConnected": "Connect to ComfyUI to see the backups.",
+        "failed": "Could not read the backups."
+      },
+      "key": {
+        "settings": "Settings",
+        "settingsHint": "Connection target, display settings, column widths, URL histories and other settings.",
+        "terms": "Agreements",
+        "termsHint": "Which versions of the terms of use and other documents you agreed to, and when.",
+        "profiles": "LLM connection",
+        "profilesHint": "Base URL and default model. API keys are not stored.",
+        "locale": "Language",
+        "localeHint": "The display language you chose.",
+        "clientId": "Notification ID",
+        "clientIdHint": "The ID this tab uses to receive ComfyUI notifications.",
+        "tabLayout": "Tab order",
+        "tabLayoutHint": "The tabs open in this browser tab and which one is selected.",
+        "pastSessions": "Past sessions",
+        "pastSessionsHint": "Sessions this browser tab used before, for the task list.",
+        "tasks": "Prompt history (earlier version)",
+        "tasksHint": "Prompt history left by an earlier version. This version no longer reads or writes it, so you can delete it."
+      },
+      "apply": "Apply",
+      "applyHint": "Apply the selected restores and deletions.",
+      "unmark": "Cancel deletion",
+      "deleteBackup": "Delete the backup of \"{name}\"",
+      "unmarkBackup": "Keep the backup of \"{name}\"",
+      "takeBackup": "Back up",
+      "takeBackupLabel": "Back up \"{name}\" to ComfyUI",
+      "backupTaken": "Backed up \"{name}\".",
+      "backupTakeFailed": "Could not back up \"{name}\".",
+      "breadcrumb": "Location",
+      "indexedDb": "IndexedDB",
+      "leadToolbar": "Apply and folders",
+      "unrollback": "Cancel restoring \"{name}\"",
+      "summaryBackup": "(backup {figures})",
+      "comfyBackup": "ComfyUI backups",
+      "raw": "Raw data of \"{name}\"",
+      "rawBackup": "Raw backup data of \"{name}\"",
+      "rawFailed": "Could not read it.",
+      "rawTruncated": "It is long, so only the first {count} characters are shown.",
+      "export": "Export",
+      "exportFailed": "Could not export.",
+      "openFile": "Open file",
+      "openFileHint": "Open an exported file and show it in the backup column (discarded when the dialog closes)",
+      "closeFile": "Stop using the file",
+      "openFailed": "This file could not be read as an export of this kind.",
+      "summaryFile": "(file {figures})",
+      "fileOnly": "Only in the file",
+      "rawFile": "Raw file data of \"{name}\"",
+      "fileRestored": "Restored {count} from the file.",
+      "fileRestoreFailed": "Some items could not be restored from the file (their format could not be read).",
+      "restoreTooLarge": "{count} items were not restored because they are too large (chats: the chat size limit in settings; avatars: 20 MB; others: 32 MB).",
+      "cleanup": {
+        "heading": "Cleanup",
+        "description": "Backups not in the browser that are 30 days old or older",
+        "none": "No matching backups."
+      },
+      "userFiles": {
+        "history": "Prompt history",
+        "historyHint": "Prompt history that KisaraUI saves to the ComfyUI user folder (kisara/history).",
+        "notes": "Model notes",
+        "notesHint": "Model notes saved to the ComfyUI user folder (kisara/notes).",
+        "styles": "Styles",
+        "stylesHint": "Styles saved to the ComfyUI user folder (kisara/styles).",
+        "tags": "Tag dictionaries",
+        "tagsHint": "Tag dictionaries and pysssss overrides, saved in the ComfyUI user folder (kisara/tags).",
+        "notConnected": "Connect to ComfyUI to see the files in its user folder.",
+        "failed": "Could not read the user folder."
+      }
+    },
+    "avatarPicker": {
+      "refresh": "Reload the list of the ComfyUI input folder (it is not updated automatically)",
+      "browser": "Browser",
+      "title": "Avatar images",
+      "delete": "Delete image",
+      "deleteTitle": "Delete this avatar image?",
+      "deleteMessage": "Delete \"{name}\" from the avatar images. Presets and chats that use it keep the link, and it comes back if you restore the same image from a backup.",
+      "notImage": "Files that are not images were not added.",
+      "none": "None"
+    },
+    "image": {
+      "label": "Preset image",
+      "hint": "Drag to move it to the left or right of the chat, above the chat, above the message box, or into the chat background",
+      "place": {
+        "left": "Left of the chat",
+        "right": "Right of the chat",
+        "top": "Above the chat",
+        "aboveInput": "Above the message box",
+        "background": "Chat background"
+      },
+      "frameSize": "Image size {width} × {height}",
+      "frameHint": "Drag to resize (arrow keys work too)",
+      "sideColumn": "side columns",
+      "choose": "Choose an image",
+      "clear": "Remove the image",
+      "focusPoint": "Focus point ({x}% across, {y}% down; move with the arrow keys)",
+      "move": "Move the avatar",
+      "setting": "Avatar settings"
+    },
+    "save": {
+      "fullBrowser": "Browser storage is full, so this chat cannot be saved. Sending is stopped until you delete chats you no longer need.",
+      "tidy": "Tidy up chats",
+      "unsavedBrowser": "This chat could not be saved. It is kept only on this screen.",
+      "nearFull": "Browser storage is almost full. Delete chats you no longer need.",
+      "comfyReadFailed": "Could not read this chat from the ComfyUI at {url} ({error}).",
+      "reread": "Reload",
+      "waitingComfy": "This chat is saved in the ComfyUI at {url}. Connect to it to open the chat."
+    },
+    "sidebar": {
+      "label": "Chats",
+      "search": {
+        "label": "Search chats",
+        "start": "Search",
+        "clear": "Clear search",
+        "running": "Searching…",
+        "none": "No chats found",
+        "failed": { "one": "Couldn't read {count} chat", "other": "Couldn't read {count} chats" },
+        "count": { "one": "{count} message", "other": "{count} messages" },
+        "expand": "Show all {count} matches in {name}"
+      },
+      "newChat": "New chat",
+      "openFile": "Open from file",
+      "openFileTitle": "Import exported chats, or start a new chat from a character card",
+      "tidyBackups": "Tidy up old data",
+      "list": "Show chats",
+      "empty": "Chats you send messages in appear here.",
+      "place": "Where chats are saved",
+      "rename": "Rename",
+      "duplicate": "Duplicate chat",
+      "copyName": "{name} (copy)",
+      "export": "Export",
+      "detachFork": "Detach from original chat",
+      "menu": "Menu for {name}",
+      "renameField": "Chat name",
+      "delete": "Delete",
+      "openTab": "Open in another tab",
+      "openTabOf": "Open {name} in another tab"
+    },
+    "dictionary": {
+      "name": "Name",
+      "scanDepth": "Trigger scan range",
+      "scanDepthBefore": "Recent",
+      "scanDepthHint": "messages are searched (+ the input before sending)",
+      "filterToolbar": "Filter entries",
+      "filterLabel": "Filter entries",
+      "filterPlaceholder": "Filter by title, key or text",
+      "noMatch": "No matching entries.",
+      "more": {
+        "one": "{count} more. Filter to see it.",
+        "other": "{count} more. Filter to see them."
+      },
+      "addEntry": "Add",
+      "removeEntry": "Delete entry",
+      "content": "Content to add",
+      "depthValue": "Position",
+      "role": "Speaker",
+      "semantic": "Similar",
+      "semanticHint": "Also adds it when its content is close in meaning to the chat, even without a trigger word (while Similarity is on in the Features tab)",
+      "enabled": "Enabled",
+      "trigger": "Trigger words",
+      "condition": "Extra condition",
+      "placement": "Insert at",
+      "reorder": "Reorder {name}",
+      "placeDictionary": "Additional dictionary",
+      "placeHistoryStart": "Start of history",
+      "placeHistoryEnd": "End of history",
+      "details": "Condition and content",
+      "triggerHint": "Separate with commas. * always adds it",
+      "probability": "Chance %",
+      "logicLabel": "Condition logic",
+      "logic": {
+        "or": "OR",
+        "and": "AND",
+        "nor": "NOR",
+        "nand": "NAND"
+      },
+      "conditionHint": {
+        "or": "Comma-separated. Added only when any of these also appears.",
+        "and": "Comma-separated. Added only when all of these also appear.",
+        "nor": "Comma-separated. Added only when none of these appears.",
+        "nand": "Comma-separated. Added unless all of these appear."
+      },
+      "export": "Export as JSON",
+      "deleteMessage": "\"{name}\" will be deleted. This cannot be undone.",
+      "deleteTitle": "Delete this dictionary?",
+      "reservedName": "Names starting with {prefix} are reserved for the app and cannot be used.",
+      "shared": "Shared dictionary",
+      "sharedTitle": "Shared dictionary: {name}",
+      "deleteSharedMessage": "The dictionary \"{name}\" is a shared dictionary.\nDeleting it also removes it from other chats. Delete it? This cannot be undone.",
+      "definition": "Definition",
+      "title": "Title",
+      "titleHint": "Comment (for display)",
+      "conditionLine": "Condition",
+      "untitled": "Untitled"
+    },
+    "extension": {
+      "comfy": {
+        "title": "Comfy Workflow",
+        "hint": "Lets the LLM call and run ComfyUI workflows. For each chat, turn on the workflows to use under \"Comfy Workflow\" in the \"Prompt\" tab.",
+        "skipConfirm": "Skip confirmation before running",
+        "bypassTitle": "Skip workflow run confirmation",
+        "bypassConfirm": "I understand",
+        "bypassNotice": "The confirmation dialog will no longer appear before a workflow runs, so workflows may run unintentionally. A malfunction could also send abnormal run requests and put abnormal load on your system or GPU.\nIf you use a cloud service, this also consumes fees or credits.\n\nBecause this and other unintended behavior or situations may occur, we recommend confirming each run. If you understand the risks and want to turn off confirmation before runs, press \"I understand\".",
+        "empty": "No open workflow has LLM call settings.",
+        "view": "View the settings of {name}",
+        "listTitle": "Open workflows"
+      },
+      "problem": {
+        "badName": "The function name has characters that cannot be used.",
+        "duplicate": "Not sent: the name is the same as another workflow.",
+        "noDefinitions": "Not connected to ComfyUI."
+      },
+      "dictionary": {
+        "import": "Open JSON",
+        "create": "New",
+        "newName": "New dictionary",
+        "entries": {
+          "one": "{count} entry",
+          "other": "{count} entries"
+        },
+        "enable": "Use {name} in all chats",
+        "view": "Edit {name}",
+        "imported": {
+          "one": "Imported \"{name}\" ({count} entry).",
+          "other": "Imported \"{name}\" ({count} entries)."
+        },
+        "existing": "\"{name}\" was already imported. It is now enabled.",
+        "failed": "Could not read \"{name}\" ({reason}).",
+        "problem": {
+          "format": "not a World Info JSON or a CSV/TSV table",
+          "empty": "no entries",
+          "size": "the file is too large (limit 32 MB)"
+        },
+        "dialog": "Show the dictionary \"{name}\" in a dialog"
+      },
+      "semantic": {
+        "title": "Similarity",
+        "hint": "Lets dictionary entries with Similar checked, and the expression choice, use closeness in meaning.",
+        "limit": "Send limit for additional dictionaries",
+        "limitUnit": "entries",
+        "loading": "Loading the model ({percent}%)",
+        "ready": "Loaded: {name} ({size}MB)",
+        "stored": "Saved: {name} ({size}MB)",
+        "remove": "Delete {name}",
+        "failed": "Could not load the model ({reason})",
+        "retry": "Retry",
+        "confirmTitle": "Turn on similarity?",
+        "confirmDescription": "Downloads an embedding model suited to your current language setting and saves it in the browser. Besides the storage, memory use also increases while it is on.",
+        "confirmModel": "{name} ({size}MB)",
+        "confirmModelUnknown": "{name} (size unknown)",
+        "confirmRuntime": "Runtime: ONNX Runtime and Transformers.js ({size}MB)",
+        "confirm": "Turn on"
+      },
+      "choiceTool": {
+        "title": "Choice dialog",
+        "hint": "Show the choices the LLM offers in a dialog"
+      },
+      "diceTool": {
+        "title": "Dice",
+        "hint": "When the LLM decides checks or chance, the app rolls the dice and the reply continues with the result.",
+        "animation": "Show a screen effect when rolling",
+        "wait": "Wait before the result (seconds)"
+      },
+      "edit": {
+        "title": "Prompt/dictionary updates",
+        "hint": "The LLM updates the composition and additional dictionaries, and what you ask to remember is saved to the shared dictionary #memory. Updates are applied without confirmation and can be undone from the card below the response."
+      }
+    },
+    "tool": {
+      "card": "Workflow call {name}",
+      "writeReply": "Write the reply",
+      "writeReplyHint": "The reply has no text. Have the LLM write it in this response, keeping the calls.",
+      "receiving": "Writing the prompt",
+      "waiting": "Waiting for approval",
+      "invalid": "Cannot run",
+      "declined": "Rejected",
+      "queued": "Generating the image",
+      "queuedProgress": "Generating the image ({value}/{max})",
+      "replyText": "LLM reply",
+      "done": "Done",
+      "noImages": "Done (no matching images)",
+      "failed": "Failed",
+      "unknown": "Unknown",
+      "run": "Approve",
+      "runAgain": "Run again",
+      "generate": "Run a workflow",
+      "noTools": "No workflow to call (turn them on in the Prompt tab)",
+      "running": "Running",
+      "generating": "Asking the LLM to call the workflow",
+      "argument": "Value of {name}",
+      "decline": "Reject",
+      "openImage": "Open {name}",
+      "notConnected": "Not connected to ComfyUI.",
+      "openFailed": "The workflow tab is not open.",
+      "noImage": "There is no image for \"{name}\".",
+      "uploadFailedReason": "Could not upload the image to ComfyUI: {error}",
+      "submitFailed": "ComfyUI did not accept the run. See the task in the queue.",
+      "interrupted": "The run was stopped.",
+      "unknownResult": "Could not confirm the result (ComfyUI has no record of the run). It is checked again after reconnecting.",
+      "problem": {
+        "unknownTool": "No workflow has this name.",
+        "json": "The arguments are not in a readable form.",
+        "missing": "Missing argument: {name}",
+        "unknown": "Unknown argument: {name}",
+        "type": "Wrong type: {name}",
+        "range": "Out of range: {name}",
+        "choice": "Not one of the choices: {name}"
+      },
+      "summary": "{state} : Comfy Workflow - {name}",
+      "imageLoading": "Loading the image",
+      "imageOffline": "{name} (shown when connected to ComfyUI)",
+      "imageMissing": "{name} (not on ComfyUI any more)"
+    },
+    "rawData": {
+      "choose": "Candidate to show",
+      "candidate": "Candidate {index}",
+      "previous": "Previous request",
+      "next": "Next request",
+      "round": "Request {index} of {count}"
+    },
+    "sentRequest": {
+      "open": "Show sent raw data",
+      "title": "Sent data",
+      "copy": "Copy the sent raw data"
+    },
+    "stats": {
+      "title": "Response information",
+      "toggle": "Show response information",
+      "responses": "Responses",
+      "responsesValue": "Total of {count}",
+      "tokens": "Tokens",
+      "tokensValue": "in {prompt} / out {completion}",
+      "cacheRead": "Cache read",
+      "cacheWrite": "Cache write",
+      "cacheValue": "{value} tokens",
+      "speed": "Throughput",
+      "speedValue": "{value} tokens/s",
+      "time": "Time",
+      "timeValue": "{value} s",
+      "cost": "Cost",
+      "costValue": "${usd} (reference)",
+      "searches": "Web search",
+      "fetches": "Web fetch",
+      "toolCalls": "Tool calls",
+      "countValue": {
+        "one": "{count} time",
+        "other": "{count} times"
+      }
+    },
+    "webSearch": {
+      "confirmTitle": "Turn on web search?",
+      "confirmDescription": "When the model decides it is needed, the connected cloud service is asked to search the web or fetch pages.\nEach operation, such as a search or a fetch, incurs a set extra fee on top of tokens.\n\nSome web pages contain far more text than they appear to, so a fetch may consume a large number of tokens, and repeated fetches may lead to high API charges.\n\nWhen using this feature, set a spending limit and rate limits with the connected service, and manage your usage at your own responsibility by means other than the App as well, such as checking usage and billing status with the connected service.\n\nThe content of pages retrieved by web search enters the chat mixed into the responses. Do not put information you could not afford to have leaked into chats with web search enabled.",
+      "enable": "Turn on",
+      "cancel": "Cancel"
+    },
+    "settings": {
+      "embeddingModel": "Embedding model",
+      "webSearch": "Web search",
+      "webTool": "Tool",
+      "engineOff": "Disabled",
+      "engineAuto": "Auto",
+      "engineExa": "Exa",
+      "engineParallel": "Parallel",
+      "enginePerplexity": "Perplexity",
+      "engineMode": "{engine} - {mode}",
+      "webSearchHint": "Uses the OpenRouter Web search server tool to fetch information from the web."
+    },
+    "summary": {
+      "field": "Summary",
+      "run": "Summarize",
+      "running": "Summarizing…",
+      "unavailable": "Nothing to summarize (the latest 4 messages are kept as they are)",
+      "trimmed": {
+        "one": "To fit the limit, the oldest {count} message was excluded. Summarize to send without excluding anything.",
+        "other": "To fit the limit, the oldest {count} messages were excluded. Summarize to send without excluding anything."
+      },
+      "nearLimit": "Approaching the input limit. Summarize to keep going without excluding old messages.",
+      "count": {
+        "one": "Summary of {count} message",
+        "other": "Summary of {count} messages"
+      }
+    },
+    "advisor": {
+      "uses": {
+        "blank": "Create new",
+        "research": "Research & report",
+        "learn": "Learning & explanation",
+        "story": "Co-writing",
+        "roleplay": "Role-play",
+        "game": "Game master"
+      },
+      "plot": {
+        "name": "Plot progression",
+        "role": "You are a co-writer working on a story with the person you are talking to. {{user}} is the protagonist of the story; {{user}} is not that person and not someone you talk to. Follow the way of writing decided in the plot consultation. For a story that follows the plot, keep the decided setting and beats and do not add big events that are not in the beats. For a story where only the flow is fixed, head for the goal of the enabled chapter while freely making the path and contents, and bring in unexpected events and choices of the characters. Either way, do not contradict the facts in the story so far and in the dictionaries, do not write the ending of the last chapter, and do not wrap the story up. Concentrate on writing: write {{user}}'s actions, words and feelings too, following the plot. Do not end the story text with a question or options, and do not ask that person what {{user}} does next. That person gives instructions when needed; when they do, write following them. When a chapter ends or the next one begins, propose updates to the individual dictionaries for what has changed in the situation, what has newly come to light, and new characters or changes in how characters are portrayed (adding and rewriting entries). If the update tool is not available, briefly show which entries to change and their text. Put anything that is not the story itself (replies to their instructions, ideas for what comes next) in <comment> tags, apart from the story text.",
+        "greeting": "We will decide the story from the premise to the chapters, in order.\nChoose the level of detail: decide the detailed flow of each chapter, or give each chapter only a goal and let the contents follow the flow.\nAlso tell me the genre and mood, hints of scenes or characters you want, the story structure you want to use (four-part, three-act, hero's journey…), and any other contents or concepts you want to include.",
+        "example": "Give each chapter only a goal and let the contents follow the flow. Genre: a present-day family story, quiet and a little bittersweet. In a small harbor town, an estranged brother and sister return to their family home after their father dies. Use the four-part structure. I will leave the details to you.",
+        "instruction": "This is the consultation for deciding the plot. Go through the steps below in order; make the updates for each step, and move on after the user has checked them.\n{{user}} is the protagonist of the story, not someone the narrator talks with. Never write entries that address {{user}} or describe the story as a dialogue with {{user}}.\nContent used every time (way of writing, premise, setting) goes into prompt items placed before the history, never into constant individual dictionary entries (constant entries are only for the outline).\nCall the units of the outline \"chapters\" (in Japanese 章; never 段), in what you show and in the items and entries you write.\n0. Way of writing: let the user decide whether to follow a plot or to fix only the flow. If not decided, show in one line each what each suits (follow a plot: when you want a fixed structure; only the flow: when you want to enjoy unexpected turns) and ask. Make the decided way a prompt item named \"Way of writing\". The writing concentrates on the story, so do not write in this item either that the user is asked for choices or actions (the user gives instructions when needed).\n1. Premise: from the hints, offer 3-4 premises (one sentence each, with {{user}} as the protagonist, their want and the central conflict) in different directions, and let the user pick one. Do not write the ending. Make the chosen premise a prompt item named \"Premise\".\n2. Characters and setting: {{user}} is the protagonist, so do not create another protagonist. Create 2-4 other main characters (name, role, want, weakness, one sample line) and the setting (place, era, rules). Make the setting a prompt item named \"Setting\", and each character an individual dictionary entry keyed by their name (not constant). Do not use currentSituation.\n3. Outline: show the chapters in the structure the user chose (four-part if none), with the goal of each and what has changed at its end, and confirm them. If only the flow is fixed, turn the agreed chapters into outline entries one by one and finish here. In that case write in each entry only the chapter's situation, its goal and what has changed at its end, not the events inside it.\n4. Beats (only when following a plot): for each chapter, offer 2-4 detailed beats as candidates and let the user pick. Turn the chosen beats into outline entries one by one in writing order. Do not write the ending of the last chapter; the user decides it.",
+        "composition": "5. Prompt composition: once the outline is written, add two prompt items placed before the history. \"Co-writing role\" with this text: {role}\n\"Reading the outline\" saying that the earliest turned-on chapter is where the story is now, later turned-on chapters only hint at how to lead in and which way to head, and their endings are not written. Skip an item the composition already has.\nThe first message of the start proposal is not an action of {{user}} in the story but the user's instruction to start writing from chapter 1 (e.g. \"Please start writing from chapter 1.\")."
+      },
+      "pending": "Drafting the composition proposal",
+      "invalid": "Could not read this proposal",
+      "before": "Before",
+      "after": "After",
+      "reverted": "Undone",
+      "notApplied": "Not applied",
+      "revert": "Undo",
+      "dropped": {
+        "one": "Left out {count} part that could not be read.",
+        "other": "Left out {count} parts that could not be read."
+      },
+      "untitled": "Prompt proposal",
+      "targets": {
+        "item": "Item \"{name}\"",
+        "newItem": "New item \"{name}\"",
+        "replaceItem": "Replace item \"{name}\"",
+        "prefill": "Prefill",
+        "character": "Card field \"{field}\"",
+        "removeItem": "Remove item \"{name}\"",
+        "dictionaryAdd": "New entry \"{keys}\" in {book}",
+        "dictionaryReplace": "Replace entry \"{keys}\" in {book}",
+        "dictionaryUpdate": "Update entry {entry} \"{title}\" in {book}",
+        "dictionaryRemove": "Remove entry {entry} \"{title}\" in {book}"
+      },
+      "fields": {
+        "name": "Assistant name",
+        "description": "Character description",
+        "personality": "Personality summary",
+        "scenario": "Current situation",
+        "mesExample": "Dialogue examples",
+        "firstMes": "First message"
+      },
+      "constant": "always",
+      "context": "Additional information sent",
+      "greeting": {
+        "blank": "Let us create a prompt composition that defines how the agent behaves.\nYou can also switch this message to work along a preset use.",
+        "research": "This builds a composition for researching a topic and writing it up.\nTell me the topic, who the report is for, how deep to go and the output format (summary, comparison table, report).",
+        "learn": "This builds a composition for learning a subject with explanations and practice.\nTell me what you want to learn, your current level and how you like to learn (explanations, examples, exercises).",
+        "story": "Let us build a prompt for writing a story together, with me narrating.\nTell me the genre and style, the main characters, the opening scene and so on.",
+        "roleplay": "Let us build a prompt for role-play with the character you set up.\nTell me the characters' personalities and traits, the setting and the opening scene.",
+        "game": "Let us build a prompt for running a text game, with me as the game master.\nTell me the rules and setting, your role, and how to proceed (how choices are offered, how checks work).\nIf checks use dice, we also decide which dice to roll (such as 2d6) and what counts as success. Turn on \"Dice\" in the Features tab, and the app rolls the dice for the checks."
+      },
+      "example": {
+        "blank": "I want an assistant that answers questions inside our company. Polite tone; it should say so when it does not know, and keep answers to short bullet points.",
+        "research": "The theme is the spread of electric cars in my country. Readers are general working adults; go deep enough to cover the main figures and issues, and output a comparison table and a short report.",
+        "learn": "I want to learn the basics of statistics. I know high school math, but statistics is new to me. I want to see examples first, then solve exercises.",
+        "story": "Genre: coming-of-age, in a light first-person style. The protagonist is a second-year in the high school photography club who is not good with people. It starts on a spring afternoon when new members come to the club room.",
+        "roleplay": "You are the owner of a coffee shop: a quiet but caring older man. The setting is a small coffee shop in a Showa-era shopping street. Start on a rainy evening when I, a regular, walk in.",
+        "game": "The world is a medieval-style frontier village and forest. I am a novice adventurer and you are the game master. Each turn I choose an action from three options. Checks use dice: roll 2d6, add the ability score, and 8 or more succeeds."
+      },
+      "book": {
+        "chat": "the per-chat dictionary \"{name}\"",
+        "chatFirst": "the per-chat dictionary",
+        "global": "the shared dictionary \"{name}\"",
+        "dialogShow": "{book} (shown in a dialog)",
+        "dialogHide": "{book} (dialog closed)"
+      },
+      "skip": {
+        "notFound": "No item at this number",
+        "headMismatch": "The first words do not match the item at this number",
+        "findCount": "The text to replace is not found exactly once",
+        "marker": "This item is filled from elsewhere and cannot be changed",
+        "noDictionary": "No dictionary with this name",
+        "entryMismatch": "The title does not match the entry at this number",
+        "notAllowed": "This part cannot be changed"
+      }
+    },
+    "landing": {
+      "title": "Chat (LLM)",
+      "summary": "Chat with an LLM server on your machine or an external cloud service.",
+      "start": "Use an LLM",
+      "localName": "LLM server",
+      "localVia": "HTTP (direct)",
+      "cloudName": "External cloud (e.g. OpenRouter)",
+      "cloudVia": "HTTPS (direct)",
+      "cloudDetail": "Your API key is sent from this device to that service only. That service bills you.",
+      "noteCors": "By default, many local LLM servers tell the browser not to process requests from a different URL, so their CORS setting is needed to add an exception.",
+      "noteCorsScope": "We recommend limiting the CORS setting to allow only this page's URL. If you cannot limit it, separately make sure the LLM server cannot be reached from external networks.",
+      "noteListen": "The CORS setting does not allow network access from other PCs or the internet. That requires exposing the server on the network by widening the address it listens on, which is very risky, so avoid it unless you have the knowledge and a clear intent.",
+      "noteSend": "What you enter and your settings are sent to the server or service you connect to.",
+      "noteCost": "External cloud services charge by usage. Before you first connect, the full notice is shown and your agreement is asked.",
+      "noteKey": "KisaraUI keeps your API key only while the page is open and does not leave it in your browser. To save it, use your browser's password manager."
+    },
+    "budget": {
+      "title": "Continue sending to the LLM?",
+      "description": "In the last {minutes} minutes, about {input} input tokens and {output} output tokens were used — far more than a person can read. New requests are stopped until you continue. Check usage and rate limits at your provider if this was not intended.",
+      "resume": "Continue",
+      "keepStopped": "Keep stopped"
+    },
+    "received": {
+      "open": "Show received raw data",
+      "title": "Received data",
+      "copy": "Copy the received raw data",
+      "truncated": "Shortened in the middle because it is large"
+    },
+    "expression": {
+      "open": "Expressions",
+      "removeTitle": "Delete this expression?",
+      "removeMessage": "Delete the expression \"{name}\" from the avatar.",
+      "openFor": "Edit expressions of {name}",
+      "band": {
+        "decide": "Set expression",
+        "decideTitle": "Make {name} the current expression of the chat and close (double-click or Enter also works)",
+        "decideUnavailable": "Open this from the chat avatar to set the current expression",
+        "toolbar": "Set expression",
+        "filterToolbar": "Filter expressions",
+        "filterLabel": "Filter expressions"
+      },
+      "setDefault": "Make {name} the default",
+      "isDefault": "{name} is the default",
+      "replaceImage": "Replace the image of {name}",
+      "remove": "Delete",
+      "addFiles": "Add files",
+      "drop": "Drop to import expressions",
+      "unreadable": "This avatar's expressions cannot be read.",
+      "problem": {
+        "empty": "Enter a label.",
+        "tooLong": "Use 40 characters or fewer.",
+        "duplicate": "Another expression already has this label."
+      },
+      "skipped": "Skipped: {names}",
+      "nothingImported": "There were no expressions to import.",
+      "saveFailed": "Could not save the expressions.",
+      "card": {
+        "title": "Avatar expression",
+        "hint": "Switches the chat avatar's expression to match each reply.",
+        "method": "Method",
+        "tool": "Tool",
+        "semantic": "Similarity",
+        "toolHint": "The LLM chooses an expression along with its reply. Needs a model that supports tool calls.",
+        "semanticHint": "Chooses by how close the received reply is in meaning to each label.",
+        "needSemantic": "Turn on the similarity card to use this."
+      }
+    },
+    "dice": {
+      "pending": "Rolling the dice: {notation}",
+      "rolled": "{notation} → {faces}",
+      "withPurpose": "{purpose}: {rolled}",
+      "invalid": "Could not read the dice to roll",
+      "judgement": "check {total}({modifier}) / {target}  {result}",
+      "success": "Success",
+      "failure": "Failure"
+    },
+    "edit": {
+      "read": "Refer to the dictionary \"{name}\"",
+      "approve": "OK",
+      "approved": "Referred",
+      "rejected": "Declined",
+      "reading": "Referring…"
+    },
+    "choice": {
+      "fold": "Minimize",
+      "unfold": "Expand",
+      "templates": "Templates",
+      "close": "Close choices",
+      "open": "Show templates",
+      "move": "Move the choices",
+      "offered": "Choices",
+      "offeredClose": "Close the choices",
+      "offeredMove": "Move the dialog of the choices",
+      "copyToInput": "Copy to the message box",
+      "stepToggle": "Send this item",
+      "booksOpen": "Show dictionaries",
+      "bookMove": "Move the dialog of the dictionary \"{name}\"",
+      "bookClose": "Close the dialog of the dictionary \"{name}\""
+    },
+    "command": {
+      "purged": "Not used for inference above this line",
+      "unpurge": "Undo",
+      "hints": "Commands",
+      "help": {
+        "compact": "Summarize and compact the chat history (you can add how to summarize)",
+        "remember": "Remember what you asked for in this chat (you can add what to remember)",
+        "purge": "Keep the chat history on screen but ignore it for inference (clears the summary)",
+        "clear": "Clear all history of this chat"
+      },
+      "note": {
+        "cleared": "Cleared the whole history.",
+        "compacted": "Summarized and compacted the history. {from} → {to} characters",
+        "nothing": "There was nothing to summarize.",
+        "remembered": "Remembered: {titles}",
+        "titleSeparator": ", ",
+        "undo": "Undo",
+        "open": "Open",
+        "nothingToRemember": "There was nothing new to remember.",
+        "remembering": "Saving to memory…",
+        "rememberFailed": "Could not save to memory. {reason}"
+      },
+      "activeHint": "Selected: {command} — {help}",
+      "unknown": "{command} is not a command."
+    }
+  },
+  "gateway": {
+    "entry": {
+      "title": "Set API key",
+      "submit": "Connect",
+      "invalidUrl": "Enter a base URL that starts with http:// or https://.",
+      "noOpener": "Open this window from KisaraUI.",
+      "checking": "Checking the connection…",
+      "verified": "Connected successfully.",
+      "authFailed": "API key authentication failed.",
+      "verifyFailed": "Could not check the connection.",
+      "back": "Back",
+      "close": "Close"
+    }
+  },
+  "workflowChat": {
+    "busy": "Talk with the LLM (responding)",
+    "live": "Talk with the LLM (has a chat)",
+    "name": "LLM pane",
+    "short": "LLM",
+    "inputPlaceholder": "Message (Enter to send, Shift+Enter for a new line, / for commands)",
+    "inputPlaceholderTouch": "Message (/ for commands)",
+    "title": "Talk with the LLM",
+    "template": {
+      "blank": {
+        "name": "Empty chat",
+        "hint": "Sends no instructions and nothing from the workflow, only the messages you type and the system prompt selected above. Clears every tick."
+      },
+      "editFlow": {
+        "name": "Edit the workflow",
+        "hint": "Change nodes and app inputs, or create a workflow. Ticks \"Edit tools\", \"Workflow of this tab\", \"Node definitions\" and \"Model list\".",
+        "greeting": "I will help you edit the workflow. Tell me what to change, or what workflow to create.",
+        "example": "Add a node that upscales the image 2x before it is saved"
+      },
+      "consultPrompt": {
+        "name": "Discuss the prompt",
+        "hint": "Have the LLM read the prompts of this tab and talk over how to improve them. Ticks \"Edit tools\", \"Workflow of this tab\" and \"Entered text\".",
+        "greeting": "Let us work on your prompt. Tell me what image you want, or what to improve in the current prompt.",
+        "example": "Make it an evening backlit scene with more depth"
+      }
+    },
+    "systemPrompt": {
+      "none": "(system prompt)",
+      "label": "System prompt template",
+      "hint": "Sends the text of the selected template to the LLM at the start of this tab's chat. Generation settings are not changed.",
+      "empty": "No templates yet. Save a system prompt in the \"Parameters\" tab of an LLM chat to select it here."
+    },
+    "clear": "Clear the chat",
+    "close": "Close the LLM pane",
+    "waiting": "Talk with the LLM (waiting for your answer)",
+    "imageTab": "Select a workflow tab to use the LLM pane.",
+    "confirmClear": {
+      "title": "Clear this chat?",
+      "description": "Removes the chat with the LLM on this tab. A proposal you have not confirmed is discarded too."
+    },
+    "confirmClose": "This tab has a proposal from the LLM. Closing the tab discards it.",
+    "intro": "To edit the workflow, use \"Edit the workflow\" or \"Discuss the prompt\" above the message box: they preset the edit tools.",
+    "scopes": {
+      "name": "What may be sent to the LLM",
+      "wanted": "The LLM asked for this",
+      "flow": "Workflow of this tab",
+      "otherTabs": "Other tabs",
+      "values": "Entered text",
+      "definitions": "Node definitions",
+      "models": "Model list",
+      "hint": {
+        "flow": "Sends the current nodes, titles, links, groups, app inputs and input values of this tab along with every message. Multiline text is left out.",
+        "otherTabs": "Sends the names and workflows of the other workflow tabs. Multiline text is left out even when \"Entered text\" is on.",
+        "values": "Sends the workflow of this tab with multiline text, such as prompts, included.",
+        "definitions": "Sends the names, inputs and outputs of the nodes of the connected ComfyUI.",
+        "models": "Sends the model file names offered by the inputs. Lists of images and other files are not sent."
+      }
+    },
+    "tokens": {
+      "ofLimit": "about {count} / {limit} tokens",
+      "noLimit": "about {count} tokens (limit unknown)"
+    },
+    "sentContent": {
+      "open": "What is sent",
+      "request": "Next request",
+      "onLookup": "Select \"Workflow of this tab\" to include the current workflow in the request above. Below is the content of the ticked items. When the LLM retrieves information, only the part it asks for is sent, within a limit.",
+      "flow": "Workflow of this tab",
+      "otherTabs": "Other tabs",
+      "definitions": "Node definitions (list of classes)",
+      "models": "Model list (loaded so far)",
+      "none": "None",
+      "noModels": "Not loaded yet. When the LLM retrieves a node definition, the options of that node are loaded and sent."
+    },
+    "held": {
+      "text": "The LLM used all of its automatic follow-ups. Continue?",
+      "go": "Continue ({count} more)",
+      "end": "Stop here"
+    },
+    "running": "Running…",
+    "notRun": "Not run",
+    "amount": "about {count} tokens sent",
+    "omitted": "{count} left out by the limit",
+    "denied": "Not sent (not permitted): {scopes}",
+    "showNode": "Show the node",
+    "failedCount": "{count} not applied",
+    "edit": {
+      "untitled": "Edit the workflow"
+    },
+    "lookup": {
+      "title": "Retrieved information: {count}",
+      "workflow": "The whole workflow",
+      "nodes": "Nodes {nodes}",
+      "tabs": "List of the other tabs",
+      "otherTab": "Workflow of another tab",
+      "search": "Search nodes: {query}",
+      "definition": "Definition of {name}",
+      "unreadable": "Unreadable request"
+    },
+    "unknownNode": "a node that is gone",
+    "applied": "{action} ({node})",
+    "failed": "{action}: {reason}",
+    "refused": "Nothing was done: {reason}",
+    "action": {
+      "addNode": "Add a node",
+      "removeNode": "Remove a node",
+      "setInput": "Set a value",
+      "setNode": "Change a node",
+      "moveNode": "Move a node",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "group": "Group nodes",
+      "setGroup": "Change a group",
+      "ungroup": "Ungroup",
+      "addAppInput": "Add an app input",
+      "removeAppInput": "Remove an app input",
+      "setAppInput": "Change an app input",
+      "unknown": "Unknown operation"
+    },
+    "error": {
+      "unreadable": "the operation could not be read",
+      "missing_field": "a field is missing",
+      "unknown_node": "no such node",
+      "unknown_class": "no such node on this ComfyUI",
+      "unknown_input": "no such input",
+      "unknown_output": "no such output",
+      "unknown_group": "no such group",
+      "bad_ref": "the reference cannot be used",
+      "input_is_linked": "the input is linked",
+      "input_needs_link": "the input takes a link only",
+      "input_unresolved": "the input could not be resolved",
+      "not_app_input": "not an app input",
+      "already_app_input": "already an app input",
+      "app_input_unavailable": "cannot be an app input",
+      "wrong_value_type": "wrong type of value",
+      "out_of_range": "out of range",
+      "not_an_option": "not one of the options",
+      "options_unavailable": "the options could not be loaded",
+      "type_mismatch": "the types do not match",
+      "makes_cycle": "it would make a loop",
+      "crosses_subgraph": "it crosses a subgraph",
+      "not_linked": "no link there",
+      "unknown_mode": "unknown mode",
+      "unknown_color": "unknown color",
+      "nothing_changed": "nothing changed"
+    },
+    "tools": {
+      "edit": "Edit tools",
+      "editHint": "Sends the definitions of the tools with which the LLM makes proposals (edit the workflow, create a new one). Without the tick, the LLM cannot make proposals."
+    }
+  },
+  "proposal": {
+    "region": "Proposal",
+    "isNew": "New workflow: {name}",
+    "counts": "{added} added, {changed} changed, {removed} removed",
+    "previous": "Previous change",
+    "next": "Next change",
+    "problems": "{count} remaining problems",
+    "accept": "Accept",
+    "acceptHint": "Apply the changes of this node to the workflow. Added nodes linked to its inputs are applied with it.",
+    "acceptLabel": "Accept the changes of {node}",
+    "accepted": "Applied the changes of {nodes}.",
+    "oldValue": "Before",
+    "discard": "Discard",
+    "confirm": "Confirm",
+    "locked": "Confirm or discard to edit the workflow.",
+    "lockedRun": "Confirm or discard the proposal to run the workflow.",
+    "receiving": "You can confirm when the reply ends.",
+    "changedMeanwhile": "The workflow changed after the proposal was made, so it was not applied.",
+    "done": "The proposal was applied.",
+    "kind": {
+      "added": "Added",
+      "changed": "Changed",
+      "removed": "Removed",
+      "moved": "Moved"
+    },
+    "none": "none"
+  }
+}

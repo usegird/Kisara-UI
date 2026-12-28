@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-profiling/
+dist-gateway/
+.dev-data/
+.vite/
+*.local
+.env
+.env.*
+!.env.example
+kisara-contact/
+wrangler.json
+wrangler.jsonc
+wrangler.toml
+.wrangler/
+.dev.vars
+functions/

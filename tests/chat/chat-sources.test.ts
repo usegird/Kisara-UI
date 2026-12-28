@@ -1,0 +1,91 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  changesLorePreview,
+  characterOf,
+  chatImageId,
+  chatLorebooks,
+  loreMessages,
+  loreSourcesOf,
+  type LoreLibrary,
+} from '@/chat/chat-sources';
+import type { Dictionary } from '@/chat/dictionary';
+import type { OwnLorebook } from '@/chat/lore';
+
+import { chat, chatMessage, loreEntry } from '../helpers/llm';
+
+const DICTIONARY: Dictionary = {
+  id: 'd1',
+  name: 'D',
+  entries: [loreEntry({ content: 'global' })],
+  createdAt: 0,
+  updatedAt: 0,
+};
+
+const BOOK: OwnLorebook = { id: 'b1', name: 'B', entries: [loreEntry({ content: 'own' })] };
+
+const LIBRARY: LoreLibrary = { dictionaries: { d1: DICTIONARY } };
+
+describe('会話の欄の読み出し', () => {
+  it('無い欄は null か空', () => {
+    const empty = chat();
+    expect([characterOf(empty), chatLorebooks(empty), chatImageId(empty)]).toEqual([
+      null,
+      [],
+      null,
+    ]);
+  });
+
+  it('ある欄はそのまま返す', () => {
+    const withBook = chat([], { lorebooks: [BOOK], imageId: 'a1' });
+    expect([chatLorebooks(withBook).length, chatImageId(withBook)]).toEqual([1, 'a1']);
+  });
+});
+
+describe('loreSourcesOf', () => {
+  it('会話で当てる共通の辞書が先、会話の辞書が後。一覧に無い辞書は当てない', () => {
+    const sources = loreSourcesOf(
+      chat([], { lorebooks: [BOOK], sharedDictionaryIds: ['d1', 'gone'] }),
+      LIBRARY,
+    );
+    expect(sources.map((source) => source.entries[0]?.content)).toEqual(['global', 'own']);
+    expect(sources[1]?.budgetFirst).toBe(true);
+  });
+
+  it('会話で切った辞書と空の辞書は当てない', () => {
+    const books: OwnLorebook[] = [
+      { ...BOOK, off: true },
+      { ...BOOK, id: 'b2', entries: [] },
+    ];
+    const talk = chat([], { lorebooks: books, sharedDictionaryIds: ['d1'] });
+    expect(loreSourcesOf(talk, LIBRARY)).toHaveLength(1);
+  });
+});
+
+describe('loreMessages', () => {
+  const history = chat([chatMessage('m1', 'user', ['hi'])]);
+
+  it('打ちかけが無い・空白だけなら会話の発言のまま', () => {
+    expect(loreMessages(history, undefined)).toBe(history.messages);
+    expect(loreMessages(history, '  ')).toBe(history.messages);
+  });
+
+  it('打ちかけを今回のメッセージとして末尾に足す', () => {
+    const last = loreMessages(history, 'draft').at(-1);
+    expect([last?.role, last?.candidates[0]?.content]).toEqual(['user', 'draft']);
+  });
+});
+
+describe('changesLorePreview', () => {
+  it('行の数が変わったら作り直す', () => {
+    expect(changesLorePreview('a', 'a\nb')).toBe(true);
+  });
+
+  it('空にしたら作り直す', () => {
+    expect(changesLorePreview('abc', ' ')).toBe(true);
+  });
+
+  it('同じ行の中で打っているだけなら作り直さない', () => {
+    expect(changesLorePreview('ab', 'abc')).toBe(false);
+  });
+});

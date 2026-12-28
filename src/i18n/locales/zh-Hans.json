@@ -1,0 +1,3108 @@
+{
+  "common": {
+    "fileTooLarge": "{name} 太大，无法打开（上限 {size} MB）。",
+    "imageTooManyPixels": "{name} 的像素过多，无法打开（上限 {megapixels} 百万像素）。",
+    "close": "关闭",
+    "clearAllToasts": "全部清除",
+    "toastCount": "×{count}",
+    "cancel": "取消",
+    "ok": "确定",
+    "delete": "删除",
+    "deleteConfirm": "删除",
+    "clearConfirm": "清空",
+    "save": "保存",
+    "open": "打开",
+    "retry": "重试",
+    "loading": "加载中…",
+    "unsaved": {
+      "title": "编辑中的内容",
+      "close": "更改尚未保存，确定要关闭吗？",
+      "switch": "更改尚未保存，确定要切换吗？"
+    }
+  },
+  "tour": {
+    "label": "导览",
+    "startNotice": "即将开始“{name}”。",
+    "progress": "{current} / {total}",
+    "next": "下一步",
+    "back": "上一步",
+    "forward": "转到下一步",
+    "done": "完成",
+    "close": "结束导览",
+    "perform": "执行",
+    "returnToTab": "请回到导览打开的标签页。",
+    "show": "显示",
+    "targetMissing": "此步骤所指的内容不在界面上。",
+    "targetCovered": "此步骤所指的内容被其他内容遮住了。请关闭或移开上面的内容。"
+  },
+  "glossary": {
+    "activity": "活动",
+    "card": "卡片",
+    "variablesPanel": "变量面板",
+    "variableBox": "变量框",
+    "outputAnchor": "输出锚点",
+    "chip": "变量标记",
+    "appInputs": "应用输入",
+    "runPanel": "运行面板",
+    "tab": "标签页",
+    "viewer": "查看器",
+    "docked": "嵌入",
+    "floating": "浮动",
+    "popOut": "独立窗口",
+    "sideLane": "支线",
+    "outline": "大纲"
+  },
+  "format": {
+    "seconds": "{seconds}秒",
+    "minutesSeconds": "{minutes}分{seconds}秒",
+    "secondsPerStep": "{seconds} s/it",
+    "stepsPerSecond": "{rate} it/s",
+    "elapsed": "{minutes}m {seconds}s",
+    "empty": "（空）"
+  },
+  "terms": {
+    "title": "使用条款",
+    "revisedSummary": "新的条款自 {date} 起适用。",
+    "version": "第 {revision} 版 · {date} 起适用",
+    "accept": "同意并开始",
+    "conditionsHeading": "使用上的注意（摘自使用条款）",
+    "condition2": "在本工具中创建、设置的数据（包括对话和图片）保存在浏览器的存储区域中，因此可能因清除缓存或网站数据、误操作、浏览器或工具的缺陷而丢失。Safari 等部分浏览器会自动清理存储区域，因此请将需要的数据每次导出等加以保存。",
+    "condition3": "可能引发故障、高额账单等意外事故。处理进行期间请注意观察画面，离开座位前务必停止。",
+    "condition4": "请使用从我方官方域名分发的版本，并在 Chrome、Edge、Firefox、Safari 等仍在持续更新的浏览器的最新版本中使用。我方确认过运行情况的浏览器是 Chrome。",
+    "consent": "我已年满 18 岁且达到所在地区的成年年龄，并同意使用条款和隐私政策",
+    "noticeTitle": "使用注意事项",
+    "noticeCheck": "我已确认{notice}",
+    "noticeCheckLabel": "我已确认使用注意事项",
+    "noticeIntro": "本工具乍看之下像是在 URL 所在的服务器上运行，但处理实际上在用户的浏览器中（本地）进行。请理解无论在技术上还是在道义上，这都与在自己的电脑上操作下载的软件几乎相同。\n由于运行机制，我方无法监视其运行，也无法在异常时当场停止（使用条款第 2 条）。对本工具的操作，以及由此在连接目标产生的费用和一切事件，均在用户的管理之下（第 4 条）。此外，在连接目标产生的费用等由用户承担，我方不予补偿（第 8 条）。\n以下摘录并补充需要特别注意的要点。准确内容以使用条款为准。",
+    "noticeAi4": "当今的 AI 并没有心智，只是在预测自然的上下文延续。请避免将其用于心理咨询或作为精神寄托的对话。",
+    "noticeAi3": "输出内容仅供参考，请勿用于医学、法律、税务等专业判断，也不要用于对自己重要的决定。",
+    "noticeAi2": "部分服务商可能将输入用于训练，存在意外泄露的风险。请勿输入个人信息、认证信息等机密信息。",
+    "noticeAi1": "AI 可能出错或输出虚假内容。请勿轻信信息，并务必在使用生成内容或向他人公开之前进行确认（第 5 条）。",
+    "noticeAiHeading": "关于 AI 的输出",
+    "notice1": "由于运行机制，一次操作可能自动向连接目标反复发送多次请求（第 8 条）。",
+    "noticeConfirm": "已确认",
+    "agreements": "使用条款・补充信息",
+    "notAgreed": "未确认",
+    "agreedAt": "{date} 已确认",
+    "landingSummary": "请确认{terms}和{privacy}。"
+  },
+  "privacy": {
+    "title": "隐私政策",
+    "version": "{date} 起适用"
+  },
+  "accessibility": {
+    "title": "无障碍方针",
+    "date": "{date} 制定",
+    "body": "1. 方针\nKisaraUI 在设计上关注无障碍，我们的目标是即使不用鼠标，仅用键盘也能操作节点列表、输入栏、排序和添加节点。\n\n2. 范围\nKisaraUI 的界面（在本页面中运行的整个应用）。用户连接的 ComfyUI 或 LLM 服务器与服务返回的内容（生成的图像和文本、节点名称等）以及这些提供方的界面不在范围内。\n\n3. 目标与对应程度\n以 WCAG 2.1 AA 级为目标，并对 JIS X 8341-3:2016 AA 级加以考虑。但未对符合性进行确认或保证。按照日本网络无障碍基础委员会（WAIC）的表述，这相当于\"配慮\"（已加以考虑）。\n\n4. 检查方法\n开发过程中，我们使用自动测试和验证工具，确认仅用键盘即可操作。\n\n5. 已知的限制\n- 工作流中节点之间的连接以图形绘制，图形本身不会被朗读。连接关系可以通过名称和文字来追溯。\n- 连接目标生成的图像内容不提供文字说明。\n\n6. 意见与咨询\n使用中遇到的不便，请通过咨询表单（https://contact.kisara-ui.com）告诉我们。"
+  },
+  "settings": {
+    "language": {
+      "label": "语言"
+    },
+    "theme": {
+      "label": "配色",
+      "system": "跟随系统",
+      "light": "浅色",
+      "dark": "深色"
+    },
+    "tabs": {
+      "heading": "标签页排列",
+      "chatFirst": "将对话标签页靠左排列",
+      "wrap": "放不下的标签多行显示"
+    },
+    "loraFormat": {
+      "label": "LoRA 提示词格式",
+      "note": "可以用 [] 指定键名，例如 [activation text]。用 | 分隔时，若值未设置，则使用右边的键。"
+    },
+    "nodeDisplay": {
+      "heading": "节点显示"
+    },
+    "passedLines": {
+      "label": "同时显示已滚过节点的连线",
+      "note": "目标卡片已滚动到卡片列上方时，也绘制变量连线。"
+    },
+    "slideshow": {
+      "label": "幻灯片切换间隔（秒）",
+      "note": "图像查看器幻灯片切换到较新一页的间隔。",
+      "increase": "增加 1 秒",
+      "decrease": "减少 1 秒"
+    },
+    "outputSave": {
+      "label": "查看器传输的保存位置",
+      "note": "从图像查看器保存时的保存位置。%date:yyyy-MM-dd% 替换为日期，%session% 替换为会话名，末尾会附加序号和扩展名。"
+    },
+    "storage": {
+      "heading": "浏览器数据管理",
+      "manage": "存储管理",
+      "hint": "查看 KisaraUI 保存在此浏览器和 ComfyUI 用户文件夹中的内容。"
+    },
+    "runHistory": {
+      "heading": "历史管理",
+      "label": "保留提示词历史",
+      "note": "启用后，提示词历史将持续记录到 user/kisara/history。",
+      "limitLabel": "每个会话保留的运行数",
+      "limitNote": "会话的记录超过此数量时，将从最旧的运行开始删除。"
+    },
+    "safeguards": {
+      "heading": "防护机制",
+      "note": "防止过度运行的限制器无法更改。",
+      "show": "显示",
+      "repeatFailureLimit": "重复：连续失败多少次后停止",
+      "repeatMinIntervalMs": "重复：最短运行间隔（ms）",
+      "repeatMaxRuns": "重复：最大连续运行次数",
+      "llmRequestInputMax": "LLM：单次输入上限（token）",
+      "llmWindowMinutes": "LLM：统计窗口（分钟）",
+      "llmWindowOutputLimit": "LLM：统计时间内的输出上限（token）",
+      "llmWindowInputLimit": "LLM：统计时间内的输入上限（token）",
+      "llmSilentMinutes": "LLM：未收到内容多久后停止（分钟）",
+      "llmToolRoundMax": "LLM：每条消息的自动续接上限",
+      "toolAutoRunMax": "工作流：每次回复无需确认的运行数"
+    },
+    "diagnostics": {
+      "heading": "日志级别",
+      "note": "指定在浏览器内临时记录的日志的详细程度。",
+      "level": {
+        "error": "Error",
+        "warn": "Warning",
+        "info": "Info",
+        "debug": "Debug"
+      },
+      "open": "> 导出日志",
+      "verbose": "正在收集详细日志",
+      "dialog": {
+        "title": "导出日志",
+        "intro": "导出用于故障报告的文件。本应用不会将其发送到任何地方，请另行通过{form}等方式提供。",
+        "contactForm": "咨询表单",
+        "counts": "错误 {faults} 条 · 操作记录 {events} 条",
+        "levels": "日志级别：ComfyUI {comfy} · LLM {llm}",
+        "sections": "文件包含的内容",
+        "group": {
+          "general": "常规",
+          "comfy": "ComfyUI",
+          "llm": "LLM"
+        },
+        "section": {
+          "format": "文件类型、导出时间和日志级别",
+          "faults": "发生的错误（内容、发生位置和堆栈跟踪）",
+          "app": "KisaraUI 版本",
+          "environment": "浏览器类型、语言、屏幕尺寸、CPU 与内存大小",
+          "settings": "通过开关和选项选择的设置（不包含自由填写的文字）",
+          "comfyEvents": "操作日志（按日志级别记录的部分）",
+          "comfySystem": "ComfyUI 版本和 GPU 名称",
+          "comfyConnection": "连接状态（是否已连接、最近一次失败的类型）",
+          "comfyUrl": "服务器 URL",
+          "workflowShape": "所打开工作流中的节点类型和数量",
+          "definitionSources": "已安装的自定义节点名称及各自的节点数",
+          "llmEvents": "操作日志（按日志级别记录的部分）",
+          "llmConnection": "服务器的类型（本地或外部、是否为 https）",
+          "llmUrl": "服务器 URL",
+          "llmParams": "生成设置（温度等数值）"
+        },
+        "content": "文件内容",
+        "loading": "正在读取…",
+        "size": "{size} KB",
+        "export": "导出",
+        "clear": "清除日志",
+        "clearTitle": "要清除日志吗？",
+        "clearDescription": "将删除记录的所有错误和操作。日志级别保持不变。"
+      }
+    }
+  },
+  "connection": {
+    "guide": {
+      "summary": {
+        "httpError": "服务器返回了 HTTP 错误。",
+        "httpStatus": "服务器返回了 HTTP {status}。",
+        "cors": "ComfyUI 有响应，但不允许从此页面访问（CORS）。",
+        "down": "服务器没有响应",
+        "downTarget": "{target} 没有响应",
+        "corsOrDown": "ComfyUI 未启动，或不允许从此页面访问。",
+        "localNetwork": "浏览器阻止了对本地网络的访问。",
+        "mixedContent": "浏览器不允许 https 页面连接到 http 的 ComfyUI。",
+        "timeout": "已找到服务器，但未在规定时间内响应。",
+        "badResponse": "已连接，但响应的不是 ComfyUI。",
+        "offline": "浏览器处于离线状态。",
+        "unknown": "无法连接。",
+        "forbiddenRun": "ComfyUI 拒绝了从此页面发起的运行（403）。"
+      },
+      "steps": {
+        "addCorsFlag": "在启动参数中添加 {flag} 后重新启动",
+        "allowThroughProxy": "如果中间有反向代理或认证，请在其设置中允许从此页面访问",
+        "checkUrlIsComfy": "确认 URL 指向 ComfyUI 本身",
+        "includePathPrefix": "如果位于反向代理之后，请输入包含路径前缀的地址（例如：https://example.com/comfy）",
+        "updateForFeatures": "旧版 ComfyUI 可能没有用于检测连接的 /features，请考虑更新",
+        "checkConsole": "检查 ComfyUI 控制台是否有错误",
+        "waitAndRetry": "如果刚刚启动，请稍候再重试",
+        "checkProxy": "检查中间是否有反向代理或认证",
+        "restartFully": "修改启动用的批处理或脚本后，请完全停止 ComfyUI 再重新启动",
+        "checkTarget": "请确认已启动，且 URL 和端口无误",
+        "checkRunning": "确认 ComfyUI 已启动（在浏览器中直接打开服务器 URL 会显示页面）",
+        "checkUrlAndPort": "确认服务器的 URL 和端口正确（默认为 8188）",
+        "allowPrompt": "在地址栏弹出的权限对话框中选择“允许”",
+        "allowFromSiteIcon": "如果没有弹出，请通过地址栏左侧的图标为此网站允许本地网络权限",
+        "openOnSameMachine": "如果仍无法连接，请在与 ComfyUI 相同的设备上打开此页面",
+        "reopenWithHttp": "通过 http 重新打开此页面",
+        "publishHttps": "或者通过 https 发布 ComfyUI（搭建反向代理）",
+        "waitForModels": "刚启动时可能因加载模型而需要等待。请稍候再重试",
+        "checkHeavyWork": "检查 ComfyUI 控制台，确认是否有其他繁重的处理在运行",
+        "checkPortService": "确认 URL 的端口没有指向其他服务",
+        "reconnectNetwork": "连接网络后重试",
+        "checkUrlAndRetry": "确认 URL 后重试",
+        "restartWithCors": "使用 --enable-cors-header {origin} 重新启动 ComfyUI",
+        "writesOnlyRejected": "注意：即使读取正常，也可能只有运行等修改类请求被拒绝"
+      }
+    },
+    "status": {
+      "socket": {
+        "connecting": "连接中",
+        "open": "接收中",
+        "reconnecting": "重新连接中",
+        "closed": "已断开"
+      },
+      "retry": "重试（{attempt}/{max}）",
+      "unresponsiveRetry": "无响应，重试（{attempt}/{max}）",
+      "connecting": "连接中…",
+      "failed": "连接失败",
+      "connected": "已连接",
+      "timeout": "超时",
+      "disconnected": "未连接",
+      "progress": "进度：{state}",
+      "progressGaveUp": "进度：已断开（尝试重新连接 {count} 次仍无响应）",
+      "progressDropped": "进度：已断开（运行中断开 {count} 次。请按“连接”后再使用）"
+    }
+  },
+  "nodeSearch": {
+    "result": {
+      "inputs": "输入：{types}",
+      "outputs": "输出：{types}",
+      "none": "无"
+    },
+    "anyType": {
+      "label": "包含 *",
+      "title": "将可连接任意类型的插槽（*）也视为类型匹配"
+    },
+    "search": {
+      "addPlaceholder": "按节点名称搜索",
+      "referencePlaceholder": "按节点名或插槽名搜索"
+    },
+    "listColumn": "左侧栏",
+    "reference": {
+      "type": "类型",
+      "typeOutputs": "可输出此类型的输出",
+      "typeInputs": "可接收此类型的输入",
+      "typeFilter": "按类型筛选",
+      "nodes": "要引用的节点",
+      "outputsList": "源节点的输出",
+      "inputsList": "目标节点的输入",
+      "noOutputs": "没有可连接的输出",
+      "noInputs": "没有可连接的输入",
+      "linked": "已连接",
+      "linkedTitle": "已有连线。选择后将替换连线"
+    },
+    "filter": {
+      "input": "输入",
+      "inputTitle": "可接收此类型的节点",
+      "inputFilter": "按输入类型筛选",
+      "output": "输出",
+      "outputTitle": "可输出此类型的节点",
+      "outputFilter": "按输出类型筛选",
+      "unspecified": "不限"
+    },
+    "empty": {
+      "noDefinitions": "尚未获取节点定义。请先连接到 ComfyUI。",
+      "filtered": "没有匹配的节点（清除筛选可显示更多）",
+      "none": "没有匹配的节点"
+    },
+    "mode": {
+      "label": "添加方式",
+      "add": "添加节点",
+      "reference": "引用节点",
+      "referenceTitle": "连接到已有节点",
+      "referenceDisabled": "没有连接起点，无法选择（从输入或输出的三角形打开时可用）"
+    },
+    "refresh": {
+      "label": "重新获取节点定义",
+      "title": "重新获取节点定义（不会自动更新）",
+      "failed": "无法重新获取节点定义：{error}"
+    },
+    "nav": {
+      "categories": "分类",
+      "all": "全部"
+    }
+  },
+  "nodeSettings": {
+    "title": "{name} 的详细设置",
+    "x": "x",
+    "y": "y",
+    "width": "宽度",
+    "height": "高度",
+    "pinned": "固定",
+    "pinnedTitle": "在 ComfyUI 中禁止移动此节点。在本应用中位置改变时会取消",
+    "auto": "自动",
+    "extra": {
+      "other": "其他项目（只读，{count} 项）"
+    }
+  },
+  "modelPicker": {
+    "folder": {
+      "loras": "LoRA",
+      "checkpoints": "模型"
+    },
+    "title": "选择{kind}",
+    "close": "关闭{kind}选择",
+    "refresh": {
+      "label": "重新获取{kind}列表",
+      "title": "重新获取列表（不会自动更新）"
+    },
+    "directory": "目录",
+    "directoryToggle": {
+      "show": "显示文件夹",
+      "pin": "固定文件夹（始终显示）",
+      "unpin": "取消固定文件夹（隐藏）"
+    },
+    "nothingSelected": "点击卡片进行选择",
+    "decide": {
+      "toolbar": "确定{kind}",
+      "label": "确定{kind}",
+      "title": "确定为 {name} 并关闭（双击或按 Enter 也可确定）",
+      "insertTitle": "设置{kind}并关闭"
+    },
+    "insert": {
+      "label": "不关闭，将{kind}插入到光标位置"
+    },
+    "filter": {
+      "toolbar": "{kind}筛选",
+      "label": "筛选{kind}",
+      "placeholder": "按名称筛选"
+    },
+    "sort": {
+      "name": "名称",
+      "modified": "修改时间",
+      "created": "创建时间",
+      "size": "大小",
+      "ascending": "{name} · 升序（点击切换为降序）",
+      "descending": "{name} · 降序（点击切换为升序）",
+      "pick": "按{name}排序",
+      "setAscending": "按{name}升序排序",
+      "setDescending": "按{name}降序排序"
+    },
+    "cardHeight": {
+      "label": "高度",
+      "input": "卡片高度（px）"
+    },
+    "grid": {
+      "loading": "正在加载列表…",
+      "empty": "没有匹配的{kind}",
+      "loadingMore": "加载中… {shown} / {total}"
+    },
+    "infoDock": {
+      "bottom": "在下方显示信息",
+      "right": "在右侧显示信息"
+    },
+    "infoPane": "信息",
+    "field": {
+      "open": "{label}: {value}（选择{kind}）",
+      "clear": "{action}：{label}"
+    },
+    "card": {
+      "current": "当前值"
+    },
+    "info": {
+      "panel": "模型信息",
+      "preview": "{name} 的预览",
+      "close": "关闭信息",
+      "type": "type",
+      "copyName": "复制 {name} 的名称",
+      "size": "大小",
+      "modified": "修改日期",
+      "created": "创建日期",
+      "name": "name",
+      "baseModel": "base model",
+      "network": "网络",
+      "loading": "正在加载信息…",
+      "error": "无法获取信息：{error}",
+      "noEmbedded": "没有嵌入的信息",
+      "triggerWords": "ss_tag_frequency",
+      "copyTriggerWords": "复制全部训练高频词",
+      "insertTriggerWords": "将训练中的高频词插入光标处",
+      "notes": "txt",
+      "notesLoading": "正在读取 txt…",
+      "notesFailed": "无法读取 txt：{error}",
+      "notesChanged": "备注已在其他位置被修改。请重新打开后再编辑",
+      "notesSave": "保存 txt",
+      "notesEdit": "编辑 txt",
+      "notesCancel": "停止编辑 txt",
+      "notesSaving": "正在保存…",
+      "notesSaved": "已保存",
+      "notesSaveFailed": "无法保存：{error}",
+      "copyNotes": "复制 txt",
+      "insertNotes": "将 txt 插入光标处",
+      "json": "JSON",
+      "jsonLoading": "正在读取 JSON…",
+      "jsonFailed": "无法读取 JSON：{error}",
+      "jsonEdit": "编辑 {key}",
+      "jsonCancel": "停止编辑 {key}",
+      "jsonSave": "保存 {key}",
+      "copyActivationText": "复制 activation text",
+      "insertActivationText": "将 activation text 插入光标处",
+      "allEntries": "model data"
+    }
+  },
+  "imagePicker": {
+    "readFailed": "无法加载图片：{reason}",
+    "directory": "文件夹",
+    "card": {
+      "rename": "重命名 {name}"
+    },
+    "kind": "图像",
+    "title": "选择图像",
+    "refresh": {
+      "label": "重新获取图像列表",
+      "title": "重新获取此节点的选项（不会自动更新）"
+    },
+    "decide": {
+      "toolbar": "确定图像",
+      "label": "确定图像"
+    },
+    "filter": {
+      "toolbar": "筛选图像",
+      "label": "筛选图像"
+    },
+    "empty": "没有符合的图像",
+    "upload": {
+      "label": "上传图像",
+      "title": "上传图像（也可以把文件拖到这里）。保存在 ComfyUI 的 temp 中（重启时清除）",
+      "drop": "松开即可上传",
+      "renamed": "已用其他名称保存：{names}",
+      "notImage": "只能上传图像文件",
+      "noConnection": "未连接到 ComfyUI",
+      "failed": "无法上传：{reason}",
+      "skipped": "已跳过非图像文件"
+    },
+    "temp": {
+      "saveLabel": "将 {name} 保存到 input 文件夹",
+      "saveTitle": "保存到 input 文件夹（ComfyUI 重启后仍保留）",
+      "saved": "已保存到 input 文件夹：{name}",
+      "saveFailed": "无法保存到 input 文件夹：{reason}",
+      "gone": "该图像已不在 ComfyUI 中（temp 会在重启时清空）。请选择其他图像。"
+    }
+  },
+  "insertBar": {
+    "label": "插入",
+    "waiting": "正在加载列表",
+    "noTarget": "请先将光标放在要插入的输入框中",
+    "lora": {
+      "title": "选择 LoRA 并插入到光标位置",
+      "label": "插入 LoRA",
+      "triggersFailed": "无法获取训练中的高频词：{message}",
+      "memoFailed": "无法获取 txt：{message}",
+      "jsonFailed": "无法获取 JSON：{message}"
+    },
+    "style": {
+      "title": "打开样式编辑界面（确定或双击插入到光标位置）",
+      "label": "打开样式"
+    },
+    "wildcard": {
+      "title": "打开通配符列表（确定或双击插入到光标位置）",
+      "label": "插入通配符"
+    },
+    "tag": {
+      "title": "打开标签词典，查看并修改词典",
+      "label": "打开标签词典"
+    },
+    "tool": {
+      "label": "从 LLM 调用的设置",
+      "title": "让对话中的 LLM 调用此工作流的设置"
+    },
+    "sources": {
+      "offline": "未连接",
+      "loraNoRoute": "服务器没有模型列表的路由",
+      "loraUnavailable": "无法从服务器获取模型列表。打开后可查看原因并重新获取",
+      "stylesUnavailable": "无法读取服务器的样式列表（styles.csv）。打开后可查看原因并重新获取",
+      "wildcardsNoRoute": "服务器没有通配符的路由（需要 Impact Pack）",
+      "wildcardsFailed": "无法从服务器获取通配符列表。打开后可查看原因并重新获取",
+      "tagsUnavailable": "无法读取服务器上的标签词典。打开后可查看原因并重新获取"
+    }
+  },
+  "comfy": {
+    "workspace": {
+      "taskDetail": "任务详情",
+      "imageView": "图像显示",
+      "image": "图像",
+      "workflow": "工作流",
+      "closeTab": "关闭此标签页",
+      "closeTabTitle": "未保存的编辑将会丢失"
+    },
+    "connection": {
+      "remoteTitle": "连接外部 ComfyUI 的注意事项",
+      "remoteNotice": "即将连接到你的设备或私有网络之外的 ComfyUI。连接前请确认以下几点：\n• 运行工作流会使用该 ComfyUI 的 GPU，并改变其状态。\n• 在付费托管上，提供方会按使用时长或运行次数收费。核对费用以及管理使用的频率、时长和费用由用户负责（使用条款 第4条）。我方不予补偿（第8条）。\n• 在共享服务器上，其管理员和其他用户可能看到你发送的内容和生成内容。\n• 请遵守连接目标的使用条款及相关法律法规。\n• 对于因使用外部服务器造成的损失，我方的责任依照使用条款第11条的规定。\n如同意以上内容，请进行连接。",
+      "remoteAgree": "同意并连接",
+      "remoteCancel": "取消",
+      "urlLabel": "要连接的 ComfyUI 的 URL",
+      "connect": "连接",
+      "needsConnection": "请先连接",
+      "definitionCount": {
+        "other": "节点定义 {count} 个"
+      }
+    },
+    "connect": {
+      "heading": "连接到 ComfyUI",
+      "launchStep": "1. 以允许访问的方式启动 ComfyUI",
+      "launchNote": "在启动 ComfyUI 的命令中加入启动选项，如下所示。",
+      "launchWhy": "本 UI 在浏览器中本地运行，但根据 ComfyUI 的设置，浏览器可能会阻止发往其他 URL 的请求，因此需要此选项。",
+      "securityLink": "安全风险说明",
+      "securityCors": "ComfyUI 默认会指示浏览器不处理来自不同 URL 的请求，因此需要通过 --enable-cors-header 选项添加例外。",
+      "securityListen": "--enable-cors-header 并不允许来自其他电脑或互联网的网络访问。那需要通过 --listen 选项将 ComfyUI 公开到网络上，风险非常高，除非你具备足够的知识并有明确意图，否则请避免。",
+      "securityDirect": "KisaraUI 在本地浏览器中运行，输入内容由浏览器直接发送到 ComfyUI。按照设计，运行内容不会发送到外部，也不会经过中转。",
+      "securityTamper": "不过，如果因网站被篡改或恶意更新而导致页面被嵌入恶意代码，理论上就可能将 UI 上的信息发送到外部，或通过 ComfyUI 的 API 窃取信息。",
+      "securityScope": "因此，风险仅限于 ComfyUI API 所能做到的范围。与可能作为 ComfyUI 进程获得操作系统资源访问权限的自定义节点相比，这相对更安全，但请在理解潜在风险的前提下使用。",
+      "securityInspect": "如果对这些风险感到不安，可以通过浏览器的 F12 开发者工具等检查通信目标和内容，或将本页面保存为文件并让生成式 AI 分析代码等方式进行验证。",
+      "urlStep": "2. 输入连接地址并连接",
+      "urlTabHint": "为空时按 Tab 键会直接填入示例地址",
+      "permissionNote": "如果浏览器询问是否允许访问本地网络，请选择“允许”。",
+      "connectTitle": "连接到 ComfyUI",
+      "connecting": "正在连接…",
+      "target": "连接地址：{url}",
+      "disconnect": "断开",
+      "disconnectTitle": "断开与此地址的连接。使用同一地址的其他标签页也会断开",
+      "useTargetTitle": "不重新连接，将此标签页的地址设为 {url}",
+      "openHeading": "3. 打开工作流",
+      "fromTemplate": "从模板打开",
+      "fromFile": "从文件打开",
+      "empty": "新建空白",
+      "startLabel": "打开工作流",
+      "emptyDescription": "从空白工作流开始，自行添加节点",
+      "fromFileDescription": "打开工作流 JSON，或包含工作流的图像",
+      "fromTemplateDescription": "从 KisaraUI 的工作流和 ComfyUI 自带的模板中选择",
+      "requirementsMet": "所需节点已齐全",
+      "requirementsMissing": "缺少的节点：{names}",
+      "connected": {
+        "other": "已连接 - {count} 个节点定义"
+      },
+      "connectedPlain": "已连接"
+    },
+    "bar": {
+      "heading": "ComfyUI 后端",
+      "reconnectTitle": "先断开，再重新连接到 ComfyUI，并重新建立进度通知",
+      "connectTitle": "连接到 ComfyUI，并重新建立进度通知",
+      "checking": "正在检查连接",
+      "noUrl": "未设置",
+      "openConnectTitle": "打开“连接到 ComfyUI”，更改服务器或重新连接",
+      "useTargetTitle": "切换此标签页使用的后端"
+    },
+    "status": {
+      "definitionsCached": {
+        "other": "节点定义 {count} 个（缓存）"
+      },
+      "definitionsFetched": {
+        "other": "节点定义 {count} 个（已获取）"
+      },
+      "definitionsLoading": "节点定义：加载中",
+      "definitionsMissing": "节点定义：未获取",
+      "definitionsFailed": "节点定义：无法获取（{error}）",
+      "noTarget": "未设置连接地址",
+      "detail": "（{detail}）"
+    },
+    "imageTab": {
+      "notKept": "图像未保存在本设备上，重新加载后无法显示。请再次打开文件",
+      "region": "图像元数据"
+    },
+    "insert": {
+      "noFieldTitle": "请先将光标放在本窗口外的多行输入框中再点击",
+      "title": "插入到所选输入框的光标位置并关闭"
+    },
+    "saveAs": {
+      "title": "另存为",
+      "description": "保存到 ComfyUI 的 workflows 文件夹。",
+      "nameLabel": "工作流名称"
+    },
+    "side": {
+      "label": "右侧栏",
+      "queue": "任务",
+      "history": "历史",
+      "report": "错误",
+      "settings": "设置",
+      "dockBottom": "放到下方",
+      "dockRight": "放到右侧",
+      "tabBoundary": "{name}标签页"
+    },
+    "template": {
+      "title": "从模板打开",
+      "fellBack": "没有此语言的列表，因此以英语显示",
+      "subtitle": "KisaraUI 和 ComfyUI 自带的工作流",
+      "localeLabel": "列表语言",
+      "localeTitle": "标题、说明和类别名称的语言",
+      "category": "类别",
+      "toolbar": "模板操作",
+      "close": "关闭模板",
+      "all": "全部",
+      "filterToolbar": "模板筛选",
+      "filterLabel": "筛选模板",
+      "filterPlaceholder": "按标题、说明、标签或模型名称筛选",
+      "sortLabel": "排序",
+      "sort": {
+        "default": "默认",
+        "popular": "热门",
+        "newest": "最新",
+        "name": "按名称",
+        "size": "模型从小到大"
+      },
+      "loading": "正在加载列表…",
+      "loadFailed": "无法获取列表：{message}",
+      "empty": "没有符合条件的模板",
+      "loadingMore": "加载中… {shown} / {total}",
+      "builtinCategory": "KisaraUI",
+      "builtin": {
+        "sdxlA1111": {
+          "title": "SDXL (WebUI like)",
+          "description": "注重 WebUI 操作手感的工作流。支持在提示词中指定 Dynamic Prompts 和 LoRA，并提供 Hires. fix 与 Face Detailer 的开关。",
+          "requirements": "需要 ComfyUI 0.4.0 及以上、Impact Pack 和 Impact Subpack。"
+        },
+        "sdxlI2iUpscale": {
+          "title": "SDXL i2i Upscale",
+          "description": "通过 i2i 放大图像的工作流。用于转送生成图像并继续运行的示例。",
+          "requirements": "仅使用内置节点。"
+        },
+        "ltxI2v": {
+          "title": "LTX-2.3 i2v",
+          "description": "将图像生成视频的 i2v 工作流。结合 Hires. fix 提高速度，音频为可选项。",
+          "requirements": "需要 ComfyUI 0.26.0 及以上。"
+        }
+      },
+      "requirements": {
+        "required": "需要 {names}。"
+      },
+      "info": {
+        "panel": "模板信息",
+        "close": "关闭信息",
+        "preview": "{name} 的缩略图",
+        "tags": "标签",
+        "models": "模型",
+        "date": "日期",
+        "size": "大小",
+        "usage": "使用数",
+        "dockBottom": "在下方显示信息",
+        "dockRight": "在右侧显示信息",
+        "nodes": {
+          "checking": "正在检查所需节点",
+          "met": "所需节点均已安装。",
+          "failed": "无法检查所需节点。"
+        }
+      },
+      "decide": {
+        "label": "打开模板",
+        "title": "打开 {name}",
+        "nothingSelected": "请点击卡片进行选择"
+      }
+    },
+    "fileInput": {
+      "dropHint": "打开文件"
+    },
+    "toasts": {
+      "saved": "已保存到 ComfyUI",
+      "saveFailed": "无法保存到 ComfyUI",
+      "loadFailed": "无法加载工作流",
+      "fileReason": "{name}：{reason}"
+    },
+    "list": {
+      "label": "工作流列表",
+      "saved": "保存在 ComfyUI 上的工作流",
+      "filterLabel": "筛选工作流",
+      "filterClear": "清除筛选",
+      "removeOf": "删除 {name}",
+      "removeTitle": "要删除此工作流吗？",
+      "removeDescription": "将从 ComfyUI 中删除 workflows/{path}。此操作无法撤销。",
+      "removed": "已删除",
+      "removeFailed": "无法删除",
+      "removeForeign": "该文件不是由 KisaraUI 创建的，因此无法删除（workflows/{path}）"
+    },
+    "open": {
+      "loadFailed": "无法获取列表：{error}",
+      "empty": "没有符合条件的工作流"
+    },
+    "tabMenu": {
+      "duplicate": "复制标签页",
+      "save": "保存",
+      "saveAs": "另存为…",
+      "export": "导出",
+      "exportTitle": "下载为 Workflow JSON"
+    },
+    "saveGuard": {
+      "existsForeign": "已存在同名且不是由 KisaraUI 创建的工作流，请换一个名称（workflows/{path}）",
+      "notOwned": "该文件不是由 KisaraUI 创建的，未覆盖。请使用“另存为”（workflows/{path}）。",
+      "connectionChanged": "所连接的 ComfyUI 已更改，未保存。请重新保存。",
+      "notOwnedTitle": "该文件不是由 KisaraUI 创建的，无法覆盖。请使用“另存为”。",
+      "otherServerTitle": "该文件是从其他 ComfyUI 打开的，无法覆盖。请使用“另存为”。"
+    },
+    "tool": {
+      "title": "从 LLM 调用的设置",
+      "name": "功能名（英文字母、数字、连字符、下划线）",
+      "purpose": "工作流说明",
+      "purposePlaceholder": "工作流的功能、调用的场景或触发条件、文本格式的指定",
+      "result": "输出（作为结果返回的图像）",
+      "allOutputs": "全部",
+      "params": "输入（作为参数要求的内容）",
+      "noInputs": "没有应用输入。",
+      "noParams": "没有参数。",
+      "notEligible": "此类型不能作为参数",
+      "paramName": "{label} 的参数名",
+      "paramNamePlaceholder": "参数名（英文字母、数字、-、_）",
+      "paramDescription": "{label} 的说明",
+      "paramDescriptionPlaceholder": "参数说明（传给节点的内容和格式）",
+      "badName": "功能名只能使用大小写英文字母、数字、连字符和下划线（最多 64 个字符）。",
+      "badParamName": "参数名只能使用大小写英文字母、数字、连字符和下划线（最多 64 个字符）。",
+      "duplicateParam": "有两个参数同名。",
+      "save": "保存",
+      "reset": "重置",
+      "tab": "标签页",
+      "tabWithId": "{name}（{id}）",
+      "file": "文件名",
+      "tabClosed": "（已关闭）",
+      "unsaved": "（未保存）",
+      "mode": "{label} 的填入方式",
+      "modeOverwrite": "覆盖",
+      "modePrepend": "加在前面",
+      "modeAppend": "加在后面",
+      "noOutputs": "没有输出节点。"
+    },
+    "landing": {
+      "title": "工作流（ComfyUI）",
+      "summary": "在你自己的 ComfyUI 上打开并运行工作流。",
+      "start": "使用 ComfyUI",
+      "routeName": "ComfyUI",
+      "routeVia": "HTTP、WebSocket（直接）"
+    },
+    "tour": {
+      "sdxlUpscale": {
+        "card": {
+          "title": "导览：将生成的图像交给另一个流程放大",
+          "description": "用 SDXL (WebUI like) 生成一张 1024×1024 的图像，再交给另一个标签页的 SDXL i2i Upscale 放大 2 倍"
+        },
+        "openUpscaler": {
+          "title": "先打开放大的一方",
+          "body": "先从此卡片打开将图像放大 2 倍的 SDXL i2i Upscale。"
+        },
+        "pickerOpen": {
+          "title": "打开选择模型的界面",
+          "body": "ckpt_name 是选择检查点的栏。点击此栏会打开选择模型的界面。"
+        },
+        "pickerChoose": {
+          "title": "选择模型",
+          "body": "卡片是 ComfyUI 中的检查点。点击你已有的 SDXL 模型的卡片来选择，再用“确定”填入栏中。双击卡片或按 Enter 也会确定。在筛选栏中输入名称的一部分可以缩小列表。若 ComfyUI 中没有默认的 sd_xl_base_1.0.safetensors，在重新选择之前运行会失败。",
+          "waiting": "选择模型的界面已关闭。"
+        },
+        "scale": {
+          "title": "放大倍率",
+          "body": "Upscale by 的 scale_by 是倍率。保持 2 即可将宽高放大 2 倍。"
+        },
+        "addTab": {
+          "title": "在另一个标签页打开生成的一方",
+          "body": "用 ＋ 添加图像生成标签页。若出现标签页类型列表，请选择“图像生成”。"
+        },
+        "openGenerator": {
+          "title": "打开 SDXL (WebUI like)",
+          "body": "在新标签页中，从此卡片打开 SDXL (WebUI like)。"
+        },
+        "modelGenerator": {
+          "title": "这里也要选择模型",
+          "body": "此标签页会单独加载检查点。点击此栏，打开选择模型的界面。"
+        },
+        "pickerChooseGenerator": {
+          "title": "选择同一个模型",
+          "body": "选择与刚才相同的 SDXL 模型的卡片，用“确定”、双击或 Enter 填入栏中。"
+        },
+        "size": {
+          "title": "图像尺寸",
+          "body": "Empty Latent Image 的 width 和 height 是生成的尺寸。保持默认的 1024×1024。"
+        },
+        "stages": {
+          "title": "保持 Hires. fix 关闭",
+          "body": "保持 Enable Hires. fix 和 Enable Face Detailer 关闭，只生成 1024×1024 的图像。"
+        },
+        "run": {
+          "title": "生成",
+          "body": "用运行按钮生成一张 1024×1024 的图像。"
+        },
+        "openDetail": {
+          "title": "打开任务详情",
+          "body": "生成完成后，队列中任务的卡片会显示图像。点击卡片会打开该任务的详情。",
+          "waiting": "正在等待生成完成…"
+        },
+        "detail": {
+          "title": "阅读任务详情",
+          "body": "左侧是此次运行使用的模型、提示词、执行顺序和设置，右侧是结果图像。"
+        },
+        "openViewer": {
+          "title": "在查看器中打开",
+          "body": "标题栏右侧的此图标会在查看器中放大打开图像。"
+        },
+        "handoff": {
+          "title": "交给放大流程",
+          "body": "指向图像后点击右上角的此图标，选择 SDXL i2i Upscale 的项目。放大会立即开始生成。"
+        },
+        "columns": {
+          "title": "增加并排显示的图像张数",
+          "body": "列图标右侧的向上三角会让并排的张数增加 1。设为 2 即可并排比较生成的图像和放大后的图像。"
+        },
+        "result": {
+          "title": "放大后的图像",
+          "body": "查看器的显示由所有流程共用，因此放大生成完成后，会添加放大后的 2048×2048 图像。"
+        }
+      }
+    }
+  },
+  "styles": {
+    "changed": "样式已在其他界面中被修改，因此未保存。请重新获取后再编辑",
+    "unreadable": "无法读取“{name}”的已保存文件，因此不会覆盖（请检查 ComfyUI 用户文件夹中的 kisara/styles/）",
+    "edit": "编辑样式",
+    "title": "样式",
+    "newStyle": "新样式",
+    "addStyle": "添加样式",
+    "close": "关闭样式编辑",
+    "list": "样式列表",
+    "insertToolbar": "插入样式",
+    "positive": "正向",
+    "negative": "反向",
+    "insertPositive": "将正向文本插入到光标位置",
+    "insertNegative": "将反向文本插入到光标位置",
+    "positiveText": "正向文本",
+    "negativeText": "反向文本",
+    "copyPositive": "复制正向文本",
+    "copyNegative": "复制反向文本",
+    "filterToolbar": "样式筛选",
+    "filterLabel": "筛选样式",
+    "filterPlaceholder": "按名称或文本筛选",
+    "remove": {
+      "title": "删除吗？",
+      "description": "将从表中删除“{name}”。此操作无法撤销。"
+    },
+    "refresh": "重新获取样式列表",
+    "refreshTitle": "重新获取服务器上的样式列表（不会自动重新获取）",
+    "itemTitle": "{name}（双击或拖到输入框中即可插入正向文本）",
+    "name": "名称",
+    "nameLabel": "样式名称",
+    "saveTitle": "将此样式保存到服务器",
+    "saving": "保存中…",
+    "errors": {
+      "emptyName": "请输入名称",
+      "duplicateName": "已有同名样式（不区分大小写）",
+      "notLoaded": "样式尚未读取完成"
+    }
+  },
+  "wildcards": {
+    "title": "通配符",
+    "pickPrompt": "请从列表中选择",
+    "close": "关闭通配符",
+    "refresh": "重新获取通配符列表",
+    "refreshTitle": "重新获取服务器上的列表（不会自动重新获取）",
+    "listFailed": "无法重新获取列表：{error}",
+    "tree": "通配符层级",
+    "decideToolbar": "确定通配符",
+    "insert": "将通配符插入到光标位置",
+    "filterToolbar": "通配符筛选",
+    "filterLabel": "筛选通配符",
+    "filterPlaceholder": "按名称筛选",
+    "copy": "复制通配符",
+    "noMatch": "没有匹配项",
+    "list": "通配符列表",
+    "itemTitle": "{name}（双击或拖到输入框中即可插入）",
+    "back": "关闭预览并返回列表",
+    "preview": {
+      "title": "预览",
+      "note": "预览（嵌套、通配符和权重已应用，因此与实际写法不同）",
+      "loading": "正在读取内容…",
+      "unavailable": "服务器无法展开通配符，因此无法显示预览（仍可插入名称）",
+      "failed": "无法读取内容：{error}",
+      "empty": "此通配符没有候选项",
+      "entries": "通配符候选项"
+    }
+  },
+  "tagComplete": {
+    "list": "标签候选",
+    "count": "{count} 个候选。用上下键选择，按 Enter 或 Tab 插入"
+  },
+  "tags": {
+    "title": "标签词典",
+    "close": "关闭标签词典",
+    "refresh": "重新获取标签词典",
+    "refreshTitle": "从服务器重新获取词典（不会自动重新获取）",
+    "dictionaries": "词典",
+    "all": "全部",
+    "pysssss": "pysssss",
+    "readOnly": "只读",
+    "confirmToolbar": "确认修改",
+    "confirm": "确认",
+    "confirmLabel": "将修改写入词典",
+    "confirmTitle": "将表格中的修改写入服务器",
+    "confirmIdleTitle": "没有要写入的内容。请先修改表格",
+    "filterToolbar": "标签筛选",
+    "filterLabel": "筛选标签",
+    "filterPlaceholder": "按标签或别名筛选",
+    "list": "标签表格",
+    "more": "还有 {count} 个。输入筛选条件即可显示",
+    "tag": "标签",
+    "aliases": "别名",
+    "priority": "优先级",
+    "rowActions": "行操作",
+    "sortTitle": "按{name}排序（每次点击依次为升序、降序、原顺序）",
+    "removeRow": "删除 {name}",
+    "removeRowTitle": "给此行加删除线。确认时从词典中移除",
+    "restoreRow": "恢复 {name}",
+    "restoreRowTitle": "去掉删除线",
+    "addDictionary": "添加词典",
+    "addDictionaryTitle": "输入名称以添加空词典（确认时写入）",
+    "dictionaryName": "词典名称",
+    "disableDictionary": "停用 {name}",
+    "disableDictionaryTitle": "补全时不再使用此词典。文件会保留",
+    "enableDictionary": "重新启用 {name}",
+    "enableDictionaryTitle": "补全时再次使用此词典",
+    "errors": {
+      "duplicateTag": "同一标签出现了两次：{name}",
+      "notLoaded": "词典尚未读取完毕。请重新获取后再试",
+      "changed": "词典已在其他界面中被修改，因此未写入任何内容。请重新获取后再编辑",
+      "existsOnServer": "ComfyUI 上已有同名的词典文件。请重新获取后再试",
+      "emptyName": "请输入名称",
+      "duplicateName": "已有同名词典"
+    }
+  },
+  "app": {
+    "tabCount": {
+      "title": "打开的标签页超过 {limit} 个",
+      "description": "请关闭不使用的标签页。打开的标签页过多会使页面和保存变慢。"
+    },
+    "announcements": {
+      "title": "公告",
+      "open": "查看公告",
+      "openUnread": "查看未读公告",
+      "empty": "暂无公告。",
+      "loading": "正在加载…",
+      "failed": "无法加载公告。"
+    },
+    "skipToMain": "跳到主要内容",
+    "documentTitle": "{name} - KisaraUI",
+    "boundary": "应用",
+    "lazy": {
+      "templates": "模板",
+      "chat": "对话",
+      "chatSettings": "对话设置",
+      "chatList": "对话列表",
+      "storage": "存储管理"
+    },
+    "overwrite": {
+      "title": "要覆盖吗？",
+      "description": "ComfyUI 中已有同名工作流（workflows/{path}）。覆盖后无法恢复。",
+      "shared": "另一个标签页也打开了同一个文件。\n确定要覆盖吗？",
+      "confirm": "覆盖"
+    },
+    "rootFallback": {
+      "title": "无法显示界面",
+      "hint": "如果打开的工作流处于无法读取的状态，重新加载也会停在同一处。此时请清除已打开标签页的备份（保存在 ComfyUI 中的内容和文件不会被删除，但未保存的更改会丢失）。",
+      "retry": "重新显示",
+      "reload": "重新加载",
+      "discard": "清除标签页备份并重新加载",
+      "diagnostics": "导出日志",
+      "previewLabel": "要导出的内容（全文）",
+      "save": "保存"
+    },
+    "tabs": {
+      "untitled": "未命名",
+      "nameField": "工作流名称",
+      "renameHint": "双击可重命名。从右键菜单关闭（键盘上按 Delete）",
+      "menu": "{name} 的菜单",
+      "list": "已打开的标签页",
+      "chooseKind": "选择标签页类型",
+      "addKind": "添加{kind}标签页",
+      "add": {
+        "chat": "聊天",
+        "workflow": "图像生成"
+      },
+      "kind": {
+        "workflow": "工作流",
+        "chat": "对话",
+        "image": "图像"
+      },
+      "receiving": "接收中",
+      "running": "运行中",
+      "moveLeft": "向左移动",
+      "moveRight": "向右移动"
+    },
+    "pin": {
+      "pin": "固定显示",
+      "unpin": "取消固定（收起为图标）"
+    },
+    "landing": {
+      "title": "选择要使用的内容",
+      "lead": "选择后，此标签页会切换到对应的界面。数据发送到哪里以及注意事项汇总在下方。",
+      "choicesLabel": "要使用的内容",
+      "routesHeading": "连接路径",
+      "hostName": "本页面的分发来源（{url}）",
+      "hostVia": "仅页面文件",
+      "hostDetail": "只提供此界面的文件。输入和结果不会经过它。",
+      "browserName": "浏览器（本页面）",
+      "browserDetail": "输入和结果从这里直接发送到服务器。",
+      "localDevice": "本地设备",
+      "notesHeading": "安全注意事项"
+    },
+    "guidePage": {
+      "contents": "目录",
+      "onThisPage": "本页内容",
+      "previous": "上一页",
+      "next": "下一页",
+      "language": "语言",
+      "skip": "跳到正文",
+      "untranslated": "本页暂无简体中文版，以日语显示。"
+    },
+    "welcome": {
+      "title": "KisaraUI",
+      "open": "打开欢迎页面",
+      "aboutHeading": "这是什么？",
+      "about": "KisaraUI 是一个用于轻松运行 LLM 聊天和图像生成的 API 前端。它在浏览器中运行，向你手边的 AI 运行环境或云端 API 发送请求。",
+      "usesHeading": "可以做什么",
+      "useChatName": "对话（LLM）",
+      "useChat": "连接手边的 LLM 服务器或 OpenRouter 等云端 API 进行对话。",
+      "useImageName": "图像生成（ComfyUI）",
+      "useImage": "打开手边 ComfyUI 的工作流，修改参数值后运行。",
+      "featuresHeading": "特点",
+      "featureBrowserName": "无需安装",
+      "featureBrowser": "无需安装，也无需注册账号。只需向你自己的 LLM 和 ComfyUI 发送请求。",
+      "featurePrivacyName": "注重隐私",
+      "featurePrivacy": "浏览器中的 JavaScript 与推理环境直接通信，因此不会中转通信内容，也不会向外部发送结果。",
+      "featureCraftName": "简洁与功能性",
+      "featureCraft": "在保持操作简洁的同时，追求幕后的透明性与可定制性。",
+      "system": "系统构成",
+      "systemLink": "（{link}）",
+      "startChat": "LLM 聊天",
+      "startWorkflow": "ComfyUI 工作流",
+      "resume": "继续使用",
+      "pricingHeading": "费用",
+      "pricing": "KisaraUI 可免费使用。\n用于 LLM 聊天和图像生成的服务器或 API 需自行准备。\n使用外部云服务或 API 时，适用服务提供方的条款和费用。",
+      "guide": "文档",
+      "source": "源代码",
+      "shots": "界面截图",
+      "shotWorkflow": "编辑工作流的值和连线",
+      "shotCharacter": "与角色对话",
+      "shotImages": "并排查看生成的图像",
+      "shotStory": "按照章节大纲写故事",
+      "shotSubgraph": "编辑子图中的节点",
+      "shotGenerate": "在聊天中生成图像",
+      "shotHistory": "在提示词历史中查看图像和种子",
+      "shotExpression": "根据聊天内容切换头像表情",
+      "shotNodeSearch": "搜索可连接的节点",
+      "shotWebSearch": "搜索网页并附上来源回复",
+      "shotRepeat": "重复运行，直到手动停止",
+      "shotDice": "用骰子判定成败",
+      "shotTaskDetail": "查看每个节点的耗时",
+      "shotProposals": "将 LLM 的方案应用到提示词",
+      "shotLora": "将 LoRA 插入提示词",
+      "shotDictionary": "根据聊天中出现的词发送词典内容",
+      "shotWildcard": "将通配符插入提示词",
+      "shotChoices": "从选项中选择后续发展"
+    }
+  },
+  "ui": {
+    "copy": {
+      "copy": "复制",
+      "copied": "已复制",
+      "tooltip": "复制到剪贴板",
+      "failed": "无法复制"
+    },
+    "decide": {
+      "caption": "确定"
+    },
+    "dialog": {
+      "toDocked": "改为嵌入",
+      "toFloating": "改为浮动",
+      "toDockedTitle": "改为嵌入（嵌入节点和变量的列中）",
+      "toFloatingTitle": "改为浮动（浮在界面上方，可自由移动）",
+      "resize": "拖动以调整大小"
+    },
+    "directory": {
+      "all": "全部"
+    },
+    "boundary": {
+      "cannotShow": "无法显示{label}",
+      "retry": "重新显示"
+    },
+    "divider": {
+      "width": "{label}的宽度",
+      "height": "{label}的高度",
+      "widthTitle": "左右拖动以调整宽度",
+      "heightTitle": "上下拖动以调整高度"
+    },
+    "partLoading": {
+      "loading": "正在加载{label}",
+      "failed": "无法加载{label}",
+      "staleHint": "刚部署新版本后，已打开的页面可能无法加载。",
+      "reload": "重新加载"
+    },
+    "combobox": {
+      "open": "打开{name}列表",
+      "remove": "从历史记录中删除 {item}",
+      "removeHint": "从历史记录中删除（Shift+Delete）"
+    },
+    "drag": {
+      "instructions": "要抓取项目，请按空格键或 Enter 键。抓取期间，用方向键移动。再次按空格键或 Enter 键即可放下，按 Esc 键取消。",
+      "sortable": "可排序项",
+      "draggable": "可拖动项",
+      "item": "项目",
+      "start": "已抓取 {name}。",
+      "overSort": "{name} 现在位于 {target} 的位置。",
+      "overDrop": "{name} 位于 {target} 上方。",
+      "overRejected": "{name} 位于 {target} 上方。无法连接到此处。",
+      "overHome": "{name} 已回到原来的位置。",
+      "overNone": "{name} 不在可放置的区域上方。",
+      "endSort": "已将 {name} 放到 {target} 的位置。",
+      "endDrop": "已将 {name} 放到 {target} 上。",
+      "endRejected": "未将 {name} 连接到 {target}。",
+      "endHome": "已将 {name} 放回原来的位置。",
+      "endNone": "已放下 {name}。",
+      "cancel": "已取消。{name} 已回到原来的位置。"
+    }
+  },
+  "graph": {
+    "color": {
+      "red": "红色",
+      "brown": "棕色",
+      "green": "绿色",
+      "blue": "蓝色",
+      "paleBlue": "淡蓝色",
+      "cyan": "青色",
+      "purple": "紫色",
+      "yellow": "黄色",
+      "black": "黑色"
+    },
+    "rows": {
+      "valueFallback": "值 {index}"
+    },
+    "search": {
+      "groups": {
+        "frequent": "常用",
+        "used": "正在使用",
+        "custom": "自定义节点",
+        "partner": "合作伙伴节点"
+      }
+    },
+    "prompt": {
+      "noOutput": "没有可运行的输出节点",
+      "unknownClass": "找不到节点定义（未安装的自定义节点？）：{type}",
+      "groupNode": "{type} 是旧版组节点。在 ComfyUI 中打开并保存一次即可变为子图",
+      "presumedFrontend": "{type} 似乎是仅存在于 ComfyUI 界面中的节点。无法判断应为它发送什么内容，因此不发送此节点",
+      "linkTypeMismatch": "连接到 {name} 的连线类型不匹配，可能会被 ComfyUI 拒绝。请重新连接",
+      "unresolvedWidgets": "无法解析参数的位置对应，将使用默认值运行（预期 {expected} 个 / 实际 {actual} 个）",
+      "outerValueUnresolved": "无法确定子图外侧字段中哪个值属于 {name}，因此未发送此节点",
+      "appendedDefaults": "保存后为该节点新增的字段将以默认值运行：{names}",
+      "missingInput": "必需输入“{name}”未连接",
+      "brokenNode": "节点格式无法读取，无法转换为运行格式：{message}",
+      "danglingReference": "连接到输入“{name}”的节点（{source}）无法运行",
+      "namedMismatch": "参数名称顺序与定义不一致，不运行此节点（参数值可能错位）",
+      "typeMismatch": "参数值类型与定义不符，不运行此节点（参数值可能错位）",
+      "linkedChoice": "切换后续输入的选择项连接了连线，不运行此节点（ComfyUI 无法根据连线传入的值选择输入）",
+      "excludedDownstream": "输入来源节点 {source} 不运行，因此此节点也不运行",
+      "subgraphCycle": "子图“{name}”的格式无效（子图中包含其自身，形成循环）",
+      "noOutputLeft": "没有可运行的输出节点，未提交"
+    },
+    "parse": {
+      "notObject": "Workflow JSON 不是对象",
+      "noNodes": "缺少 nodes[]",
+      "noLinks": "缺少 links[]",
+      "invalidNode": "nodes[{index}] 缺少 id 或 type",
+      "duplicateNode": "节点 id {id} 被多个节点使用（nodes[{index}]）"
+    },
+    "file": {
+      "image": "无法从 {type} 图像中读取工作流。可以打开 JSON 文件和 PNG、JPEG、WebP 图像",
+      "noWorkflow": "此 {type} 图像不含工作流",
+      "notJson": "无法作为 JSON 读取（{reason}）"
+    },
+    "png": {
+      "empty": "此 PNG 既不含工作流，也不含嵌入的文本"
+    }
+  },
+  "api": {
+    "consentRequired": "尚未取得必要的同意，因此没有发送。",
+    "comfyUnreachable": "未连接 ComfyUI，因此未发送。请重新连接。",
+    "request": {
+      "aborted": "请求已中止",
+      "timeout": "无响应（{ms}ms）",
+      "unreachable": "无法连接到服务器",
+      "parse": "响应无法解析为 JSON",
+      "fetchFailed": "无法获取（{status}）"
+    },
+    "upload": {
+      "unexpected": "上传响应的格式不符合预期"
+    },
+    "baseUrl": {
+      "empty": "服务器 URL 为空",
+      "unsupportedScheme": "仅支持 http(s) 服务器：{url}",
+      "invalid": "服务器 URL 格式无效：{url}"
+    },
+    "prompt": {
+      "rejected": "运行请求未被接受"
+    },
+    "run": {
+      "error": "运行时错误",
+      "interrupted": "已中断"
+    },
+    "workflow": {
+      "exists": "已存在同名工作流：{path}",
+      "notOwned": "该文件不是由 KisaraUI 创建的，未覆盖：{path}"
+    },
+    "runHistory": {
+      "unexpected": "提示词历史文件的格式不符合预期"
+    }
+  },
+  "fault": {
+    "where": {
+      "history": "历史 {id}",
+      "notification": "通知",
+      "nodeDefinition": "节点定义 {name}",
+      "nodeRows": "节点 {id}（{type}）的显示",
+      "nodeVariables": "节点 {id}（{type}）的变量",
+      "processing": "处理",
+      "operation": "通信或操作"
+    },
+    "toast": {
+      "title": "{where}中发生意外失败",
+      "description": "{message}（详情请查看浏览器控制台）",
+      "diagnostics": "导出日志"
+    }
+  },
+  "storageWarning": {
+    "settings": "无法将设置保存到浏览器",
+    "draft": "无法将打开的工作流保存到浏览器",
+    "library": "无法保存到浏览器",
+    "description": "存储空间可能不足，或浏览器设置拒绝保存。在此页面打开期间仍可使用，但重新加载后将丢失。"
+  },
+  "writeConflict": {
+    "changed": {
+      "title": "“{name}”已在其他标签页中被更改",
+      "description": "此标签页的更改未保存。重新加载后将显示其他标签页的内容。",
+      "action": "用此标签页的内容覆盖"
+    },
+    "removed": {
+      "title": "“{name}”已在其他标签页中被删除",
+      "description": "此标签页的更改未保存。重新加载后，该项将从列表中消失。",
+      "action": "保留此标签页的内容"
+    }
+  },
+  "flow": {
+    "canvas": {
+      "nodeSearch": "节点搜索",
+      "zoomIn": "放大",
+      "zoomOut": "缩小",
+      "nodeSettings": "节点详细设置",
+      "appendTitle": "添加到末尾的节点",
+      "insertTitle": "在此处添加的节点",
+      "openWorkflow": "请打开工作流",
+      "appColumn": "应用输入列",
+      "appGap": "应用输入与卡片之间",
+      "cardColumn": "卡片列",
+      "variablesGap": "卡片与变量之间",
+      "variableColumn": "变量列",
+      "connectors": "连接线"
+    },
+    "shared": {
+      "reorder": "重新排列 {name}",
+      "addAfter": "在 {name} 之后添加节点",
+      "deleteNode": "删除节点"
+    },
+    "card": {
+      "insertAboveLabel": "在 {name} 之前添加节点（不连接）",
+      "toggleSelect": "将 {name} 加入或移出选择",
+      "selectLabel": "选择 {name}",
+      "insertAboveTitle": "在此处添加节点（不连接）",
+      "state": {
+        "running": "运行中",
+        "error": "失败",
+        "selected": "已选择"
+      },
+      "broken": "节点格式无法读取，无法显示：{reason}",
+      "visibleTextLabel": "{text}（{action}）",
+      "showParams": "显示 {name} 的参数",
+      "hideParams": "隐藏 {name} 的参数",
+      "toggleParamsTitle": "点击切换参数显示",
+      "missingDefinition": "找不到节点定义（未连接，或此 ComfyUI 未安装该自定义节点）",
+      "noServerDefinition": "服务器上没有此节点的定义（例如仅用于界面操作的节点）。不参与运行",
+      "unlinkedValue": "尚未连接。将输出连接到参数后，即可保存该类型的值",
+      "groupNode": "这是旧版组节点。在 ComfyUI 中打开并保存一次即可变为子图",
+      "presumedFrontend": "这似乎是仅存在于 ComfyUI 界面中的节点。无法判断应为它发送什么内容，因此无法运行",
+      "menu": "{name} 的菜单",
+      "settingsTitle": "其他详细设置",
+      "settings": "详细设置…",
+      "cloneSelectedTitle": "将所选节点一起添加到最后一个之后（副本之间的连线会重新连接）",
+      "cloneTitle": "在其后添加内容相同的节点（保留输入连线，不连接输出）",
+      "clone": "克隆",
+      "groupTitle": "将所选节点合并为一个组",
+      "group": "编组"
+    },
+    "row": {
+      "markdown": "Markdown 注释",
+      "insertBeforeLabel": "在 {name} 之前添加节点",
+      "insertBeforeTitle": "在此输入之前添加节点",
+      "addEntrance": "将 {name} 设为子图的入口",
+      "addEntranceTitle": "在子图卡片上显示此字段",
+      "addAppInput": "将 {name} 设为应用输入",
+      "removeAppInput": "将 {name} 从应用输入中移除",
+      "appInputOnTitle": "这是应用输入（App Mode）项。请在左侧栏中编辑",
+      "appInputOffTitle": "设为应用输入（App Mode）项",
+      "disconnectLabel": "断开 {name} 的连接",
+      "disconnect": "断开连接",
+      "dragLinkLabel": "将 {name} 的来源也连接到其他行",
+      "unconnected": "未连接",
+      "unconnectedRequired": "未连接（必需）",
+      "readOnly": "（不可编辑）{value}",
+      "readOnlyEmpty": "（不可编辑）"
+    },
+    "list": {
+      "nodeLabel": "节点 {index}（{name}）",
+      "addNode": "添加节点",
+      "addNodeTitle": "在末尾添加节点（不连接）",
+      "firstNode": "请添加第一个节点。"
+    },
+    "appInput": {
+      "dragToReorder": "拖动以重新排列",
+      "importLabel": "将卡片的值导入 {name}",
+      "menu": "应用输入的操作",
+      "importTitle": "导入卡片的值：{value}",
+      "toStyleLabel": "将 {name} 发送到新样式",
+      "toStyleTitle": "以此文本作为正面提示，打开新的样式",
+      "editCommentTitle": "{name}（点击编辑注释）",
+      "editCommentLabel": "编辑 {name} 的注释",
+      "commentLabel": "{name} 的注释（应用输入区块）",
+      "empty": "使用参数名左侧的图标选择要设为应用输入的项。",
+      "frame": "应用输入区块（{name}）",
+      "remove": "从应用输入中移除",
+      "closeFrameLabel": "关闭 {name} 区块（从应用输入中移除）",
+      "closeFrameTitle": "将此区块中的项从应用输入中移除（卡片的值保留）",
+      "argument": "LLM 参数：{name}"
+    },
+    "cardGroup": {
+      "label": "组 {title}",
+      "reorder": "重新排列组 {title}",
+      "menu": "组 {title} 的菜单",
+      "ungroupTitle": "仅移除框（卡片保持不变）",
+      "ungroup": "取消编组",
+      "rename": "编辑组 {title} 的名称",
+      "name": "组 {title} 的名称",
+      "toSubgraph": "转换为 subgraph",
+      "toSubgraphTitle": "将成员和分组移入新的 subgraph",
+      "deleteGroup": "删除分组及其成员",
+      "deleteGroupTitle": "删除框和其中的所有卡片",
+      "bypass": "全部绕过",
+      "bypassTitle": "将此分组中的所有卡片（包括子分组）设为绕过",
+      "enable": "全部启用",
+      "enableTitle": "将此分组中的所有卡片恢复为正常（包括已静音的卡片）"
+    },
+    "subgraph": {
+      "mark": "subgraph",
+      "open": "展开 subgraph {name}",
+      "openTitle": "在框中以卡片显示内部节点",
+      "openMenu": "以框展开",
+      "frame": "subgraph {name}",
+      "close": "将 subgraph {name} 恢复为卡片",
+      "closeTitle": "恢复为一张卡片",
+      "closeMenu": "恢复为卡片",
+      "uses": "×{count}",
+      "usesTitle": "在 {count} 处使用。内部的更改会应用到所有位置",
+      "toGroup": "转换为分组",
+      "toGroupTitle": "将内部节点移出并合并为一个分组"
+    },
+    "style": {
+      "color": "颜色",
+      "defaultColor": "默认",
+      "custom": "自定义…",
+      "mode": "运行模式",
+      "modeNormal": "正常",
+      "modeBypass": "绕过",
+      "modeMute": "静音"
+    },
+    "variables": {
+      "addAfterTitle": "添加接收此变量的节点",
+      "group": "变量组（{name}）",
+      "revealTitle": "{name}（双击跳转到卡片）",
+      "cardGroupReveal": "{title}（双击跳转到组内卡片）"
+    },
+    "output": {
+      "dragTitle": "{name}（拖到参数上以连接）",
+      "addAfterTitle": "在此输出之后添加节点"
+    },
+    "connector": {
+      "appLine": "应用输入 → {name}",
+      "insertLabel": "在 {name} 之间插入节点",
+      "insertTitle": "在此连线之间插入节点",
+      "menu": "连线菜单",
+      "menuInsert": "添加节点",
+      "menuDisconnect": "删除连接",
+      "menuDisconnectAll": "删除连接（{count} 条）"
+    },
+    "resize": {
+      "columnWidth": "{name}的宽度",
+      "spanWidth": "{name} 的宽度",
+      "height": "{name} 的高度",
+      "heightTitle": "上下拖动以调整高度",
+      "frameWidth": "{name} 框的宽度"
+    },
+    "comment": {
+      "none": "无注释",
+      "emptyTitle": "点击撰写注释",
+      "editLabel": "编辑 {name} 的注释",
+      "write": "撰写注释",
+      "label": "{name} 的注释"
+    },
+    "connectSlot": {
+      "title": "要连接到哪里？",
+      "pickInput": "请选择 {name} 的输入（起点为 {type}）",
+      "pickOutput": "请选择 {name} 的输出（起点为 {type}）",
+      "addUnconnected": "添加但不连接"
+    },
+    "toggles": {
+      "controlLabel": "显示操作类节点",
+      "controlShown": "正在显示操作类节点（如组切换等界面操作用节点）",
+      "controlHidden": "正在隐藏操作类节点（如组切换等界面操作用节点）",
+      "unlinkedLabel": "显示未连接的节点",
+      "unlinkedShown": "正在显示未连接的节点（如备注）",
+      "unlinkedHidden": "正在隐藏未连接的节点（如备注）"
+    },
+    "sort": {
+      "label": "按处理顺序排列",
+      "title": "按处理顺序（上游在前）重新排列卡片",
+      "confirmTitle": "要按处理顺序排列吗？",
+      "confirmDescription": "将按处理顺序（上游在前）重新排列卡片。当前的排列将被替换。",
+      "confirm": "排列",
+      "fromOriginTitle": "不保留当前纵向位置，从左上角重新放置",
+      "fromOrigin": "重新布置所有节点坐标"
+    },
+    "widget": {
+      "loadOptionsLabel": "{name}: {value}（加载选项）",
+      "loadOptionsTitle": "加载选项",
+      "loadOptionsFailed": "无法加载选项：{error}（点击即可重试）",
+      "imagePreview": "选择 {name} 的图像",
+      "unselected": "未选择",
+      "clear": "清空",
+      "resetToCard": "恢复为未输入",
+      "stray": "此值不在选项中。直接运行将被拒绝"
+    },
+    "valueTooltip": {
+      "muted": "（静音）",
+      "bypassed": "（绕过）"
+    },
+    "missingDefinitions": "尚未获取节点定义。连接后即可显示和编辑参数。"
+  },
+  "run": {
+    "execution": {
+      "nodeError": "节点运行时发生错误",
+      "unknown": "状态不明：无法确认结果（通知可能已中断）",
+      "timeout": "状态不明：ComfyUI 没有响应（尝试重新连接 {count} 次后放弃）",
+      "dropped": "状态不明：运行中通知断开 {count} 次，已断开连接。请按“连接”后再使用",
+      "closed": "状态不明：运行中已断开连接。重新连接后可确认结果"
+    },
+    "report": {
+      "fieldLine": "{field}：{text}",
+      "rejected": "未被接受：{reason}",
+      "missingDefinition": "找不到节点定义：{classType}（所连接的 ComfyUI 未安装该节点，或需要更新节点定义）",
+      "missingDefinitionDisabled": "找不到 {classType} 的定义（已禁用，不参与运行）",
+      "otherWriter": "“{name}”的临时保存已被其他浏览器标签页更新（{time}）",
+      "parallelEdit": "“{name}”也正在其他浏览器标签页中编辑（最后编辑 {time}）",
+      "untitledTab": "未命名",
+      "noIssues": "没有问题",
+      "dismiss": "关闭",
+      "reveal": "跳到 {name}",
+      "revealTitle": "将卡片列滚动到此节点",
+      "convertible": "{classType} 的值由扩展的界面保存，无法直接发送。可以转换为标准节点。",
+      "convert": {
+        "button": "转换为标准节点",
+        "targets": "将转换为 {targets}。",
+        "rewire": "将连线改接到 Set 输入的上游，并移除此名称的 Set 和 Get 节点。",
+        "loss": "仅由扩展保存的信息不会保留。"
+      },
+      "missingModel": "在所连接的 ComfyUI 中未找到 {name}",
+      "movedToFolder": "根目录中不存在，已改为 {path}",
+      "modelElsewhere": "所连接的 ComfyUI 中该模型的名称不同：{actual}（字段为 {name}）。请在字段中重新选择",
+      "model": {
+        "place": "放置位置：models/{directory}/",
+        "openSource": "打开下载页面",
+        "copyUrl": "复制下载 URL",
+        "copyPlace": "复制放置位置",
+        "source": "下载地址：{url}",
+        "estimated": "根据 ComfyUI-Manager 的列表推测",
+        "lookingUp": "正在从 ComfyUI-Manager 的列表中查找下载来源…",
+        "lookupFailed": "无法从 ComfyUI-Manager 的列表中查找下载来源：{error}"
+      },
+      "manager": {
+        "title": "缺少定义的节点：{count} 种",
+        "find": "用 ComfyUI-Manager 查找",
+        "finding": "正在查找…",
+        "noManager": "所连接的 ComfyUI 未安装 ComfyUI-Manager。请手动安装缺少的节点包。",
+        "failed": "无法查找：{reason}",
+        "version": "ComfyUI-Manager {version}",
+        "packNodes": "包含的节点：{nodes}",
+        "install": "安装",
+        "installing": "正在安装…",
+        "installed": "已安装（需要重启才能使用）",
+        "installFailed": "无法安装：{reason}",
+        "startFailed": "已加入安装队列，但无法启动：{reason}（再次点击“安装”即可启动）",
+        "unresolved": "在任何节点包中都找不到：{nodes}",
+        "forbidden": "ComfyUI-Manager 拒绝了请求（security_level）。请检查 config.ini 和 ComfyUI 终端日志。",
+        "restart": "重启 ComfyUI",
+        "restarting": "正在重启…",
+        "restarted": "已请求重启。ComfyUI 重新连接后，请重新获取节点定义。",
+        "restartFailed": "无法重启：{reason}",
+        "refreshDefinitions": "重新获取节点定义",
+        "confirmInstallTitle": "安装节点包",
+        "confirmInstall": "要通过 ComfyUI-Manager 将“{title}”安装到所连接的 ComfyUI 吗？\n这会向 ComfyUI 服务器添加文件。需要重启才能使用这些节点。",
+        "confirmRestartTitle": "重启 ComfyUI",
+        "confirmRestart": "要重启所连接的 ComfyUI 吗？\n正在运行和排队的任务会停止，其他使用此 ComfyUI 的用户也会断开连接。"
+      }
+    },
+    "control": {
+      "repeatHint": "持续连续运行工作流，直到用户停止为止\n（会持续占用资源，离开座位时请停止）",
+      "repeatStop": "停止重复运行",
+      "blocked": {
+        "noWorkflow": "请打开工作流",
+        "notConnected": "请先连接",
+        "sending": "正在发送运行请求…"
+      },
+      "enqueueHint": "添加到队列（在当前任务结束后运行）",
+      "runHint": "运行工作流（会使用 GPU）",
+      "queue": "队列",
+      "run": "运行",
+      "repeat": "重复运行",
+      "interrupt": "中断",
+      "interruptHint": "仅停止此任务",
+      "errors": {
+        "other": "{count} 个错误（打开错误标签页）"
+      },
+      "errorsHint": "存在错误。点击打开右侧栏的错误标签页",
+      "panel": "运行控件",
+      "move": "移动运行控件",
+      "moveHint": "拖动以移动（使用键盘时按空格键抓取，再用方向键移动）"
+    },
+    "convertFailed": "无法转换为运行格式：{message}",
+    "missingNodes": {
+      "notSent": "工作流中有所连接的 ComfyUI 未安装的节点，因此未发送：{nodes}",
+      "blocked": "工作流中有所连接的 ComfyUI 未安装的节点，即使设为绕过也无法运行：{nodes}",
+      "needsConversion": "以下节点需要先转换为标准节点才能运行，因此未发送。可以在错误标签页中点击“转换为标准节点”进行转换：{nodes}",
+      "title": "存在无法处理的节点",
+      "body": "以下节点未安装，因此无法运行。要将它们全部设为绕过并运行吗？工作流可能会出现非预期的行为。",
+      "bodyConvertible": "以下节点无法直接运行。要将它们全部设为绕过并运行吗？工作流可能会出现非预期的行为。\n标有“可以转换为标准节点”的节点，取消后在错误标签页中转换，即可按已设置的值运行。",
+      "listHeading": "无法运行的节点",
+      "reasonNotInstalled": "连接的 ComfyUI 中未安装",
+      "reasonConvertible": "可以转换为标准节点",
+      "reasonDependent": "输入来源的节点无法运行，导致输入缺失",
+      "row": "#{index} {name}：{reason}",
+      "rowUnnumbered": "{name}：{reason}",
+      "confirm": "设为绕过并运行"
+    }
+  },
+  "queue": {
+    "dialog": {
+      "closeEsc": "关闭（Esc）",
+      "notFollowing": "跟随已关闭",
+      "noImages": "没有图像"
+    },
+    "card": {
+      "openImage": "打开图像",
+      "openImageHint": "在查看器中打开图像",
+      "openLatest": "打开最新图像",
+      "openLatestHint": "在查看器中打开最新的图像",
+      "openDetailHint": "点击查看运行内容和结果",
+      "cancel": "从队列移除",
+      "cancelHint": "在运行前将此任务从队列中移除",
+      "nodeProgress": "{finished}/{total}"
+    },
+    "panel": {
+      "fetchFailed": "无法获取队列：{error}",
+      "empty": "队列为空",
+      "connectToShow": "连接后显示队列",
+      "loading": "加载中…",
+      "others": "其他任务：运行中 {running} · 等待 {pending}",
+      "interruptFailed": "无法中断任务",
+      "cancelFailed": "无法从队列中移除任务"
+    },
+    "session": {
+      "placeholder": "session: {id}",
+      "name": "会话名称",
+      "nameHint": "可以为会话命名。",
+      "off": "要命名会话，请在设置中开启“保留提示词历史”。",
+      "rotate": "切换到下一个会话",
+      "rotateHint": "切换到下一个会话。"
+    },
+    "repeat": {
+      "untitled": "未命名",
+      "running": "重复运行中",
+      "count": "第 {count} 次",
+      "stop": "停止重复运行",
+      "stopHint": "中止当前任务之后的连续运行。"
+    },
+    "detail": {
+      "title": "任务详情",
+      "fetchFailed": "无法获取详情：{error}",
+      "running": "正在生成。",
+      "pending": "此任务尚未运行。",
+      "fromImage": "ComfyUI 历史记录中没有该任务，因此从生成图像中嵌入的内容读取",
+      "notFound": "ComfyUI 历史记录中没有该任务，也无法从生成图像中读取",
+      "historyFailed": "无法获取 ComfyUI 历史记录（{error}），也无法从生成图像中读取",
+      "imageWidth": "图像宽度",
+      "imageWidthHint": "左右拖动以调整图像宽度",
+      "newer": "较新的任务",
+      "newerHint": "较新的任务（←）",
+      "older": "较旧的任务",
+      "olderHint": "较旧的任务（→）",
+      "unknownWorkflow": "（工作流名称未知）",
+      "follow": "跟随新任务",
+      "following": "跟随中：任务结束后切换到该任务",
+      "openViewer": "在查看器中打开",
+      "openViewerHint": "切换到查看器显示图像",
+      "playVideo": "播放 {name}",
+      "output": {
+        "temp": "临时（temp）",
+        "pixels": "{width}×{height}",
+        "megabytes": "{value} MB",
+        "kilobytes": "{value} KB",
+        "label": "输出信息"
+      },
+      "skipped": "(skip)",
+      "copyOutputText": "复制输出的文字",
+      "section": {
+        "models": "模型",
+        "prompts": "提示词",
+        "outputTexts": "输出的文字",
+        "settingsTimed": "执行顺序、耗时与设置",
+        "settings": "设置（seed、steps 等）"
+      },
+      "role": {
+        "positive": "正向",
+        "negative": "负向"
+      }
+    },
+    "failure": {
+      "interruptedLabel": "中断详情",
+      "failedLabel": "失败详情",
+      "interruptedNode": "中断的节点",
+      "stoppedNode": "停止的节点",
+      "copyInterrupted": "复制中断详情",
+      "copyError": "复制错误详情",
+      "exception": "异常",
+      "unknownType": "（类型未知）",
+      "stepsHeading": "此前的处理（{order}）",
+      "orderObserved": "按执行顺序",
+      "orderDependency": "按连线推算的顺序",
+      "stoppedAs": "{node}（{state}）",
+      "interrupted": "中断",
+      "failed": "失败",
+      "dependencyNote": "ComfyUI 历史记录不保存执行顺序，因此按连线排列",
+      "cached": {
+        "other": "使用缓存的节点 {count} 个：{nodes}"
+      },
+      "notRun": {
+        "other": "未运行的节点 {count} 个"
+      },
+      "inputs": "停止时的输入",
+      "traceback": {
+        "other": "Traceback（{count} 层）"
+      },
+      "rejection": {
+        "label": "被拒绝的原因",
+        "heading": "运行未被接受",
+        "copy": "复制被拒绝的原因",
+        "notRun": "在进入 ComfyUI 队列之前被拒绝，因此没有运行"
+      },
+      "notes": {
+        "label": "运行注意事项",
+        "heading": "注意（转换为运行格式时）"
+      }
+    },
+    "copyText": {
+      "unknown": "（未知）",
+      "innerLabel": "#{label}（内部 #{id}）",
+      "headingLine": "{heading}：{node}",
+      "exception": "异常：{type}",
+      "orderDependency": "按依赖顺序",
+      "stepsHeading": "此前的处理（{order}）：",
+      "cached": "使用缓存的节点：{nodes}",
+      "notRun": "未运行的节点：{count} 个",
+      "inputs": "停止时的输入：",
+      "traceback": "Traceback:",
+      "rejection": "被拒绝的原因：{reason}"
+    },
+    "viewer": {
+      "title": "图像查看器",
+      "cannotOpenWindow": "无法打开独立窗口",
+      "imageMissing": "ComfyUI 上已不存在 {name}",
+      "videoOffline": "连接 ComfyUI 后将加载 {name}",
+      "allowInBrowser": "请在浏览器设置中允许",
+      "openWindow": "在独立窗口中打开",
+      "avatarChat": {
+        "label": "以此图像为头像开始新对话",
+        "title": "以此图像为头像开始新对话（图像会保存到浏览器存储空间）",
+        "opened": "已打开以此图像为头像的新对话",
+        "failed": "无法用此图像开始对话"
+      },
+      "saveOutput": {
+        "label": "将 {name} 保存到 output 文件夹",
+        "title": "保存到 output 文件夹（ComfyUI 重启后仍保留）",
+        "saved": "已保存到 output 文件夹：{name}",
+        "failed": "无法保存到 output 文件夹"
+      },
+      "handoff": {
+        "label": "用此图像运行工作流",
+        "hint": "以此图像作为 App 的输入运行工作流",
+        "none": "已打开的工作流的应用输入中没有用于加载图像的字段",
+        "target": "{tab} - #{number} {node}"
+      },
+      "gone": {
+        "hint": "已从 ComfyUI 中删除，无法发送（重启 ComfyUI 时会删除 temp 图像）",
+        "failed": "此图像已从 ComfyUI 中删除，无法发送"
+      },
+      "openWindowHint": "在独立窗口中打开",
+      "grid": {
+        "increase": "增加{label}",
+        "decrease": "减少{label}",
+        "title": "{label}：{value}（{hint}）",
+        "rows": "行",
+        "rowsHint": "纵向排列的张数",
+        "cols": "列",
+        "colsHint": "横向排列的张数"
+      },
+      "backToGrid": "返回网格",
+      "toFirst": "转到开头（共 {total} 张）",
+      "toFirstHint": "转到开头（最新）的页面",
+      "enlarge": "放大查看 {name}",
+      "noImagesToShow": "没有可显示的图像",
+      "newer": "较新",
+      "newerHint": "较新（←）",
+      "older": "较旧",
+      "olderHint": "较旧（→）",
+      "follow": "跟随新图像",
+      "fit": "适应屏幕",
+      "fitHint": "适应屏幕（f）",
+      "actualSize": "以实际尺寸查看",
+      "actualSizeHint": "以实际尺寸查看（f）",
+      "filter": {
+        "label": "显示的图像类型",
+        "all": "全部",
+        "temp": "temp",
+        "output": "output"
+      },
+      "followHint": "随新图像推进显示。",
+      "slideshow": {
+        "label": "幻灯片",
+        "title": "幻灯片：每 {seconds} 秒切换到较新的一页",
+        "unit": "秒"
+      }
+    }
+  },
+  "history": {
+    "card": {
+      "unnamed": "未命名",
+      "openImages": "打开 {name} 的图像",
+      "openImagesHint": "在查看器中打开图像",
+      "openDetailHint": "打开此工作流运行的详情",
+      "runsWorkflow": "{runs} / {workflow}",
+      "remove": "删除 {name} 的历史",
+      "removeHint": "删除此会话的提示词历史文件",
+      "removeTitle": "删除历史",
+      "removeDescription": "将删除“{name}”的提示词历史。此操作无法撤销。"
+    },
+    "detail": {
+      "title": "历史详情",
+      "runCount": "{count} 次",
+      "openWorkflow": "打开此工作流",
+      "openWorkflowHint": "打开所选运行的图像中嵌入的工作流",
+      "openFailed": "无法从此运行的图像读取工作流（没有 PNG、图像已删除或未嵌入工作流）。",
+      "readFailed": "无法从 ComfyUI 读取此运行的图像：{error}",
+      "notRestored": "无法显示此次运行的内容",
+      "newer": "较新的卡片",
+      "older": "较旧的卡片",
+      "runs": "运行",
+      "seeds": "种子 {seeds}",
+      "seedSection": "种子",
+      "seedNode": "节点 {id}",
+      "copyPrompt": "复制此提示词",
+      "nodeOnly": "节点 {id}",
+      "nodeLabel": "节点 {id} {name}",
+      "nodeLabelComment": "节点 {id} {name} / {comment}",
+      "images": "结果 {count} 个",
+      "kindModel": "模型",
+      "kindLora": "LoRA",
+      "kindOther": "其他",
+      "session": "session: {id}",
+      "sessionNamed": "{name}（{id}）",
+      "sessionLabel": "会话",
+      "typeLabel": "类型",
+      "rename": "重命名会话",
+      "renameInput": "会话名称"
+    },
+    "panel": {
+      "notRecording": "提示词历史已关闭。",
+      "writeFailed": "无法保存提示词历史：{error}",
+      "fetchFailed": "无法读取历史：{error}",
+      "connectToShow": "连接后显示历史",
+      "loading": "正在读取…",
+      "empty": "尚无记录的运行",
+      "refresh": "重新获取历史",
+      "filterLabel": "搜索历史（会话名称、工作流名称、模型、提示词、种子）",
+      "filtering": "正在搜索…",
+      "filterEmpty": "没有符合条件的历史",
+      "rangeAll": "全部",
+      "rangeUpTo": "{date} 及之前",
+      "rangeLabel": "查看范围的较新端",
+      "enableRecording": "开启提示词历史",
+      "rangeFromLabel": "查看范围的较旧端",
+      "rangeFrom": "{date} 及之后"
+    }
+  },
+  "llm": {
+    "side": {
+      "label": "对话设置",
+      "generation": "参数",
+      "prompt": "提示词",
+      "tabBoundary": "{name}标签页",
+      "settings": "设置",
+      "extension": "功能"
+    },
+    "connection": {
+      "baseUrl": "基础 URL",
+      "baseUrlHint": "填写到 /chat/completions 之前（通常以 /v1 结尾）",
+      "none": "未连接",
+      "apiKey": "API 密钥",
+      "showKey": "显示 API 密钥",
+      "hideKey": "隐藏 API 密钥",
+      "enterKey": "设置 API 密钥",
+      "keyEntered": "已设置",
+      "keyVerified": "API 密钥已验证",
+      "removeKey": "删除 API 密钥",
+      "entryBlocked": "无法打开输入密钥的窗口。请允许此网站的弹出窗口，然后再按一次。",
+      "entryUnready": "尚未连接到网关。请稍候再按一次。如果一直如此，请重新加载页面。",
+      "noModels": "已连接 - 无模型列表（请输入模型名称）",
+      "noKey": "无 API 密钥",
+      "model": "模型",
+      "modelPlaceholder": "模型名称",
+      "connect": "连接",
+      "reconnect": "重新连接",
+      "connecting": "正在连接…",
+      "connected": {
+        "other": "已连接 - {count} 个模型"
+      },
+      "permissionNote": "如果浏览器请求访问本地网络的权限，请选择“允许”。",
+      "cloudNotice": "即将连接到外部云服务。连接前请确认以下几点：\n• 你输入的内容和设置会发送到连接的服务。\n• 连接的服务会按使用量收费。准确的费用请在提供方的页面上确认。一次操作可能发送多个请求。\n• 请遵守连接服务的使用条款及相关法律法规。\n• 对于因使用外部服务造成的损失，我方的责任依照使用条款第11条的规定。\n使用 API 密钥连接时的条件（使用条款 第5条）：\n• 在可设置消费上限的连接目标，使用已设置上限的 API 密钥\n• 不使用余额达到上限时自动充值的设置\n• 为 API 密钥设置有效期，停止使用后在连接目标处作废\n如同意以上内容，请进行连接。",
+      "cloudTitle": "外部云服务连接注意事项",
+      "cloudAgree": "同意并连接",
+      "cloudCancel": "取消"
+    },
+    "generation": {
+      "set": "设置 {name}",
+      "reset": "取消设置 {name}",
+      "stopHint": "每行一个",
+      "compatHeading": "模型兼容",
+      "squash": "合并系统消息"
+    },
+    "prompt": {
+      "system": "系统提示词",
+      "none": "无",
+      "items": {
+        "main": "主要提示词",
+        "tone": "语气",
+        "rules": "任务说明与规则",
+        "examples": "示例",
+        "task": "随消息附加的指示",
+        "thinking": "思考步骤",
+        "format": "输出格式",
+        "jailbreak": "历史后置指令",
+        "nsfw": "辅助提示词",
+        "enhanceDefinitions": "增强定义",
+        "chatSummary": "会话摘要",
+        "chatHistory": "会话历史",
+        "currentInput": "要发送的消息",
+        "personaDescription": "用户设定描述",
+        "charDescription": "角色描述",
+        "charPersonality": "角色性格",
+        "scenario": "当前状况",
+        "dialogueExamples": "对话示例",
+        "additionalInfo": "附加词典",
+        "untitled": "未命名项目"
+      },
+      "prefill": "预填充",
+      "prefillHint": "指定回复的开头，让回复从这段文字之后接着写。",
+      "source": {
+        "noPreset": "无预设",
+        "messages": {
+          "other": "历史 {count} 条"
+        },
+        "history": "历史 {kept} 条，排除 {dropped} 条"
+      },
+      "depth": "深度 {depth}",
+      "total": "合计约 {count} 个 token",
+      "totalOfLimit": "合计约 {count} / {limit} 个 token",
+      "limitDetail": "可发送上限 = 上下文长度 {context} − max_tokens {maxTokens}",
+      "limitDetailNoMax": "可发送上限 = 上下文长度 {context} − 回复预留 {reserve}（未设置 max_tokens）",
+      "lastActual": "上次发送 {count}",
+      "add": "添加项目",
+      "depthValue": "深度",
+      "depthHint": "指定插入到末尾往前第几条回复之前。0 表示插入到发送内容之后",
+      "content": "正文",
+      "locked": "不可移动的项目",
+      "reorder": "重新排列 {name}",
+      "preset": {
+        "overridden": "由 {name} 替换",
+        "choose": "（预设）",
+        "fromFile": "从文件打开…",
+        "notCard": "{name} 不是角色卡",
+        "changeImage": "更改 {name} 的图片",
+        "addImage": "选择头像图片",
+        "untitled": "新预设",
+        "nameField": "预设名称（按 Enter 保存）",
+        "save": "保存（覆盖）",
+        "saveAs": "另存为",
+        "createNew": "新建",
+        "remove": "删除 {name}",
+        "removeTitle": "删除预设"
+      },
+      "notes": {
+        "chatHistory": "对话消息（{count} 条）放在这里。",
+        "noPreset": "预设的这一栏放在这里。尚未选择预设。"
+      },
+      "preview": "显示要发送的原始数据",
+      "previewTitle": "要发送的内容",
+      "card": {
+        "variables": "变量·替换",
+        "variableName": "变量名",
+        "variableValue": "{name} 的值",
+        "removeVariable": "删除 {name}",
+        "addVariable": "添加变量",
+        "restoreVariable": "还原",
+        "restoreVariableHint": "将 {name} 替换为右侧文字发送给 LLM，在界面上还原为 {name} 显示",
+        "restoreVariableOf": "还原 {name}",
+        "restoreNameHint": "要以其他名字发送，请在下方添加以此名字为左侧的还原行",
+        "restoreNameExample": "红色水果A",
+        "restoreValueExample": "苹果",
+        "greeting": "初始消息",
+        "notes": "注释",
+        "lore": "附加词典",
+        "loreEnable": "在此对话中使用 {name}",
+        "respond": "设为最新消息",
+        "sharedLore": "共用词典",
+        "promoteTitle": "转换为共用词典",
+        "promoteNotice": "将此词典转换为其他地方也能使用的共用词典。此操作无法撤销。",
+        "promoteConfirm": "转换",
+        "restoreHint": "将发送前替换的内容在显示时还原"
+      },
+      "lore": {
+        "hits": {
+          "other": "追加信息 {count} 条"
+        },
+        "none": "暂无命中的条目",
+        "overBudget": {
+          "other": "超出上限，已跳过 {count} 项"
+        },
+        "reason": {
+          "constant": "始终",
+          "semantic": "近似",
+          "chance": "{percent}%：{value}"
+        },
+        "tip": {
+          "dictionary": "词典：{value}",
+          "reason": "加入原因：{value}",
+          "role": "发言者：{value}",
+          "trigger": "触发词：{value}",
+          "condition": "附加条件（{logic}）：{value}",
+          "content": "附加内容：{value}"
+        }
+      },
+      "rename": "项目名称",
+      "newItem": "新项目",
+      "copyOf": "{name} 的副本",
+      "renameHint": "双击或按 F2 可重命名",
+      "removeOf": "删除 {name}",
+      "disable": "暂时停用 {name}",
+      "enable": "重新启用 {name}",
+      "template": {
+        "choose": "系统提示词模板",
+        "name": "模板名称（按 Enter 保存）",
+        "overwrite": "保存 {name}（若改了名称也一并改名）",
+        "saveAs": "保存为新模板",
+        "saveAsName": "另存为",
+        "remove": "删除 {name}",
+        "removeTitle": "要删除模板吗？",
+        "removeDescription": "将删除模板“{name}”。此对话中的正文会保留。"
+      },
+      "composition": {
+        "title": "提示词构成",
+        "expandAll": "全部展开",
+        "collapseAll": "收起"
+      },
+      "auxTools": {
+        "title": "辅助工具",
+        "enabled": "{on}/{all} 已启用"
+      },
+      "workflowGuide": {
+        "label": "追加指示",
+        "placeholder": "在场景转换或发生大的动作时运行 [flow_name]。"
+      },
+      "totalNote": "（token 数为估算值，与实际消耗不同。此外，每次工具响应等都会自动重新发送不少于同等数量的 token。）"
+    },
+    "chat": {
+      "citations": "来源",
+      "log": "对话记录",
+      "input": "消息",
+      "inputPlaceholder": "消息（Enter 发送，Shift+Enter 换行）",
+      "send": "发送",
+      "stop": "停止",
+      "cannotSend": "请先选择连接配置和模型",
+      "chooseModel": "请先选择模型",
+      "setKeyFirst": "请先设置 API 密钥",
+      "aiNotice": "回复由 AI 生成，可能包含错误或不准确的内容。",
+      "attach": "附加图片或文件",
+      "attachedImage": "已附加的图片 {index}",
+      "removeImage": "移除图片 {index}",
+      "sentImage": "已发送的图片 {index}",
+      "attachNotice": "附件会在生成摘要或关闭浏览器时清除。",
+      "removeFile": "移除 {name}",
+      "attachedTokens": "约 {count} 个 token",
+      "summarizedName": "{name}（摘要）",
+      "unreadableFile": "无法读取 {name}。可以附加图片和文本文件。",
+      "tooLargeFile": "{name} 过大，无法附加（最大 {megabytes} MB、{chars} 个字符）。",
+      "tooManyPixels": "{name} 的像素过多，无法附加（最大 {megapixels} 百万像素）。",
+      "tooManyFiles": {
+        "other": "每条消息最多可附加 {limit} 个文件。有 {count} 个文件未附加。"
+      },
+      "fileOverLimit": "{name} 超过了模型的 token 上限，无法附加。",
+      "mayExceedLimit": "超过了 token 上限，发送后可能会出错。",
+      "overLimit": "超过了 token 上限，无法直接发送。",
+      "dropsHistory": {
+        "other": "超过了 token 上限，将排除最早的 {count} 条消息。"
+      },
+      "summarizeFiles": "为附件生成摘要",
+      "summarizeHistory": "为聊天记录生成摘要",
+      "summarizingFiles": "正在为附件生成摘要… {percent}%",
+      "removedAttachment": "{name}（已清除）",
+      "user": "你",
+      "assistant": "助手",
+      "copy": "复制",
+      "edit": "编辑",
+      "delete": "删除",
+      "regenerate": "重新生成",
+      "regenerateWithDraft": "按输入框的指示重写",
+      "rollback": "回滚",
+      "confirmRollback": {
+        "title": "回滚",
+        "description": "丢弃之后的对话，并将对话回滚到这里。"
+      },
+      "fork": "分叉",
+      "forkName": "{name} 的分叉",
+      "previous": "上一个候选",
+      "next": "下一个候选",
+      "candidate": "候选 {index} / {count}",
+      "reasoning": "思考过程",
+      "comment": "注释",
+      "stopped": "已中断。",
+      "receiving": "接收中…",
+      "toolRunning": "正在运行工具",
+      "searchResults": {
+        "other": "搜索结果 {count} 条"
+      },
+      "retry": "重试",
+      "editField": "编辑消息",
+      "editHint": "Enter 保存，Esc 取消",
+      "empty": "发送消息即可开始对话。",
+      "untitled": "新对话",
+      "boundary": "对话",
+      "message": "{role}的消息",
+      "imageLink": "图片（不加载；点击在新标签页中打开）",
+      "copyCode": "复制代码",
+      "hello": "Hello",
+      "removePlaced": "移除初始消息",
+      "exportFailed": "无法导出对话：{error}",
+      "exportMissing": "未找到要导出的对话。"
+    },
+    "failure": {
+      "consent": "尚未同意外部云服务连接注意事项，因此没有发送。请在对话的设置标签页中同意。",
+      "unreachable": "服务器没有响应。请确认服务器正在运行、URL 和端口正确，并且没有拒绝浏览器的权限提示。",
+      "mixedContent": "此页面通过 https 打开，浏览器会阻止本机以外的 http 地址。请通过 http 打开此页面，或改用 https 地址。",
+      "auth": "服务器拒绝了 API 密钥（{status}）。请检查 API 密钥。",
+      "notFound": "在该地址未找到内容。请检查基础 URL（是否包含 /v1）。如果服务器需要 API 密钥，还请确认已设置密钥。",
+      "redirect": "服务器重定向到了另一个 URL。API 密钥不会发送到那里，请将重定向目标填为基础 URL。",
+      "rejected": "服务器拒绝了请求：{message}",
+      "rejectedPlain": "服务器拒绝了请求（{status}）。",
+      "rateLimit": "服务器繁忙（429）。请稍后重试。",
+      "server": "服务器出错（{status}）。请查看服务器日志。",
+      "interrupted": "接收途中连接中断。已接收的内容已保留。",
+      "badResponse": "无法将服务器的响应解析为对话响应。",
+      "cors": "服务器有响应，但拒绝了来自此页面（{origin}）的请求（CORS）。请在服务器的启动命令中加入允许此页面的设置。",
+      "paused": "短时间内持续产生了大量请求和回复，因此已停止。请在确认中选择是否继续，然后重新发送。",
+      "tooLarge": "要发送的内容过大，未发送（估计超过 524,288 个 token）。请减少历史记录或附加的内容。",
+      "timeout": "服务器未在限定时间内响应，已停止。已收到的内容会保留。请确认服务器正在运行且未过载，然后重试。",
+      "responseTooLarge": "收到的内容过大，已停止读取。已收到的内容会保留。"
+    },
+    "onboarding": {
+      "title": "连接 LLM",
+      "start": "1. 启动 LLM 服务器",
+      "startNote": "本地：请以允许来自此页面（{origin}）请求的设置启动服务器。",
+      "cloudNote": "云端：请使用服务签发的 API 密钥连接。",
+      "connect": "2. 连接",
+      "connectNote": "输入基础 URL（如有需要再输入 API 密钥），然后连接。",
+      "chooseModel": "3. 开始对话",
+      "startChat": "开始对话",
+      "launchUi": "启动界面",
+      "corsRequired": "CORS 设置：必需（{reason}）",
+      "corsRecommended": "CORS 设置：建议（{reason}）",
+      "corsUnavailable": "CORS 设置：不可用（{reason}）",
+      "corsNotNeeded": "CORS 设置：不需要（{reason}）",
+      "apiKeyRequired": "需要签发 API 密钥（{url}）",
+      "keyAdvice": "为防密钥泄露，建议设置有效期和速率限制",
+      "reasonOllama": "默认仅限 localhost",
+      "reasonLmStudio": "默认不允许；--cors 会允许所有页面。也可以在应用中通过 Developer → Enable CORS 开启",
+      "reasonLlamaCpp": "默认允许所有页面；旧版本可能无法使用 --cors-origins",
+      "reasonVllm": "默认不允许",
+      "modelRequired": "模型：需要指定（只提供启动时的那一个模型）"
+    },
+    "modelPicker": {
+      "title": "选择模型",
+      "placeholder": "选择模型",
+      "open": "模型：{name}（选择）",
+      "directories": "模型目录",
+      "decideToolbar": "确定模型",
+      "decide": "使用所选模型",
+      "pickPrompt": "请从列表中选择模型",
+      "filterToolbar": "筛选模型",
+      "filterLabel": "筛选模型",
+      "filterPlaceholder": "按名称筛选，或输入模型名称",
+      "list": "模型列表",
+      "useTyped": "使用“{name}”",
+      "noModels": "没有模型列表（请输入模型名称）",
+      "noMatch": "没有匹配的模型",
+      "truncated": "列表过长，只显示前 10,000 个模型。未列出的模型可以输入名称使用。",
+      "row": {
+        "perMillion": "{name} ${usd}/1M",
+        "usd": "{name} ${usd}",
+        "variable": "{name} 不固定"
+      },
+      "sort": {
+        "name": "名称",
+        "price": "费用",
+        "created": "日期"
+      },
+      "info": {
+        "title": "模型信息",
+        "reasoning": "思考",
+        "reasoningMandatory": "必需（思考模型）",
+        "reasoningOn": "支持（默认开启）",
+        "reasoningOff": "支持（默认关闭）",
+        "reasoningSupported": "支持",
+        "reasoningNone": "不支持",
+        "efforts": "强度：{efforts}（默认 {effort}）",
+        "pricing": "费用",
+        "pricingNote": "通过 API 获取的参考信息（请在官方网站确认准确金额后再使用）",
+        "perMillion": "${usd} / 1M token",
+        "usd": "${usd}",
+        "tier": "条件：{conditions}",
+        "modalities": "输入 → 输出",
+        "modalitiesValue": "{inputs} → {outputs}",
+        "benchmarks": "基准测试",
+        "description": "说明",
+        "close": "关闭模型信息",
+        "others": "其他字段",
+        "variable": "不固定（由路由选择）"
+      }
+    },
+    "import": {
+      "failed": "无法读取对话文件：{name}",
+      "done": {
+        "other": "已导入 {count} 个对话"
+      },
+      "skipped": {
+        "other": "{count} 个无法读取的对话已跳过。"
+      },
+      "dropped": {
+        "other": "已舍弃 {count} 个工具调用、图片或附件。"
+      },
+      "full": "浏览器存储空间已满，导入中途停止。请删除不需要的对话。"
+    },
+    "library": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "week": "7 天内",
+      "older": "更早",
+      "confirmDelete": {
+        "title": "要删除此对话吗？",
+        "description": "将删除“{name}”。此操作无法撤销。如果它已在标签页中打开，该标签页也会关闭。"
+      },
+      "confirmClear": {
+        "title": "要清空此对话吗？",
+        "description": "将删除“{name}”中的所有消息和摘要。名称和设置会保留，对话也会留在列表中。此操作无法撤销。"
+      },
+      "openElsewhere": "此对话已在其他浏览器标签页中打开。请先在那里关闭。",
+      "missing": "找不到此对话。它可能已在其他地方被删除。",
+      "failed": "操作失败。请检查连接后重试。",
+      "busyElsewhere": "此对话已在其他浏览器标签页中打开，无法在此处更改。",
+      "busyStreaming": "正在接收回复。请先停止后再清空。",
+      "full": "保存位置空间不足。请删除不需要的对话。",
+      "broken": "此对话已损坏，无法打开。请从对话列表的菜单中导出或清空它。",
+      "loadFailed": "无法加载对话。请重新加载页面。"
+    },
+    "place": {
+      "both": "已备份到 ComfyUI",
+      "needComfy": "连接 ComfyUI 后即可使用。",
+      "backupOnly": "仅在 ComfyUI 备份中（打开时复制到浏览器）"
+    },
+    "limits": {
+      "heading": "会话上限",
+      "maxSize": "每个会话的上限（对话文本）",
+      "logWindow": "一次渲染的消息数",
+      "messages": "条",
+      "near": "此对话已有 {size} MB。超过 {max} MB 后将无法在此对话中发送。",
+      "full": "此对话已超过 {max} MB 的上限，无法再发送。请在新对话中继续。"
+    },
+    "backup": {
+      "toggle": "在 ComfyUI 中保存副本",
+      "hint": "查看 KisaraUI 保存在此浏览器和 ComfyUI 用户文件夹中的内容。",
+      "restored": "已从 ComfyUI 备份恢复（新增 {added} 项，更新 {updated} 项）。",
+      "restoreFailed": "无法读取 ComfyUI 备份。",
+      "heading": "备份",
+      "confirm": {
+        "title": "要将备份写入 ComfyUI 吗？",
+        "description": "对话、预设、系统提示词模板、附加词典和头像的备份将写入所连接 ComfyUI 的用户文件夹（kisara/）。\n在共享的 ComfyUI 上，其管理员和其他用户可能能够读取这些备份。\n即使清除浏览器数据，备份也会保留在 ComfyUI 中。\n请仅在只有你自己使用的 ComfyUI 上启用。",
+        "enable": "启用"
+      },
+      "manage": "> 查看存储",
+      "toggleHint": "在 ComfyUI 的用户文件夹（kisara/）中保存对话内容和预设的副本。",
+      "storageHeading": "浏览器数据管理"
+    },
+    "storage": {
+      "title": "存储管理",
+      "reload": "重新加载",
+      "loading": "正在读取…",
+      "usage": "本站约使用 {usage}（上限 {quota}）。",
+      "persisted": "浏览器不会自动清除这些数据。",
+      "notPersisted": "空间不足时，浏览器可能会自动清除这些数据。",
+      "count": "{count} 项",
+      "size": "约 {size}",
+      "clear": "删除",
+      "clearFailed": "无法删除。",
+      "clearAll": "全部删除",
+      "pendingReload": "重新加载页面后，清除的内容才会反映到界面上。",
+      "reloadPage": "重新加载页面",
+      "overview": "全部",
+      "categories": "类别",
+      "itemsToolbar": "类别操作",
+      "items": "内容",
+      "empty": "没有内容。",
+      "notConnected": "未连接",
+      "browserTotal": "浏览器合计",
+      "backupTotal": "备份合计",
+      "backupOnly": "仅在备份中",
+      "rollback": "从备份恢复“{name}”",
+      "group": {
+        "llm": "LLM",
+        "comfy": "ComfyUI"
+      },
+      "column": {
+        "category": "类别",
+        "count": "项数",
+        "size": "大小",
+        "browser": "浏览器",
+        "backup": "备份",
+        "comfy": "ComfyUI"
+      },
+      "area": {
+        "local": "localStorage",
+        "localHint": "设置、同意记录等本应用的小型项目，每个键一项。",
+        "session": "sessionStorage",
+        "sessionHint": "关闭浏览器标签页时会被清除，因此此处不提供删除。"
+      },
+      "table": {
+        "objectInfo": "节点定义",
+        "objectInfoHint": "从 ComfyUI 读取的节点定义，每个服务器一项。",
+        "session": "编辑中的工作流",
+        "sessionHint": "每个工作流标签页的内容、最后保存的标签页顺序和编辑记录。",
+        "chat": "对话",
+        "chatHint": "每个对话的消息、附加图片和单独附加词典等，包括对话列表。",
+        "preset": "预设",
+        "presetHint": "已保存预设的文本字段和单独附加词典（图片在头像中）。",
+        "systemPrompt": "系统模板",
+        "systemPromptHint": "模板的名称、正文和生成设置。",
+        "dictionary": "附加词典",
+        "dictionaryHint": "共用词典及其条目。",
+        "avatar": "头像",
+        "avatarHint": "预设使用的头像图片。"
+      },
+      "cache": {
+        "semanticModels": "嵌入模型",
+        "semanticModelsHint": "为近似匹配下载的嵌入模型和运行组件。"
+      },
+      "backup": {
+        "notConnected": "连接 ComfyUI 后即可查看备份。",
+        "failed": "无法读取备份。"
+      },
+      "key": {
+        "settings": "设置",
+        "settingsHint": "服务器地址、显示设置、列宽、URL 历史等设置。",
+        "terms": "同意记录",
+        "termsHint": "已同意的使用条款等的版本和时间。",
+        "profiles": "LLM 连接",
+        "profilesHint": "基础 URL 和默认模型。不保存 API 密钥。",
+        "locale": "界面语言",
+        "localeHint": "所选的界面语言。",
+        "clientId": "通知连接标识符",
+        "clientIdHint": "此标签页接收 ComfyUI 通知所用的标识符。",
+        "tabLayout": "标签页顺序",
+        "tabLayoutHint": "此浏览器标签页中打开的标签页顺序和所选标签页。",
+        "pastSessions": "以前使用的会话",
+        "pastSessionsHint": "此浏览器标签页以前使用的会话（显示在任务列中）。",
+        "tasks": "提示词历史（旧版本）",
+        "tasksHint": "旧版本留下的提示词历史。当前版本不再读写，可以删除。"
+      },
+      "apply": "应用",
+      "applyHint": "应用所选的恢复和删除。",
+      "unmark": "取消删除",
+      "deleteBackup": "删除“{name}”的备份",
+      "unmarkBackup": "取消删除“{name}”的备份",
+      "takeBackup": "备份",
+      "takeBackupLabel": "将“{name}”备份到 ComfyUI",
+      "backupTaken": "已备份“{name}”。",
+      "backupTakeFailed": "无法备份“{name}”。",
+      "breadcrumb": "当前位置",
+      "indexedDb": "IndexedDB",
+      "leadToolbar": "应用和文件夹",
+      "unrollback": "取消恢复“{name}”",
+      "summaryBackup": "（备份 {figures}）",
+      "comfyBackup": "ComfyUI 备份",
+      "raw": "“{name}”的原始数据",
+      "rawBackup": "“{name}”的备份原始数据",
+      "rawFailed": "无法读取。",
+      "rawTruncated": "内容较长，仅显示前 {count} 个字符。",
+      "export": "导出",
+      "exportFailed": "无法导出。",
+      "openFile": "打开文件",
+      "openFileHint": "打开导出的文件并显示在备份列中（关闭对话框后丢弃）",
+      "closeFile": "移除文件",
+      "openFailed": "无法将此文件读取为该类别的导出。",
+      "summaryFile": "（文件 {figures}）",
+      "fileOnly": "仅在文件中",
+      "rawFile": "“{name}”的文件原始数据",
+      "fileRestored": "已从文件恢复 {count} 项。",
+      "fileRestoreFailed": "有些项目无法从文件恢复（格式无法读取）。",
+      "restoreTooLarge": "有 {count} 个项目过大，未恢复（对话以设置中的对话上限为准，头像 20 MB，其他 32 MB）。",
+      "cleanup": {
+        "heading": "清理",
+        "description": "浏览器中没有的、30 天及更早的备份数据",
+        "none": "没有符合条件的备份。"
+      },
+      "userFiles": {
+        "history": "提示词历史",
+        "historyHint": "KisaraUI 保存到 ComfyUI 用户文件夹的提示词历史（kisara/history）。",
+        "notes": "模型备注",
+        "notesHint": "保存在 ComfyUI 用户文件夹中的模型备注（kisara/notes）。",
+        "styles": "样式",
+        "stylesHint": "保存在 ComfyUI 用户文件夹中的样式（kisara/styles）。",
+        "tags": "标签词典",
+        "tagsHint": "保存在 ComfyUI 用户文件夹中的标签词典，以及 pysssss 的覆盖（kisara/tags）。",
+        "notConnected": "连接 ComfyUI 后可查看用户文件夹的内容。",
+        "failed": "无法读取用户文件夹。"
+      }
+    },
+    "avatarPicker": {
+      "refresh": "重新加载 ComfyUI input 文件夹的列表（不会自动更新）",
+      "browser": "浏览器",
+      "title": "头像图片",
+      "delete": "删除图片",
+      "deleteTitle": "删除此头像图片？",
+      "deleteMessage": "将从头像图片中删除“{name}”。使用它的预设和对话会保留链接，从备份恢复同一图片后会再次显示。",
+      "notImage": "非图片文件未添加。",
+      "none": "无"
+    },
+    "image": {
+      "label": "预设图片",
+      "hint": "拖动可移到对话栏左侧、右侧、对话栏上方、消息栏上方或对话栏背景",
+      "place": {
+        "left": "对话栏左侧",
+        "right": "对话栏右侧",
+        "top": "对话栏上方",
+        "aboveInput": "消息栏上方",
+        "background": "对话栏背景"
+      },
+      "frameSize": "图片大小 {width} × {height}",
+      "frameHint": "拖动可调整大小（支持方向键）",
+      "sideColumn": "左右列",
+      "choose": "选择图片",
+      "clear": "移除图片",
+      "focusPoint": "中心点（横 {x}%、纵 {y}%。用方向键移动）",
+      "move": "移动头像",
+      "setting": "头像设置"
+    },
+    "save": {
+      "fullBrowser": "浏览器存储空间已满，无法保存此对话。在删除不需要的对话之前，发送已暂停。",
+      "tidy": "整理对话",
+      "unsavedBrowser": "此对话未能保存，仅保留在当前页面中。",
+      "nearFull": "浏览器存储空间即将用尽。请删除不需要的对话。",
+      "comfyReadFailed": "无法从 {url} 的 ComfyUI 读取此对话（{error}）。",
+      "reread": "重新加载",
+      "waitingComfy": "此对话保存在 {url} 的 ComfyUI 中。连接后即可打开。"
+    },
+    "sidebar": {
+      "label": "对话列表",
+      "search": {
+        "label": "搜索对话",
+        "start": "搜索",
+        "clear": "清除搜索",
+        "running": "正在搜索…",
+        "none": "未找到对话",
+        "failed": { "other": "有 {count} 个对话无法读取" },
+        "count": { "other": "{count} 条" },
+        "expand": "列出 {name} 中的 {count} 条匹配消息"
+      },
+      "newChat": "新对话",
+      "openFile": "从文件打开",
+      "openFileTitle": "导入导出的对话，或从角色卡开始新对话",
+      "tidyBackups": "整理旧数据",
+      "list": "显示对话列表",
+      "empty": "发送过消息的对话会显示在这里。",
+      "place": "对话保存位置",
+      "rename": "重命名",
+      "duplicate": "复制对话",
+      "copyName": "{name} 的副本",
+      "export": "导出",
+      "detachFork": "从原对话中分离",
+      "menu": "{name} 的菜单",
+      "renameField": "对话名称",
+      "delete": "删除",
+      "openTab": "在其他标签页中打开",
+      "openTabOf": "在其他标签页中打开 {name}"
+    },
+    "dictionary": {
+      "name": "名称",
+      "scanDepth": "触发词搜索范围",
+      "scanDepthBefore": "最近",
+      "scanDepthHint": "条（+发送前的输入）",
+      "filterToolbar": "筛选条目",
+      "filterLabel": "筛选条目",
+      "filterPlaceholder": "按标题、关键词或正文筛选",
+      "noMatch": "没有匹配的条目",
+      "more": {
+        "other": "还有 {count} 个。筛选后显示"
+      },
+      "addEntry": "添加",
+      "removeEntry": "删除条目",
+      "content": "附加内容",
+      "depthValue": "位置",
+      "role": "发言者",
+      "semantic": "近似",
+      "semanticHint": "即使未命中触发词，只要附加内容与对话的含义相近也会加入（功能标签页中的近似判定启用时）",
+      "enabled": "启用",
+      "trigger": "触发词",
+      "condition": "附加条件",
+      "placement": "插入位置",
+      "reorder": "重新排列 {name}",
+      "placeDictionary": "附加词典",
+      "placeHistoryStart": "历史开头",
+      "placeHistoryEnd": "历史末尾",
+      "details": "条件与附加内容",
+      "triggerHint": "用逗号分隔多个。* 表示总是加入",
+      "probability": "触发率",
+      "logicLabel": "附加条件逻辑",
+      "logic": {
+        "or": "OR",
+        "and": "AND",
+        "nor": "NOR",
+        "nand": "NAND"
+      },
+      "conditionHint": {
+        "or": "用逗号分隔。仅在其中任一同时出现时加入",
+        "and": "用逗号分隔。仅在全部同时出现时加入",
+        "nor": "用逗号分隔。仅在都未出现时加入",
+        "nand": "用逗号分隔。仅在并非全部出现时加入"
+      },
+      "export": "导出为 JSON",
+      "deleteMessage": "将删除“{name}”。此操作无法撤销。",
+      "deleteTitle": "要删除词典吗？",
+      "reservedName": "以 {prefix} 开头的名称为应用保留，不能使用。",
+      "shared": "共用词典",
+      "sharedTitle": "共用词典：{name}",
+      "deleteSharedMessage": "词典“{name}”是共用词典。\n删除后其他对话中也会失去此词典，确定要删除吗？此操作无法撤销。",
+      "definition": "词典定义",
+      "title": "标题",
+      "titleHint": "备注（用于显示）",
+      "conditionLine": "条件",
+      "untitled": "无标题"
+    },
+    "extension": {
+      "comfy": {
+        "title": "Comfy Workflow",
+        "hint": "让 LLM 调用并运行 ComfyUI 工作流。要使用的工作流请在每个对话的“提示词”标签页的“Comfy Workflow”中启用。",
+        "skipConfirm": "省略运行前的确认",
+        "bypassTitle": "跳过工作流运行确认",
+        "bypassConfirm": "我已了解",
+        "bypassNotice": "运行工作流前将不再显示确认对话框，因此可能会运行非预期的工作流。此外，由于故障可能会发出异常的运行请求，给系统或 GPU 带来异常负载。\n如果使用云服务，还会消耗费用或积分。\n\n由于可能引发包括但不限于上述的意外行为或情况，建议每次都进行确认。如果在了解风险的前提下仍要关闭运行前确认，请按“我已了解”。",
+        "empty": "没有打开带 LLM 设置的工作流标签页。",
+        "view": "查看 {name} 的设置",
+        "listTitle": "打开的工作流"
+      },
+      "problem": {
+        "badName": "功能名中有不能使用的字符。",
+        "duplicate": "与其他工作流同名，因此不发送。",
+        "noDefinitions": "未连接到 ComfyUI。"
+      },
+      "dictionary": {
+        "import": "打开 JSON",
+        "create": "新建",
+        "newName": "新词典",
+        "entries": {
+          "other": "{count} 个条目"
+        },
+        "enable": "在所有对话中启用 {name}",
+        "view": "编辑 {name}",
+        "imported": {
+          "other": "已导入“{name}”（{count} 个条目）。"
+        },
+        "existing": "“{name}”已导入过，已启用。",
+        "failed": "无法读取“{name}”（{reason}）。",
+        "problem": {
+          "format": "既不是世界书 JSON，也不是 CSV/TSV 表格",
+          "empty": "没有条目",
+          "size": "文件太大（上限 32 MB）"
+        },
+        "dialog": "以对话框显示词典“{name}”"
+      },
+      "semantic": {
+        "title": "近似判定",
+        "hint": "使勾选了“近似”的词典定义和表情判定可以使用语义的相近程度。",
+        "limit": "附加词典的发送上限",
+        "limitUnit": "条",
+        "loading": "正在加载模型（{percent}%）",
+        "ready": "已加载：{name}（{size}MB）",
+        "stored": "已保存：{name}（{size}MB）",
+        "remove": "删除 {name}",
+        "failed": "无法加载模型（{reason}）",
+        "retry": "重试",
+        "confirmTitle": "启用近似判定？",
+        "confirmDescription": "将下载适合当前语言设置的嵌入模型并保存在浏览器中。除占用存储外，启用期间内存占用也会增加。",
+        "confirmModel": "{name}（{size}MB）",
+        "confirmModelUnknown": "{name}（大小未知）",
+        "confirmRuntime": "运行组件 ONNX Runtime、Transformers.js（{size}MB）",
+        "confirm": "启用"
+      },
+      "choiceTool": {
+        "title": "选项对话框",
+        "hint": "以对话框显示 LLM 给出的选项"
+      },
+      "diceTool": {
+        "title": "骰子",
+        "hint": "让 LLM 决定判定或偶然时，由应用掷骰，并用结果继续写。",
+        "animation": "判定时显示画面效果",
+        "wait": "出结果前的等待（秒）"
+      },
+      "edit": {
+        "title": "构成/词典的更新",
+        "hint": "LLM 会更新构成与附加词典，并把你要求记住的事写入共用词典 #memory。更新无需确认即会应用，可在回复下方的卡片中撤销。"
+      }
+    },
+    "tool": {
+      "card": "工作流调用 {name}",
+      "writeReply": "让它写正文",
+      "writeReplyHint": "此回复没有正文。保留调用，让 LLM 在此回复中写出正文",
+      "receiving": "正在生成提示词",
+      "waiting": "等待批准",
+      "invalid": "无法运行",
+      "declined": "已拒绝",
+      "queued": "正在生成图像",
+      "queuedProgress": "正在生成图像（{value}/{max}）",
+      "replyText": "LLM 的回复",
+      "done": "完成",
+      "noImages": "已完成（没有符合的图像）",
+      "failed": "失败",
+      "unknown": "不明",
+      "run": "批准",
+      "runAgain": "重新运行",
+      "generate": "运行工作流",
+      "noTools": "没有可调用的工作流（在提示词标签页中启用）",
+      "running": "正在运行",
+      "generating": "正在让 LLM 调用工作流",
+      "argument": "{name} 的值",
+      "decline": "拒绝",
+      "openImage": "打开 {name}",
+      "notConnected": "未连接 ComfyUI。",
+      "openFailed": "工作流标签页未打开。",
+      "noImage": "没有“{name}”的图片。",
+      "uploadFailedReason": "无法将图片上传到 ComfyUI：{error}",
+      "submitFailed": "ComfyUI 未接受运行。请查看队列中的任务。",
+      "interrupted": "运行已被停止。",
+      "unknownResult": "无法确认结果（ComfyUI 中没有该运行的记录）。重新连接后会再次确认。",
+      "problem": {
+        "unknownTool": "没有此名称的工作流。",
+        "json": "参数的格式无法读取。",
+        "missing": "缺少参数：{name}",
+        "unknown": "未知参数：{name}",
+        "type": "类型不符：{name}",
+        "range": "超出范围：{name}",
+        "choice": "不在选项中：{name}"
+      },
+      "summary": "{state} : Comfy Workflow - {name}",
+      "imageLoading": "正在读取图像",
+      "imageOffline": "{name}（连接 ComfyUI 后显示）",
+      "imageMissing": "{name}（ComfyUI 上已不存在）"
+    },
+    "rawData": {
+      "choose": "要显示的候选",
+      "candidate": "候选 {index}",
+      "previous": "上一次",
+      "next": "下一次",
+      "round": "第 {index} 次 / 共 {count} 次"
+    },
+    "sentRequest": {
+      "open": "显示已发送的原始数据",
+      "title": "已发送的内容",
+      "copy": "复制已发送的原始数据"
+    },
+    "stats": {
+      "title": "响应信息",
+      "toggle": "查看响应信息",
+      "responses": "响应数",
+      "responsesValue": "{count} 次合计",
+      "tokens": "Token",
+      "tokensValue": "输入 {prompt} / 输出 {completion}",
+      "cacheRead": "缓存读取",
+      "cacheWrite": "缓存写入",
+      "cacheValue": "{value} 个 token",
+      "speed": "吞吐量",
+      "speedValue": "{value} token/秒",
+      "time": "时间",
+      "timeValue": "{value} 秒",
+      "cost": "费用",
+      "costValue": "${usd}（参考）",
+      "searches": "网页搜索",
+      "fetches": "网页抓取",
+      "toolCalls": "工具调用",
+      "countValue": {
+        "other": "{count} 次"
+      }
+    },
+    "webSearch": {
+      "confirmTitle": "要开启网页搜索吗？",
+      "confirmDescription": "模型判断需要时，会向所连接的云服务请求网页搜索或页面抓取。\n搜索、抓取等每项操作都会在 token 之外另行收取规定的额外费用。\n\n部分网页的实际文字量可能远超其外观，抓取时可能消耗大量 token；反复抓取页面也可能导致高额的 API 使用费。\n\n使用时请在连接目标处设置消费上限和速率限制，并通过在连接目标处确认使用情况和计费状态等本应用以外的方式，自行负责管理。\n\n通过网页搜索抓取的页面内容会混入回复并进入对话。请勿在启用了网页搜索的对话中输入泄露后会造成困扰的信息。",
+      "enable": "开启",
+      "cancel": "取消"
+    },
+    "settings": {
+      "embeddingModel": "嵌入模型",
+      "webSearch": "网页搜索",
+      "webTool": "使用工具",
+      "engineOff": "禁用",
+      "engineAuto": "自动",
+      "engineExa": "Exa",
+      "engineParallel": "Parallel",
+      "enginePerplexity": "Perplexity",
+      "engineMode": "{engine} - {mode}",
+      "webSearchHint": "通过 OpenRouter 的 Web search server tool 获取网络信息。"
+    },
+    "summary": {
+      "field": "摘要内容",
+      "run": "生成摘要",
+      "running": "正在生成摘要…",
+      "unavailable": "没有可压缩的消息（最新 4 条保持原样）",
+      "trimmed": {
+        "other": "为了不超过上限，排除了最早的 {count} 条历史后发送。生成摘要后即可不排除地发送。"
+      },
+      "nearLimit": "即将达到可发送上限。生成摘要后，无需排除旧历史即可继续。",
+      "count": {
+        "other": "{count} 条消息的摘要"
+      }
+    },
+    "advisor": {
+      "uses": {
+        "blank": "新建",
+        "research": "调查与报告",
+        "learn": "学习与讲解",
+        "story": "共写故事",
+        "roleplay": "角色扮演",
+        "game": "游戏主持"
+      },
+      "plot": {
+        "name": "情节推进",
+        "role": "你是与用户一起写故事的合著者。{{user}} 是故事的主人公，既不是用户，也不是你对话的对象。遵循商量中决定的写法。若是按情节写的故事，遵守已定的设定和情节，不添加情节中没有的大事件。若是只定了走向的故事，朝着当前启用章节的目的前进，自由安排过程和内容，并加入意料之外的事件和人物的选择。无论哪种，都不与目前的正文和词典中的事实矛盾，不写最后一章的结局，不要收束故事。专心写作，{{user}} 的行动、台词和心情也按情节写下去。正文不要以提问或选项结尾，不要询问用户接下来的行动。用户会在需要时给出指示，有指示时按指示写。在一章结束或下一章开始时，把情况的变化、新得知的事、新登场的人物或人物形象的变化，作为个别附加词典的更新（添加和改写条目）提出。没有更新工具时，简要写出要改的条目和正文。不属于正文的内容（对用户指示的回复、接下来的展开方案）请用 <comment> 标签括起来，与正文分开。",
+        "greeting": "我们将依次决定故事从前提到章节安排的内容。\n请指定粒度：为每章定下详细的流程，还是各章只定目的、内容顺其自然。\n同时，如有类型、氛围、想写的场景或人物的线索、想用的故事结构（起承转合、三幕、英雄之旅等），以及其他想加入的内容或构想，也请指定。",
+        "example": "各章只定目的，内容顺其自然。类型是现代家庭题材，氛围安静、略带感伤。在地方港口小镇，父亲去世后，疏远的兄妹回到老家。结构用起承转合，细节交给你。",
+        "instruction": "这是决定情节的商量。按下面的顺序，每个步骤进行更新，用户确认后再进入下一步。\n{{user}} 是故事的主角，不是与叙述者对话的对象。不要写对 {{user}} 说话的条目，也不要把故事写成与 {{user}} 的对话。\n每次都要用的内容（写法、前提、舞台）写成提示词构成的项目（放在历史之前），不要写成个别附加词典的常驻条目（常驻条目只用于大纲）。\n大纲的单位称为“章”，不要用“段”（展示的文字、写出的项目和词典条目都一样）。\n0. 写法：请用户决定按情节写还是只定走向。若未决定，各用一行说明适合的情况（按情节写：想先定好结构再写时；只定走向：想享受意外展开时）并询问。把决定的写法写成提示词构成的项目（名称“写法”）。写作时专心写正文，所以这个项目里也不要写向用户询问选择或行动（用户会在需要时给出指示）。\n1. 前提：根据线索，提出 3～4 个方向不同的故事前提（每个 1 句，含主角 {{user}}、愿望和核心冲突），请用户选择。不要写结局。选定的前提写成提示词构成的项目（名称“前提”）。\n2. 人物与舞台：主角是 {{user}}，不要另设主角。设计另外 2～4 个主要人物（姓名、角色、愿望、弱点、一句说话示例）和舞台（地点、时代、规则）。舞台写成提示词构成的项目（名称“舞台”），人物写成以姓名为关键词的个别附加词典条目（不设为常驻）。不使用当前状况栏。\n3. 大纲：按用户选择的故事结构（没有则用起承转合）给出各章，确认每章的目的和章末发生的变化。若只定走向，就把商定的各章逐一写成大纲的条目，到此结束。此时条目正文只写该章的状况、目的和章末发生的变化，不写章内发生的事件。\n4. 情节（仅按情节写时）：为每章给出 2〜4 个细分情节的候选，请用户选择。把选定的情节按写作顺序逐一写成大纲的条目。不写最后一章的结局，由用户决定。",
+        "composition": "5. 提示词构成：写完大纲后，在历史之前添加两个项目。“合著的角色”放入以下文字：{role}\n“大纲的读法”写明：在已启用的章中，最前面的章是故事现在所在的位置，后面的章只作为引入和方向的参考，不写它们的结局。构成中已有相同项目时不添加。\n开始方案的第一句话不是故事中 {{user}} 的行动，而是用户请求从第 1 章开始写的指示（例：“请从第 1 章开始写。”）。"
+      },
+      "pending": "正在制作构成方案",
+      "invalid": "无法读取此方案",
+      "before": "更改前",
+      "after": "更改后",
+      "reverted": "已撤销",
+      "notApplied": "未应用",
+      "revert": "撤销",
+      "dropped": {
+        "other": "已省略 {count} 处无法读取的内容"
+      },
+      "untitled": "构成方案",
+      "targets": {
+        "item": "项目“{name}”",
+        "newItem": "新项目“{name}”",
+        "replaceItem": "改写项目“{name}”",
+        "prefill": "预填充",
+        "character": "卡片字段“{field}”",
+        "removeItem": "删除项目“{name}”",
+        "dictionaryAdd": "{book}的新条目“{keys}”",
+        "dictionaryReplace": "改写{book}的条目“{keys}”",
+        "dictionaryUpdate": "修改{book}的第 {entry} 条“{title}”",
+        "dictionaryRemove": "删除{book}的第 {entry} 条“{title}”"
+      },
+      "fields": {
+        "name": "助手名",
+        "description": "角色描述",
+        "personality": "性格摘要",
+        "scenario": "当前状况",
+        "mesExample": "对话示例",
+        "firstMes": "初始消息"
+      },
+      "constant": "始终插入",
+      "context": "发送的附加信息",
+      "greeting": {
+        "blank": "我们来制作规定智能体行为的提示词构成。\n也可以切换此消息，按照既定用途进行讨论。",
+        "research": "为调查和撰写报告创建构成。\n请告诉我主题、读者、调查深度和输出形式（摘要、比较表、报告）。",
+        "learn": "为学习和讲解创建构成。\n请告诉我想学的内容、目前的理解程度和喜欢的学习方式（讲解、示例、练习题）。",
+        "story": "一起制作共同写故事的构成。由我作为叙述者写叙述文。\n请告诉我类型与文风、主要人物、开场情景等。",
+        "roleplay": "制作与设定好的角色进行角色扮演对话的构成。\n请告诉我登场人物的性格与特点、世界观和开场情景。",
+        "game": "制作以游戏主持人身份推进文字游戏的构成。\n请告诉我规则与世界观、你的角色，以及推进方式（如何给出选项、如何判定）。\n判定使用骰子时，也要决定掷哪种骰子（如 2d6）和成功的标准。在功能标签页中打开“骰子”，应用会用掷出的点数判定。"
+      },
+      "example": {
+        "blank": "我想要一个回答公司内部咨询的助手。语气礼貌，不知道的事就说不知道，回答整理成简短的要点。",
+        "research": "主题是国内电动汽车的普及。读者是一般上班族，深度以了解主要数据和论点为准，输出为比较表和简短报告。",
+        "learn": "我想学统计的基础。高中数学我懂，但统计是第一次学。想先看例子，再做练习题。",
+        "story": "类型是青春题材，文体用第一人称、轻快一些。主人公是不擅长与人交往的高中摄影社二年级学生。从新社员来到社团活动室的春天放学后开始。",
+        "roleplay": "你是咖啡店店主，沉默寡言但很会照顾人的老年男性。舞台是昭和时代商店街上的一家小咖啡店。从下雨的傍晚、身为常客的我走进店里开始。",
+        "game": "世界观是中世纪风格的边境村庄和森林。我是新手冒险者，你是主持人。每回合我从三个选项中选择行动。判定用骰子：掷 2d6 加上能力值，8 以上为成功。"
+      },
+      "book": {
+        "chat": "单独附加词典“{name}”",
+        "chatFirst": "单独附加词典",
+        "global": "共用词典“{name}”",
+        "dialogShow": "{book}（以对话框显示）",
+        "dialogHide": "{book}（关闭对话框）"
+      },
+      "skip": {
+        "notFound": "找不到此编号的项目",
+        "headMismatch": "此编号项目的开头文字不一致",
+        "findCount": "要替换的文字不是恰好一处",
+        "marker": "此项目的内容来自其他地方，无法修改",
+        "noDictionary": "没有此名称的词典",
+        "entryMismatch": "此编号条目的标题不一致",
+        "notAllowed": "此处无法修改"
+      }
+    },
+    "landing": {
+      "title": "对话（LLM）",
+      "summary": "连接本机的 LLM 服务器或外部云服务进行对话。",
+      "start": "使用 LLM",
+      "localName": "LLM 服务器",
+      "localVia": "HTTP（直接）",
+      "cloudName": "外部云服务（如 OpenRouter）",
+      "cloudVia": "HTTPS（直接）",
+      "cloudDetail": "API 密钥只从本设备发送到该服务。费用由该服务收取。",
+      "noteCors": "许多本地 LLM 服务器默认会指示浏览器不处理来自不同 URL 的请求，因此需要通过 CORS 许可设置添加例外。",
+      "noteCorsScope": "建议将 CORS 许可设置限制为只允许本页面的 URL。如果无法限制，请另行确认外部网络无法连接到 LLM 服务器。",
+      "noteListen": "CORS 许可设置并不允许来自其他电脑或互联网的网络访问。那需要扩大监听地址以在网络上公开，风险非常高，除非你具备充分的知识和明确的意图，否则请避免。",
+      "noteSend": "输入的内容和设置会发送到连接的服务器或服务。",
+      "noteCost": "外部云服务按使用量收费。首次连接前，会显示注意事项全文并请求你的同意。",
+      "noteKey": "API 密钥只在页面打开期间持有，不会留存在浏览器中。如需保存，请使用浏览器的密码管理功能。"
+    },
+    "budget": {
+      "title": "要继续向 LLM 发送吗？",
+      "description": "最近 {minutes} 分钟内，输入约 {input} 个 token，输出约 {output} 个 token，远超人能阅读的量。在继续之前，不会发送新的请求。如果这不是预期的行为，请在服务提供方确认使用情况和速率限制。",
+      "resume": "继续",
+      "keepStopped": "保持停止"
+    },
+    "received": {
+      "open": "显示已接收的原始数据",
+      "title": "已接收的内容",
+      "copy": "复制已接收的原始数据",
+      "truncated": "内容过大，已省略中间部分"
+    },
+    "expression": {
+      "open": "表情",
+      "removeTitle": "删除此表情？",
+      "removeMessage": "将从头像中删除表情“{name}”。",
+      "openFor": "编辑 {name} 的表情",
+      "band": {
+        "decide": "确定表情",
+        "decideTitle": "将 {name} 设为对话的当前表情并关闭（双击或按 Enter 也可确定）",
+        "decideUnavailable": "从对话头像打开时可设定当前表情",
+        "toolbar": "确定表情",
+        "filterToolbar": "筛选表情",
+        "filterLabel": "筛选表情"
+      },
+      "setDefault": "将 {name} 设为默认",
+      "isDefault": "{name} 是默认表情",
+      "replaceImage": "替换 {name} 的图片",
+      "remove": "删除",
+      "addFiles": "添加文件",
+      "drop": "拖放以导入表情",
+      "unreadable": "无法读取此头像的表情。",
+      "problem": {
+        "empty": "请输入标签。",
+        "tooLong": "请不超过 40 个字符。",
+        "duplicate": "已有其他表情使用此标签。"
+      },
+      "skipped": "已跳过：{names}",
+      "nothingImported": "没有可导入的表情。",
+      "saveFailed": "无法保存表情。",
+      "card": {
+        "title": "头像表情",
+        "hint": "根据回复切换对话头像的表情。",
+        "method": "选择方式",
+        "tool": "工具",
+        "semantic": "近似判定",
+        "toolHint": "LLM 在回复时一并选择表情。需要支持工具调用的模型。",
+        "semanticHint": "根据收到的回复与各标签的语义接近程度选择。",
+        "needSemantic": "启用近似判定卡片后即可使用。"
+      }
+    },
+    "dice": {
+      "pending": "掷骰：{notation}",
+      "rolled": "{notation} → {faces}",
+      "withPurpose": "{purpose}：{rolled}",
+      "invalid": "无法读取要掷的骰子",
+      "judgement": "判定 {total}({modifier}) / {target}  {result}",
+      "success": "成功",
+      "failure": "失败"
+    },
+    "edit": {
+      "read": "参照词典“{name}”",
+      "approve": "确定",
+      "approved": "已参照",
+      "rejected": "已拒绝",
+      "reading": "正在参照…"
+    },
+    "choice": {
+      "fold": "收起",
+      "unfold": "展开",
+      "templates": "模板",
+      "close": "关闭选项",
+      "open": "显示模板",
+      "move": "移动选项",
+      "offered": "选项",
+      "offeredClose": "关闭选项",
+      "offeredMove": "移动选项的对话框",
+      "copyToInput": "复制到消息栏",
+      "stepToggle": "发送此项目",
+      "booksOpen": "显示词典",
+      "bookMove": "移动词典“{name}”的对话框",
+      "bookClose": "关闭词典“{name}”的对话框"
+    },
+    "command": {
+      "purged": "此前的内容不用于推理",
+      "unpurge": "撤销",
+      "hints": "命令候选",
+      "help": {
+        "compact": "总结并压缩聊天记录（可附上总结方式）",
+        "remember": "记住对话中要求记住的事（也可写明要记住的内容）",
+        "purge": "聊天记录仍保留在界面上，但推理时会忽略这些记录（摘要会被清除）",
+        "clear": "清除此聊天的全部记录"
+      },
+      "note": {
+        "cleared": "已清除全部历史记录。",
+        "compacted": "已总结并压缩历史记录。{from}→{to} 字",
+        "nothing": "没有可总结的内容。",
+        "remembered": "已记住：{titles}",
+        "titleSeparator": "、",
+        "undo": "撤销",
+        "open": "打开",
+        "nothingToRemember": "没有需要新记住的内容。",
+        "remembering": "正在记忆…",
+        "rememberFailed": "无法记住。{reason}"
+      },
+      "activeHint": "已选：{command} — {help}",
+      "unknown": "{command} 是不存在的命令。"
+    }
+  },
+  "gateway": {
+    "entry": {
+      "title": "设置 API 密钥",
+      "submit": "连接",
+      "invalidUrl": "请输入以 http:// 或 https:// 开头的基础 URL。",
+      "noOpener": "请从 KisaraUI 的界面打开此窗口。",
+      "checking": "正在确认连接…",
+      "verified": "连接已成功完成。",
+      "authFailed": "API 密钥认证失败。",
+      "verifyFailed": "无法确认连接。",
+      "back": "返回",
+      "close": "关闭"
+    }
+  },
+  "workflowChat": {
+    "busy": "与 LLM 商量（正在回复）",
+    "live": "与 LLM 商量（有对话）",
+    "name": "LLM 面板",
+    "short": "LLM",
+    "inputPlaceholder": "消息（Enter 发送，Shift+Enter 换行，/ 输入命令）",
+    "inputPlaceholderTouch": "消息（/ 输入命令）",
+    "title": "与 LLM 商量",
+    "template": {
+      "blank": {
+        "name": "空对话",
+        "hint": "不发送指示，也不发送工作流的内容，只发送你输入的消息和上方所选的系统提示词。会取消所有勾选。"
+      },
+      "editFlow": {
+        "name": "编辑流程",
+        "hint": "更改节点和应用输入，或创建工作流。会勾选“编辑工具”“此标签页的流程”“节点定义”“模型列表”。",
+        "greeting": "我来帮你编辑流程。请告诉我要更改的地方，或想创建的工作流。",
+        "example": "在保存图像之前加入放大 2 倍的节点"
+      },
+      "consultPrompt": {
+        "name": "商量提示词",
+        "hint": "让 LLM 阅读此标签页的提示词，商量如何改进。会勾选“编辑工具”“此标签页的流程”“输入的值”。",
+        "greeting": "我们来商量提示词。请告诉我想生成的图像，或当前提示词中想改进的地方。",
+        "example": "改成傍晚逆光、有纵深感的构图"
+      }
+    },
+    "systemPrompt": {
+      "none": "(system prompt)",
+      "label": "系统提示词模板",
+      "hint": "将所选模板的正文放在此标签页对话的开头发送给 LLM。不会更改生成设置。",
+      "empty": "还没有模板。在 LLM 对话标签页的“参数”中保存系统提示词后即可选择。"
+    },
+    "clear": "清空对话",
+    "close": "关闭 LLM 面板",
+    "waiting": "与 LLM 商量（等待确认是否继续）",
+    "imageTab": "请选择工作流标签页后使用。",
+    "confirmClear": {
+      "title": "要清空此对话吗？",
+      "description": "将删除此标签页与 LLM 的对话。未确认的变更方案也会被丢弃。"
+    },
+    "confirmClose": "此标签页有 LLM 的变更方案。关闭后将被丢弃。",
+    "intro": "如需编辑工作流，请使用输入框上方的“编辑流程”或“商量提示词”，编辑工具会预先设好。",
+    "scopes": {
+      "name": "可发送给 LLM 的范围",
+      "wanted": "LLM 请求了此范围",
+      "flow": "此标签页的流程",
+      "otherTabs": "其他标签页",
+      "values": "输入的值",
+      "definitions": "节点定义",
+      "models": "模型列表",
+      "hint": {
+        "flow": "每次发言时，一并发送此标签页当前的节点、标题、连线、分组、应用输入以及输入的值。不包含多行文本。",
+        "otherTabs": "发送其他工作流标签页的名称和流程。即使选择了“输入的值”，也不包含多行文本。",
+        "values": "发送此标签页的流程时，也包含提示词等多行文本。",
+        "definitions": "发送所连接 ComfyUI 的节点名称、输入和输出。",
+        "models": "发送输入选项中的模型文件名。不发送图像等文件的列表。"
+      }
+    },
+    "tokens": {
+      "ofLimit": "约 {count} / {limit} token",
+      "noLimit": "约 {count} token（上限未知）"
+    },
+    "sentContent": {
+      "open": "发送内容",
+      "request": "下一次请求",
+      "onLookup": "选择“此标签页的流程”后，当前流程也会包含在上面的请求中。以下是已勾选范围的内容。LLM 获取信息时，只在上限内发送其请求的部分。",
+      "flow": "此标签页的流程",
+      "otherTabs": "其他标签页",
+      "definitions": "节点定义（种类列表）",
+      "models": "模型列表（已获取的部分）",
+      "none": "无",
+      "noModels": "尚未获取。LLM 获取节点定义时，也会获取该节点的选项并发送。"
+    },
+    "held": {
+      "text": "自动续接次数已用完。要继续吗？",
+      "go": "继续（再 {count} 次）",
+      "end": "到此为止"
+    },
+    "running": "运行中…",
+    "notRun": "未执行",
+    "amount": "发送约 {count} 个 token",
+    "omitted": "因上限省略 {count} 项",
+    "denied": "未获许可而未发送：{scopes}",
+    "showNode": "显示节点",
+    "failedCount": "{count} 项未应用",
+    "edit": {
+      "untitled": "编辑工作流"
+    },
+    "lookup": {
+      "title": "获取信息 {count} 项",
+      "workflow": "整个工作流",
+      "nodes": "节点 {nodes}",
+      "tabs": "其他标签页的列表",
+      "otherTab": "其他标签页的工作流",
+      "search": "搜索节点：{query}",
+      "definition": "{name} 的定义",
+      "unreadable": "无法读取的请求"
+    },
+    "unknownNode": "已不存在的节点",
+    "applied": "{action}（{node}）",
+    "failed": "{action}：{reason}",
+    "refused": "未执行任何操作：{reason}",
+    "action": {
+      "addNode": "添加节点",
+      "removeNode": "删除节点",
+      "setInput": "更改值",
+      "setNode": "更改节点",
+      "moveNode": "移动节点",
+      "connect": "连接",
+      "disconnect": "断开连接",
+      "group": "分组",
+      "setGroup": "更改分组",
+      "ungroup": "取消分组",
+      "addAppInput": "添加应用输入",
+      "removeAppInput": "移除应用输入",
+      "setAppInput": "更改应用输入",
+      "unknown": "未知操作"
+    },
+    "error": {
+      "unreadable": "无法读取操作",
+      "missing_field": "缺少字段",
+      "unknown_node": "没有该节点",
+      "unknown_class": "所连接端没有该节点",
+      "unknown_input": "没有该输入",
+      "unknown_output": "没有该输出",
+      "unknown_group": "没有该分组",
+      "bad_ref": "引用名称无法使用",
+      "input_is_linked": "该输入已连线",
+      "input_needs_link": "该输入只能连线",
+      "input_unresolved": "无法确定输入",
+      "not_app_input": "不是应用输入",
+      "already_app_input": "已是应用输入",
+      "app_input_unavailable": "无法设为应用输入",
+      "wrong_value_type": "值类型不符",
+      "out_of_range": "超出范围",
+      "not_an_option": "不在选项中",
+      "options_unavailable": "无法获取选项",
+      "type_mismatch": "类型不匹配",
+      "makes_cycle": "会形成循环",
+      "crosses_subgraph": "跨越了 subgraph",
+      "not_linked": "没有连线",
+      "unknown_mode": "未知模式",
+      "unknown_color": "无法识别的颜色",
+      "nothing_changed": "没有变化"
+    },
+    "tools": {
+      "edit": "编辑工具",
+      "editHint": "发送 LLM 制作变更方案所用工具（编辑工作流、新建工作流）的定义。未勾选时，LLM 无法制作变更方案。"
+    }
+  },
+  "proposal": {
+    "region": "变更方案",
+    "isNew": "新工作流：{name}",
+    "counts": "新增 {added}、更改 {changed}、删除 {removed}",
+    "previous": "上一处更改",
+    "next": "下一处更改",
+    "problems": "剩余问题 {count} 个",
+    "accept": "允许",
+    "acceptHint": "将此节点的更改应用到工作流。连接到其输入的新增节点也会一并应用。",
+    "acceptLabel": "允许 {node} 的更改",
+    "accepted": "已应用 {nodes} 的更改。",
+    "oldValue": "原值",
+    "discard": "丢弃",
+    "confirm": "确认",
+    "locked": "确认或丢弃后即可编辑。",
+    "lockedRun": "确认或丢弃变更方案后即可运行。",
+    "receiving": "回复结束后可以确认。",
+    "changedMeanwhile": "工作流在方案生成后已更改，因此未应用。",
+    "done": "已应用变更方案。",
+    "kind": {
+      "added": "新增",
+      "changed": "更改",
+      "removed": "删除",
+      "moved": "移动"
+    },
+    "none": "无"
+  }
+}

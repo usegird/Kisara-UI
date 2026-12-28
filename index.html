@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KisaraUI</title>
+    <meta name="description" data-t-content="app.welcome.about" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KisaraUI" />
+    <meta property="og:title" content="KisaraUI" />
+    <meta property="og:description" data-t-content="app.welcome.about" content="" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="stylesheet" href="/src/welcome/welcome.css" />
+    <script type="module" src="/src/welcome/main.ts"></script>
+  </head>
+  <body class="welcome-body">
+    <header class="welcome-header">
+      <h1 class="text-lg font-semibold" data-t="app.welcome.title"></h1>
+    </header>
+    <main class="welcome-main">
+      <section id="welcome-shots" data-t-aria-label="app.welcome.shots">
+        <div
+          role="group"
+          tabindex="0"
+          data-shots
+          class="welcome-track"
+          data-t-aria-label="app.welcome.shots"
+        >
+          <ul>
+            <template data-capture-list></template>
+          </ul>
+        </div>
+        <div hidden data-zoom aria-hidden="true" class="welcome-zoom">
+          <button
+            type="button"
+            tabindex="-1"
+            data-zoom-close
+            class="welcome-zoom-close"
+            data-t-aria-label="common.close"
+          >
+            <i data-icon="x" class="size-4"></i>
+          </button>
+        </div>
+      </section>
+      <div class="welcome-columns">
+        <div class="flex min-w-0 flex-col gap-8">
+          <section aria-labelledby="welcome-about" class="flex flex-col gap-2">
+            <h2
+              id="welcome-about"
+              class="text-base font-semibold"
+              data-t="app.welcome.aboutHeading"
+            ></h2>
+            <p class="text-muted-foreground pl-4" data-t="app.welcome.about"></p>
+          </section>
+          <section aria-labelledby="welcome-uses" class="flex flex-col gap-2">
+            <h2
+              id="welcome-uses"
+              class="text-base font-semibold"
+              data-t="app.welcome.usesHeading"
+            ></h2>
+            <dl class="flex flex-col gap-2">
+              <div>
+                <dt class="mt-[3px] font-medium" data-t="app.welcome.useChatName"></dt>
+                <dd class="text-muted-foreground pl-4" data-t="app.welcome.useChat"></dd>
+              </div>
+              <div>
+                <dt class="mt-[3px] font-medium" data-t="app.welcome.useImageName"></dt>
+                <dd class="text-muted-foreground pl-4" data-t="app.welcome.useImage"></dd>
+              </div>
+            </dl>
+          </section>
+          <section aria-labelledby="welcome-features" class="flex flex-col gap-2">
+            <h2
+              id="welcome-features"
+              class="text-base font-semibold"
+              data-t="app.welcome.featuresHeading"
+            ></h2>
+            <dl class="flex flex-col gap-2">
+              <div>
+                <dt class="mt-[3px] font-medium" data-t="app.welcome.featureBrowserName"></dt>
+                <dd class="text-muted-foreground pl-4" data-t="app.welcome.featureBrowser"></dd>
+              </div>
+              <div>
+                <dt class="mt-[3px] font-medium" data-t="app.welcome.featurePrivacyName"></dt>
+                <dd class="text-muted-foreground pl-4">
+                  <span data-t="app.welcome.featurePrivacy"></span
+                  ><span class="text-xs" data-t="app.welcome.systemLink"
+                    ><template data-part="link"
+                      ><button
+                        type="button"
+                        class="agreement-link"
+                        data-open="welcome-system"
+                        data-t="app.welcome.system"
+                      ></button></template
+                  ></span>
+                </dd>
+              </div>
+              <div>
+                <dt class="mt-[3px] font-medium" data-t="app.welcome.featureCraftName"></dt>
+                <dd class="text-muted-foreground pl-4" data-t="app.welcome.featureCraft"></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+        <div class="welcome-side">
+          <section class="welcome-panel" aria-labelledby="welcome-start">
+            <h2 id="welcome-start" class="mb-3 text-base font-semibold" data-t="terms.accept"></h2>
+            <div class="flex flex-col gap-3 text-xs">
+              <p hidden data-revised data-t="terms.revisedSummary" data-params="date:termsDate"></p>
+              <p data-t="terms.landingSummary">
+                <template data-part="terms"
+                  ><button
+                    type="button"
+                    class="agreement-link"
+                    data-open="terms-view"
+                    data-t="terms.title"
+                  ></button></template
+                ><template data-part="privacy"
+                  ><button
+                    type="button"
+                    class="agreement-link"
+                    data-open="privacy-view"
+                    data-t="privacy.title"
+                  ></button
+                ></template>
+              </p>
+              <div class="flex items-center gap-2 has-disabled:opacity-50">
+                <input
+                  type="checkbox"
+                  id="notice-check"
+                  data-t-aria-label="terms.noticeCheckLabel"
+                />
+                <span data-t="terms.noticeCheck"
+                  ><template data-part="notice"
+                    ><button
+                      type="button"
+                      class="agreement-link"
+                      data-open="usage-notice-view"
+                      data-t="terms.noticeTitle"
+                    ></button></template
+                ></span>
+              </div>
+              <label class="flex items-start gap-2 has-disabled:opacity-50">
+                <input type="checkbox" id="consent-check" class="mt-0.5" />
+                <span data-t="terms.consent"></span>
+              </label>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" class="welcome-start" data-start="chat" disabled>
+                  <i data-icon="bot" class="size-5"></i>
+                  <span data-t="app.welcome.startChat"></span>
+                </button>
+                <button type="button" class="welcome-start" data-start="workflow" disabled>
+                  <i data-icon="workflow" class="size-5"></i>
+                  <span data-t="app.welcome.startWorkflow"></span>
+                </button>
+                <button
+                  type="button"
+                  class="welcome-start col-span-2"
+                  data-start="resume"
+                  data-t="app.welcome.resume"
+                  hidden
+                  disabled
+                ></button>
+              </div>
+            </div>
+          </section>
+          <section class="flex flex-col gap-2 max-lg:order-first" aria-labelledby="welcome-pricing">
+            <h2
+              id="welcome-pricing"
+              class="text-base font-semibold"
+              data-t="app.welcome.pricingHeading"
+            ></h2>
+            <div
+              class="text-muted-foreground flex flex-col gap-1 pl-4"
+              data-lines="app.welcome.pricing"
+            ></div>
+            <div class="mt-5.75 flex flex-wrap gap-2">
+              <a
+                class="welcome-link"
+                href="__GUIDE_URL__"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-icon="book-open" class="size-4"></i>
+                <span data-t="app.welcome.guide"></span>
+              </a>
+              <a
+                class="welcome-link"
+                href="https://github.com/usegird/Kisara-UI"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <i data-icon="code-xml" class="size-4"></i>
+                <span data-t="app.welcome.source"></span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <dialog
+      id="welcome-system"
+      class="welcome-dialog theme-light"
+      aria-labelledby="welcome-system-title"
+    >
+      <div class="welcome-dialog-header">
+        <h2
+          id="welcome-system-title"
+          class="min-w-0 truncate text-sm font-semibold"
+          data-t="app.welcome.system"
+        ></h2>
+        <button
+          type="button"
+          class="welcome-dialog-close"
+          data-close
+          data-t-aria-label="common.close"
+        >
+          <i data-icon="x" class="size-4"></i>
+        </button>
+      </div>
+      <div class="bg-figure-bg min-h-0 flex-1 overflow-y-auto text-sm">
+        <figure class="route-figure">
+          <svg aria-hidden="true" class="absolute size-0">
+            <filter id="route-figure-sketch">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.04"
+                numOctaves="2"
+                seed="7"
+                result="n"
+              />
+              <feDisplacementMap
+                in="SourceGraphic"
+                in2="n"
+                scale="3"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </svg>
+          <ul class="flex gap-3 border-x-2 border-transparent px-3 sm:gap-4">
+            <li class="flex min-w-0 flex-1 flex-col gap-1">
+              <div class="route-box flex-1">
+                <span aria-hidden="true" class="sketch-line"></span>
+                <i data-icon="server" class="route-mark text-figure-host-ink"></i>
+                <div class="min-w-0 self-center">
+                  <p
+                    class="font-medium [overflow-wrap:anywhere]"
+                    data-t="app.landing.hostName"
+                    data-params="url:pageUrl"
+                  ></p>
+                  <p class="text-figure-muted text-xs" data-t="app.landing.hostDetail"></p>
+                </div>
+              </div>
+              <div class="route-connector">
+                <i data-icon="arrow-down" class="text-figure-arrow size-4 shrink-0"></i>
+                <span data-t="app.landing.hostVia"></span>
+              </div>
+            </li>
+            <li class="flex min-w-0 flex-1 flex-col gap-1">
+              <div class="route-box flex-1">
+                <span aria-hidden="true" class="sketch-line"></span>
+                <i data-icon="cloud" class="route-mark text-figure-cloud-ink"></i>
+                <div class="min-w-0 self-center">
+                  <p
+                    class="font-medium [overflow-wrap:anywhere]"
+                    data-t="llm.landing.cloudName"
+                  ></p>
+                  <p class="text-figure-muted text-xs" data-t="llm.landing.cloudDetail"></p>
+                </div>
+              </div>
+              <div class="route-connector">
+                <i data-icon="arrow-up-down" class="text-figure-arrow size-4 shrink-0"></i>
+                <span data-t="llm.landing.cloudVia"></span>
+              </div>
+            </li>
+          </ul>
+          <div role="group" aria-labelledby="route-device" class="route-device">
+            <span aria-hidden="true" class="sketch-line sketch-line-device"></span>
+            <p id="route-device" class="flex items-center gap-1.5 text-xs font-semibold">
+              <i data-icon="laptop" class="size-4"></i>
+              <span data-t="app.landing.localDevice"></span>
+            </p>
+            <div class="route-box route-box-browser">
+              <span aria-hidden="true" class="sketch-line"></span>
+              <i data-icon="app-window" class="route-mark text-figure-ink"></i>
+              <div class="min-w-0 self-center">
+                <p
+                  class="font-medium [overflow-wrap:anywhere]"
+                  data-t="app.landing.browserName"
+                ></p>
+                <p class="text-figure-muted text-xs" data-t="app.landing.browserDetail"></p>
+              </div>
+            </div>
+            <ul class="flex gap-3 sm:gap-4">
+              <li class="flex min-w-0 flex-1 flex-col gap-1">
+                <div class="route-connector">
+                  <i data-icon="arrow-up-down" class="text-figure-arrow size-4 shrink-0"></i>
+                  <span data-t="llm.landing.localVia"></span>
+                </div>
+                <div class="route-box">
+                  <span aria-hidden="true" class="sketch-line"></span>
+                  <i data-icon="bot" class="route-mark text-figure-local-ink"></i>
+                  <div class="min-w-0 self-center">
+                    <p
+                      class="font-medium [overflow-wrap:anywhere]"
+                      data-t="llm.landing.localName"
+                    ></p>
+                  </div>
+                </div>
+              </li>
+              <li class="flex min-w-0 flex-1 flex-col gap-1">
+                <div class="route-connector">
+                  <i data-icon="arrow-up-down" class="text-figure-arrow size-4 shrink-0"></i>
+                  <span data-t="comfy.landing.routeVia"></span>
+                </div>
+                <div class="route-box">
+                  <span aria-hidden="true" class="sketch-line"></span>
+                  <i data-icon="workflow" class="route-mark text-figure-local-ink"></i>
+                  <div class="min-w-0 self-center">
+                    <p
+                      class="font-medium [overflow-wrap:anywhere]"
+                      data-t="comfy.landing.routeName"
+                    ></p>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </dialog>
+
+    <dialog
+      id="terms-view"
+      class="welcome-dialog welcome-dialog-wide"
+      aria-labelledby="terms-view-title"
+    >
+      <div class="welcome-dialog-header">
+        <h2
+          id="terms-view-title"
+          class="min-w-0 truncate text-sm font-semibold"
+          data-t="terms.title"
+        ></h2>
+        <button
+          type="button"
+          class="welcome-dialog-close"
+          data-close
+          data-t-aria-label="common.close"
+        >
+          <i data-icon="x" class="size-4"></i>
+        </button>
+      </div>
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="terms-view-title"
+        class="welcome-dialog-body"
+      >
+        <div class="document-text">
+          <div class="contents" data-legal="terms"></div>
+          <p
+            class="mt-2"
+            data-t="terms.version"
+            data-params="revision:termsRevision,date:termsDate"
+          ></p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog
+      id="privacy-view"
+      class="welcome-dialog welcome-dialog-wide"
+      aria-labelledby="privacy-view-title"
+    >
+      <div class="welcome-dialog-header">
+        <h2
+          id="privacy-view-title"
+          class="min-w-0 truncate text-sm font-semibold"
+          data-t="privacy.title"
+        ></h2>
+        <button
+          type="button"
+          class="welcome-dialog-close"
+          data-close
+          data-t-aria-label="common.close"
+        >
+          <i data-icon="x" class="size-4"></i>
+        </button>
+      </div>
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="privacy-view-title"
+        class="welcome-dialog-body"
+      >
+        <div class="document-text">
+          <div class="contents" data-legal="privacy"></div>
+          <p class="mt-2" data-t="privacy.version" data-params="date:privacyDate"></p>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="usage-notice-view" class="welcome-dialog" aria-labelledby="usage-notice-view-title">
+      <div class="welcome-dialog-header">
+        <h2
+          id="usage-notice-view-title"
+          class="min-w-0 truncate text-sm font-semibold"
+          data-t="terms.noticeTitle"
+        ></h2>
+        <button
+          type="button"
+          class="welcome-dialog-close"
+          data-close
+          data-t-aria-label="common.close"
+        >
+          <i data-icon="x" class="size-4"></i>
+        </button>
+      </div>
+      <div
+        tabindex="0"
+        role="region"
+        aria-labelledby="usage-notice-view-title"
+        class="welcome-dialog-body"
+      >
+        <div class="document-text">
+          <div class="contents" data-lines="terms.noticeIntro"></div>
+          <p class="mt-2 font-medium" data-t="terms.conditionsHeading"></p>
+          <ul class="list-disc pl-5">
+            <li data-t="terms.condition3"></li>
+            <li data-t="terms.notice1"></li>
+            <li data-t="terms.condition2"></li>
+            <li data-t="terms.noticeAi2"></li>
+            <li data-t="terms.condition4"></li>
+          </ul>
+          <p class="mt-2 font-medium" data-t="terms.noticeAiHeading"></p>
+          <ul class="list-disc pl-5">
+            <li data-t="terms.noticeAi1"></li>
+            <li data-t="terms.noticeAi3"></li>
+            <li data-t="terms.noticeAi4"></li>
+          </ul>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <button
+            type="button"
+            id="notice-confirm"
+            class="welcome-primary"
+            data-t="terms.noticeConfirm"
+          ></button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
