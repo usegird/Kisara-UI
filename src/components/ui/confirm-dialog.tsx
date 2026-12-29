@@ -1,5 +1,5 @@
 import { AlertDialog } from '@base-ui/react/alert-dialog';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { useModalPlacement } from '@/components/ui/dialog';
 import { dialogButton } from '@/components/ui/dialog-button';
@@ -49,6 +49,10 @@ function useConfirmOffset(open: boolean): {
   return { offset, move };
 }
 
+function ignoreHeldEnter(event: React.KeyboardEvent): void {
+  if (event.repeat && event.key === 'Enter') event.preventDefault();
+}
+
 export function ConfirmDialog({
   open,
   title,
@@ -70,6 +74,7 @@ export function ConfirmDialog({
   });
   const { container, backdropClassName, popupClassName, popupRef } = placement;
   const { offset, move } = useConfirmOffset(open);
+  const confirmButton = useRef<HTMLButtonElement>(null);
   const chrome: DialogChrome = { ...placement.chrome, move };
 
   return (
@@ -83,6 +88,7 @@ export function ConfirmDialog({
         <AlertDialog.Backdrop className={backdropClassName} />
         <AlertDialog.Popup
           ref={popupRef}
+          initialFocus={confirmButton}
           className={popupClassName}
           style={{ transform: `translate(${String(offset.x)}px, ${String(offset.y)}px)` }}
         >
@@ -103,9 +109,11 @@ export function ConfirmDialog({
                   {cancelLabel}
                 </AlertDialog.Close>
                 <button
+                  ref={confirmButton}
                   type="button"
                   className={dialogButton({ tone: 'primary' })}
                   onClick={onConfirm}
+                  onKeyDown={ignoreHeldEnter}
                 >
                   {confirmLabel}
                 </button>

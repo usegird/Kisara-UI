@@ -29,7 +29,7 @@ If you cannot connect to the LLM, or if you send a message and get no reply, the
 | "Connected - no model list (type the model name)" | The connection succeeded, but the server returned no model list | With a local LLM server, download a model, then click "Reconnect". With a server that does not provide a list, type the model name in the "Choose a model" dialog |
 | "Not sent, because you have not yet agreed to the notice on connecting to external cloud services. …" | You have not agreed to the "Notice on external cloud services" | Connect again in the "Connect to an LLM" dialog, read the notice that appears, and click "Agree and connect" |
 
-The API key is kept only while the browser tab is open. After you close the browser tab, enter it again from "Set API key".
+The API key is kept only while the page is open. After you reload the page or close the browser tab, enter it again from "Set API key".
 
 ## The reply stops partway or fails with an error
 

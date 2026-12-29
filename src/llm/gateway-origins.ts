@@ -7,7 +7,7 @@ const SPLIT =
 
 export const GATEWAY_ORIGIN: string = SPLIT?.gateway ?? globalThis.location.origin;
 
-export const APP_ORIGIN: string = SPLIT?.app ?? globalThis.location.origin;
+const APP_ORIGIN: string = SPLIT?.app ?? globalThis.location.origin;
 
 export function isAppOrigin(origin: string): boolean {
   return origin === APP_ORIGIN;

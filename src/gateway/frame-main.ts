@@ -1,4 +1,3 @@
-import { safeStorage } from '@/lib/safe-storage';
 import { installTrustedTypes } from '@/lib/trusted-types';
 import { createLlmClient } from '@/llm/client';
 import { serveGateway } from '@/llm/gateway-frame';
@@ -16,5 +15,4 @@ serveGateway({
       pageProtocol: () => globalThis.location.protocol,
       keyOf,
     }),
-  storage: safeStorage('session'),
 });

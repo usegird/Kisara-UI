@@ -23,7 +23,13 @@ import { lookupEntry } from '../src/i18n/catalog-shape.ts';
 import { LOCALES, SOURCE_LOCALE } from '../src/i18n/locales.ts';
 import { expandCaptures } from '../src/welcome/captures.ts';
 import { fillWelcome } from '../src/welcome/fill.ts';
-import { buildRobots, buildSeoHead, buildSitemap, normalizeSiteUrl } from '../src/welcome/seo.ts';
+import {
+  buildRobots,
+  buildSeoHead,
+  buildSitemap,
+  normalizeSiteUrl,
+  type LocalizedPath,
+} from '../src/welcome/seo.ts';
 import type { Deployment } from './deployment.ts';
 
 const ICONS: Readonly<Record<string, LucideIcon>> = {
@@ -44,7 +50,11 @@ export const SOURCE_HTML_LANG = '<html lang="en">';
 
 const ASSET_MARK = /__VITE_ASSET__([\w$]+)__(?:\$_(.*?)__)?/g;
 
-export function welcomePages(root: string, deployment: Deployment | null): Plugin[] {
+export function welcomePages(
+  root: string,
+  deployment: Deployment | null,
+  documents: readonly (readonly LocalizedPath[])[],
+): Plugin[] {
   const entry = resolve(root, 'index.html');
   let unfilled: string | null = null;
   const captures: Plugin = {
@@ -79,7 +89,8 @@ export function welcomePages(root: string, deployment: Deployment | null): Plugi
         const site = siteUrlOf(deployment);
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(site) });
         if (site !== null) {
-          this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap(site) });
+          const source = buildSitemap(site, documents);
+          this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source });
         }
       },
     },

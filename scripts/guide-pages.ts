@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 
 import { LOCALES, SOURCE_LOCALE } from '../src/i18n/locales.ts';
 import { GUIDE_LOCALES, guidePathOf, welcomePathOf } from '../src/welcome/paths.ts';
-import { normalizeSiteUrl } from '../src/welcome/seo.ts';
+import { buildLanguageLinks, normalizeSiteUrl, type LocalizedPath } from '../src/welcome/seo.ts';
 import { headingIdsOf, renderMarkdown, type GuideHeading } from './guide-markdown.ts';
 import { imageSizeOf } from './image-size.ts';
 import { messageOf, SOURCE_HTML_LANG, withAssetNames } from './welcome-pages.ts';
@@ -90,14 +90,29 @@ export function renderGuide(
   siteUrl: string | undefined,
 ): { pages: readonly GuidePage[]; images: UsedImages } {
   const used: UsedImages = new Set();
-  const pages = GUIDE_LOCALES.flatMap((code) => {
-    const names = readContents(root, code).flatMap(({ pages: own }) => own.map(({ name }) => name));
-    return [CONTENTS, ...names].map((name) => ({
+  const pages = GUIDE_LOCALES.flatMap((code) =>
+    pageNamesOf(root, code).map((name) => ({
       fileName: `${addressOf(code, name).slice(1)}index.html`,
       html: fillGuidePage(root, template, { code, name, siteUrl, used }),
-    }));
-  });
+    })),
+  );
   return { pages, images: used };
+}
+
+export function listGuidePaths(root: string): readonly (readonly LocalizedPath[])[] {
+  const names = new Set(GUIDE_LOCALES.flatMap((code) => pageNamesOf(root, code)));
+  return [...names].map((name) => localizedPathsOf(root, name)).filter(({ length }) => length > 0);
+}
+
+function localizedPathsOf(root: string, name: string): readonly LocalizedPath[] {
+  return GUIDE_LOCALES.filter(
+    (code) => existsSync(pathOf(root, code, name)) && pageNamesOf(root, code).includes(name),
+  ).map((code) => ({ code, path: addressOf(code, name) }));
+}
+
+function pageNamesOf(root: string, code: string): readonly string[] {
+  const names = readContents(root, code).flatMap(({ pages }) => pages.map(({ name }) => name));
+  return [CONTENTS, ...names];
 }
 
 function fillEntry(root: string, template: string): string {
@@ -131,7 +146,6 @@ function fillGuidePage(
   });
   assertLinks(root, language, name, source);
   const title = /^# (.+)$/m.exec(source)?.[1] ?? name;
-  const site = translated ? normalizeSiteUrl(page.siteUrl) : null;
   const notice = translated ? '' : `<p class="guide-note">${text('untranslated')}</p>`;
   const chapters = readContents(root, code);
   const body =
@@ -148,12 +162,10 @@ function fillGuidePage(
     description: descriptionOf(source),
     body,
   });
-  const robots = translated ? '' : '<meta name="robots" content="noindex" />';
-  const canonical =
-    site === null
-      ? ''
-      : `<link rel="canonical" href="${escapeHtml(site + addressOf(code, name))}" />`;
-  return filled.replace('</head>', () => `${robots}${canonical}</head>`);
+  const marks = translated
+    ? buildLanguageLinks(normalizeSiteUrl(page.siteUrl), code, localizedPathsOf(root, name))
+    : '<meta name="robots" content="noindex" />';
+  return filled.replace('</head>', () => `${marks}</head>`);
 }
 
 function fillTemplate(
@@ -304,7 +316,8 @@ function nativeNameOf(code: string): string {
 }
 
 function descriptionOf(source: string): string {
-  const paragraph = source.split(/\n\s*\n/).find((block) => /^[^#!|\-\d*\s]/.test(block)) ?? '';
+  const paragraph =
+    source.split(/\n\s*\n/).find((block) => /^(?!\d+\. )[^#!|\-*\s]/.test(block)) ?? '';
   return paragraph.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/[`*]/g, '');
 }
 

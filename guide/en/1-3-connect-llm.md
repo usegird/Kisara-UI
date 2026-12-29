@@ -36,7 +36,7 @@ CORS is a mechanism by which a server's settings tell the browser whether to blo
 5. When "Connected successfully." appears, click "Close"
 6. Back in the "Connect to an LLM" dialog, make sure that "API key verified" appears to the right of "Set API key", then click "Start a chat"
 
-A window that is separate from KisaraUI itself receives the API key and keeps it only while the browser tab is open. For security, it is not saved in browser storage (the area where sites save their data). To use the same API key next time, save it in your browser's password manager.
+A window that is separate from KisaraUI itself receives the API key and keeps it only while the page is open. For security, it is not saved in browser storage (the area where sites save their data). It is erased when you reload the page or close the browser tab, so enter it again from "Set API key". To use the same API key next time, save it in your browser's password manager.
 
 ## Result
 

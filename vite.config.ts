@@ -10,7 +10,7 @@ import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
 import { deploymentPlugin, readDeployment } from './scripts/deployment.ts';
-import { guidePages } from './scripts/guide-pages.ts';
+import { guidePages, listGuidePaths } from './scripts/guide-pages.ts';
 import { thirdPartyNotices } from './scripts/third-party-notices.ts';
 import { welcomePages } from './scripts/welcome-pages.ts';
 
@@ -104,7 +104,7 @@ export default defineConfig(({ mode }) => {
       ...(gateway
         ? []
         : [
-            ...welcomePages(root, deployment),
+            ...welcomePages(root, deployment, listGuidePaths(root)),
             guidePages(root, deployment?.settings.appOrigin),
           ]),
       ...(gateway ? [gatewayPagesOnly()] : []),

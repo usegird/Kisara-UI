@@ -2831,7 +2831,7 @@
       "noteListen": "The CORS setting does not allow network access from other PCs or the internet. That requires exposing the server on the network by widening the address it listens on, which is very risky, so avoid it unless you have the knowledge and a clear intent.",
       "noteSend": "What you enter and your settings are sent to the server or service you connect to.",
       "noteCost": "External cloud services charge by usage. Before you first connect, the full notice is shown and your agreement is asked.",
-      "noteKey": "Your API key is erased when you close the browser tab. To save it, use your browser's password manager."
+      "noteKey": "Your API key is erased when you reload the page or close the browser tab. To save it, use your browser's password manager."
     },
     "budget": {
       "title": "Continue sending to the LLM?",

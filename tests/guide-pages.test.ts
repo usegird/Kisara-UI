@@ -13,7 +13,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import { headingIdsOf, renderMarkdown } from '../scripts/guide-markdown';
-import { renderGuide } from '../scripts/guide-pages';
+import { listGuidePaths, renderGuide } from '../scripts/guide-pages';
 import { imageSizeOf } from '../scripts/image-size';
 
 const ROOT = process.cwd();
@@ -33,7 +33,12 @@ function pageAt(fileName: string): string {
   return found.html;
 }
 
-function renderUntranslated(): string {
+function alternatesOf(html: string): Map<string, string> {
+  const links = html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)" \/>/g);
+  return new Map([...links].map(([, code = '', url = '']) => [code, url]));
+}
+
+function renderUntranslated(): { html: string; paths: ReturnType<typeof listGuidePaths> } {
   const root = mkdtempSync(join(tmpdir(), 'kisara-guide-'));
   try {
     cpSync(join(ROOT, 'src/i18n/locales'), join(root, 'src/i18n/locales'), { recursive: true });
@@ -43,7 +48,8 @@ function renderUntranslated(): string {
     }
     writeFileSync(join(root, 'guide/ja/1-1-c.md'), '# 題\n\n本文\n');
     const own = renderGuide(root, TEMPLATE, 'https://example.com').pages;
-    return own.find((page) => page.fileName === 'guide/en/1-1-c/index.html')?.html ?? '';
+    const html = own.find((page) => page.fileName === 'guide/en/1-1-c/index.html')?.html ?? '';
+    return { html, paths: listGuidePaths(root) };
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -79,10 +85,49 @@ describe('文書の書き出し', () => {
   });
 
   it('訳の無いページは日本語の本文と断りを出し、検索に出さない', () => {
-    const missing = renderUntranslated();
+    const { html: missing, paths } = renderUntranslated();
     expect(missing).toContain('<article lang="ja">');
     expect(missing).toContain('not available in English yet');
     expect(missing).toContain('content="noindex"');
+    expect(missing).not.toMatch(/rel="(?:canonical|alternate)"/);
+    expect(paths.at(-1)).toEqual([{ code: 'ja', path: '/guide/ja/1-1-c/' }]);
+  });
+
+  it('検索に出す一覧は、書き出す頁と過不足なく一致する', () => {
+    const listed = listGuidePaths(ROOT).flatMap((paths) => paths.map(({ path }) => path));
+    const written = pages
+      .filter(({ html }) => !html.includes('content="noindex"'))
+      .map(({ fileName }) => `/${fileName.replace(/index\.html$/, '')}`);
+    expect([...listed].sort()).toEqual([...written].sort());
+  });
+
+  it('自分を正とし、同じページの英語と日本語が互いを指し、既定は英語にする', () => {
+    for (const page of ['', '1-5-connect-comfyui/']) {
+      const url = (code: string): string => `https://example.com/guide/${code}/${page}`;
+      for (const code of ['en', 'ja']) {
+        const html = pageAt(`guide/${code}/${page}index.html`);
+        expect(html).toContain(`<link rel="canonical" href="${url(code)}" />`);
+        expect(Object.fromEntries(alternatesOf(html))).toEqual({
+          en: url('en'),
+          ja: url('ja'),
+          'x-default': url('en'),
+        });
+      }
+    }
+  });
+
+  it('説明は題の次の段落にする。数字で始まる段落も飛ばさない', () => {
+    const source = readFileSync(join(ROOT, 'guide/ja/4-4-upscale-tour.md'), 'utf8');
+    const lead = source.split(/\r?\n\s*\n/)[1] ?? '';
+    expect(lead).toMatch(/^\d/);
+    expect(pageAt('guide/ja/4-4-upscale-tour/index.html')).toContain(
+      `<meta name="description" content="${lead.slice(0, 10)}`,
+    );
+  });
+
+  it('公開先の URL が無ければ、検索の印を出さない', () => {
+    const [first] = renderGuide(ROOT, TEMPLATE, undefined).pages;
+    expect(first?.html).not.toMatch(/rel="(?:canonical|alternate)"/);
   });
 
   it('訳のあるページはその言語の本文を出し、検索に出す', () => {

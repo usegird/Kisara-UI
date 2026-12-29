@@ -1,4 +1,3 @@
-import { isRecord } from '@/lib/guards';
 import { fail } from '@/llm/client-receive';
 import { normalizeLlmBaseUrl } from '@/llm/endpoints';
 import {
@@ -10,8 +9,6 @@ import {
   type HostMessage,
 } from '@/llm/gateway-protocol';
 import type { LlmPort, LlmResult } from '@/port/llm-port';
-
-const KEYS_STORAGE_NAME = 'kisaraui.gateway.keys';
 
 interface MessageTarget {
   readonly addEventListener: (type: 'message', listener: (event: MessageEvent) => void) => void;
@@ -27,16 +24,10 @@ interface GatewayFrameOptions {
   readonly gatewayOrigin: string;
   readonly target: MessageTarget;
   readonly createClient: (keyOf: (base: string) => string) => LlmPort;
-  readonly storage: KeyStorage;
-}
-
-interface KeyStorage {
-  readonly getItem: (name: string) => unknown;
-  readonly setItem: (name: string, value: string) => void;
 }
 
 export function serveGateway(options: GatewayFrameOptions): void {
-  const keys = loadKeys(options.storage);
+  const keys = new Map<string, string>();
   const entries = new Map<string, EntryWindow>();
   const tickets = new Set<string>();
   const running = new Map<number, AbortController>();
@@ -45,8 +36,6 @@ export function serveGateway(options: GatewayFrameOptions): void {
 
   const send = (message: GatewayMessage): void => host?.postMessage(message);
   const sendKeys = (): void => send({ type: 'keys', urls: [...keys.keys()] });
-  const saveKeys = (): void =>
-    options.storage.setItem(KEYS_STORAGE_NAME, JSON.stringify(Object.fromEntries(keys)));
 
   const onHostMessage = (data: unknown): void => {
     const message = parseHostMessage(data);
@@ -63,7 +52,6 @@ export function serveGateway(options: GatewayFrameOptions): void {
       const base = normalizeLlmBaseUrl(message.baseUrl);
       if (base === null || !keys.delete(base)) return;
       entries.delete(base);
-      saveKeys();
       sendKeys();
       return;
     }
@@ -113,37 +101,10 @@ export function serveGateway(options: GatewayFrameOptions): void {
       return;
     }
     keys.set(base, key.key);
-    saveKeys();
     if (isEntryWindow(event.source)) entries.set(base, event.source);
     sendKeys();
     send({ type: 'keySet', url: base });
   });
-}
-
-export function storeGatewayKey(storage: KeyStorage, baseUrl: string, key: string): boolean {
-  const base = normalizeLlmBaseUrl(baseUrl);
-  if (base === null) return false;
-  const keys = loadKeys(storage).set(base, key);
-  storage.setItem(KEYS_STORAGE_NAME, JSON.stringify(Object.fromEntries(keys)));
-  return true;
-}
-
-function loadKeys(storage: KeyStorage): Map<string, string> {
-  const keys = new Map<string, string>();
-  const text = storage.getItem(KEYS_STORAGE_NAME);
-  if (typeof text !== 'string') return keys;
-  let stored: unknown;
-  try {
-    stored = JSON.parse(text);
-  } catch {
-    return keys;
-  }
-  if (!isRecord(stored)) return keys;
-  for (const [url, key] of Object.entries(stored)) {
-    const base = normalizeLlmBaseUrl(url);
-    if (base !== null && typeof key === 'string' && key.length > 0) keys.set(base, key);
-  }
-  return keys;
 }
 
 function refuseEntry(source: unknown, gatewayOrigin: string): void {

@@ -1,5 +1,4 @@
 import { createEyeIcon } from '@/gateway/entry-icons';
-import { returnWithKey } from '@/gateway/entry-same-tab';
 import { initLocale, t } from '@/i18n';
 import { isLocaleCode } from '@/i18n/locales';
 import { installTrustedTypes } from '@/lib/trusted-types';
@@ -35,7 +34,7 @@ async function start(): Promise<void> {
 function renderEntry(root: HTMLElement, initialUrl: string, ticket: string): void {
   const opener = openerOf();
   root.append(element('h1', t('gateway.entry.title')));
-  if (opener === null ? !import.meta.env.DEV : ticket.length === 0) {
+  if (opener === null || ticket.length === 0) {
     root.append(element('p', t('gateway.entry.noOpener'), 'error'));
     return;
   }
@@ -63,12 +62,7 @@ function renderEntry(root: HTMLElement, initialUrl: string, ticket: string): voi
   (initialUrl.length > 0 ? fields.key : fields.url).focus();
 }
 
-function submit(
-  form: HTMLFormElement,
-  fields: EntryFields,
-  opener: Opener | null,
-  ticket: string,
-): void {
+function submit(form: HTMLFormElement, fields: EntryFields, opener: Opener, ticket: string): void {
   const parsed = parseHttpBaseUrl(fields.url.value);
   const key = fields.key.value.trim();
   if (parsed.kind !== 'ok') {
@@ -77,10 +71,6 @@ function submit(
   }
   if (key.length === 0) {
     fields.key.focus();
-    return;
-  }
-  if (opener === null) {
-    if (import.meta.env.DEV) returnWithKey(parsed.url, key);
     return;
   }
   const checking = element('p', t('gateway.entry.checking'));

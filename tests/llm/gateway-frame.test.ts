@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { serveGateway, storeGatewayKey } from '@/llm/gateway-frame';
+import { serveGateway } from '@/llm/gateway-frame';
 import { CONNECT_TYPE, KEY_TYPE, VERIFIED_TYPE, type GatewayMessage } from '@/llm/gateway-protocol';
 import type { LlmPort } from '@/port/llm-port';
 
@@ -10,7 +10,7 @@ const APP = 'https://app.example';
 const GATEWAY = 'https://gateway.example';
 const BASE = 'https://openrouter.ai/api/v1';
 
-function setup(storage = new Map<string, string>()) {
+function setup() {
   let listener: ((event: MessageEvent) => void) | null = null;
   const parent = {};
   const keyOf: { current: (base: string) => string } = { current: () => '' };
@@ -23,10 +23,6 @@ function setup(storage = new Map<string, string>()) {
     createClient: (lookup) => {
       keyOf.current = lookup;
       return port;
-    },
-    storage: {
-      getItem: (name) => storage.get(name) ?? null,
-      setItem: (name, value) => storage.set(name, value),
     },
   });
   const dispatch = (init: { origin: string; source: unknown; data: unknown; ports?: unknown[] }) =>
@@ -51,7 +47,7 @@ function setup(storage = new Map<string, string>()) {
     dispatch({ origin, source, data: { type: KEY_TYPE, baseUrl: `${BASE}/`, key, ticket } });
     await settle();
   };
-  return { connect, putKey, received, keyOf, listModels, storage };
+  return { connect, putKey, received, keyOf, listModels };
 }
 
 const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -90,7 +86,6 @@ describe('キーを受ける', () => {
     await gateway.putKey(GATEWAY, 'sk-1', entry, 'guessed');
     await settle();
     expect(gateway.keyOf.current(BASE)).toBe('');
-    expect(gateway.storage.size).toBe(0);
     expect(gateway.received).toEqual([{ type: 'keys', urls: [] }]);
     expect(entry.postMessage).toHaveBeenCalledWith(
       { type: VERIFIED_TYPE, outcome: 'failed' },
@@ -98,34 +93,14 @@ describe('キーを受ける', () => {
     );
   });
 
-  it('キーをタブごとの置き場に書き、読み込み直したら戻して本体へ知らせる', async () => {
-    const first = setup();
-    await first.putKey(GATEWAY);
-    const again = setup(first.storage);
-    expect(again.keyOf.current(BASE)).toBe('sk-1');
-    again.connect();
-    await vi.waitFor(() => expect(again.received).toEqual([{ type: 'keys', urls: [BASE] }]));
-  });
-
-  it('置き場へ直に足したキーを、次に始めたときに読む（前のキーは残る）', async () => {
-    const { storage, putKey } = setup();
-    await putKey(GATEWAY);
-    const target = {
-      getItem: (name: string) => storage.get(name) ?? null,
-      setItem: (name: string, value: string) => void storage.set(name, value),
-    };
-    expect(storeGatewayKey(target, 'https://other.example/v1/', 'sk-2')).toBe(true);
-    expect(storeGatewayKey(target, 'not a url', 'sk-3')).toBe(false);
-    const again = setup(storage);
-    expect(again.keyOf.current(BASE)).toBe('sk-1');
-    expect(again.keyOf.current('https://other.example/v1')).toBe('sk-2');
-  });
-
-  it('置き場の形が合わなければ、キーは無いものとして始める', () => {
-    const broken = new Map([['kisaraui.gateway.keys', '{"not-a-url": 1']]);
-    expect(setup(broken).keyOf.current(BASE)).toBe('');
-    const wrong = new Map([['kisaraui.gateway.keys', JSON.stringify({ [BASE]: 3, x: 'k' })]]);
-    expect(setup(wrong).keyOf.current(BASE)).toBe('');
+  it('キーを保存領域に書かず、次に始めたゲートウェイには残らない', async () => {
+    const setItem = vi.fn();
+    vi.stubGlobal('localStorage', { setItem });
+    vi.stubGlobal('sessionStorage', { setItem });
+    await setup().putKey(GATEWAY);
+    expect(setItem).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+    expect(setup().keyOf.current(BASE)).toBe('');
   });
 
   it('本体が返した確かめの結果を、そのキーを送ってきた窓へだけ返す', async () => {
@@ -144,7 +119,7 @@ describe('キーを受ける', () => {
 });
 
 describe('キーを外す', () => {
-  it('本体が求めたベース URL のキーを外し、置き場から消して一覧を送り直す', async () => {
+  it('本体が求めたベース URL のキーを外し、一覧を送り直す', async () => {
     const gateway = setup();
     const host = gateway.connect();
     await gateway.putKey(GATEWAY);
@@ -152,7 +127,6 @@ describe('キーを外す', () => {
     host.postMessage({ type: 'forget', baseUrl: `${BASE}/` });
     await vi.waitFor(() => expect(gateway.received.at(-1)).toEqual({ type: 'keys', urls: [] }));
     expect(gateway.keyOf.current(BASE)).toBe('');
-    expect(setup(gateway.storage).keyOf.current(BASE)).toBe('');
     expect(gateway.received.filter((message) => message.type === 'keys')).toHaveLength(3);
   });
 });
