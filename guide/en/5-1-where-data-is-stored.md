@@ -18,7 +18,7 @@ The ComfyUI user folder is where ComfyUI saves the files of each user. KisaraUI 
 | Records of runs | In the `kisara/history` folder of the ComfyUI user folder, only when "Keep prompt history" is on | When you delete them in the "History" tab, when the number of runs in one session exceeds the limit (from the oldest run), or when you delete them in the "Storage" dialog |
 | Model notes, styles, and tag dictionaries | In the `kisara` folder of the ComfyUI user folder | When you delete them in the "Storage" dialog |
 | Generated images | In the Temp folder or the output folder of ComfyUI. KisaraUI does not save images | Images in the Temp folder: when ComfyUI restarts |
-| API key | Held by a window separate from KisaraUI itself. Not saved in browser storage | When you close the browser tab |
+| API key | The browser's per-tab storage (sessionStorage) | When you close the browser tab |
 | Chats in the LLM pane of an image generation tab (the area in the right column for chatting with the LLM) | Not saved | When you close the tab or reload the page |
 | Logs | Not saved (kept only while the page is open) | When you reload the page |
 

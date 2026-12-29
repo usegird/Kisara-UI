@@ -125,8 +125,8 @@ describe('要求の振り分け', () => {
 });
 
 describe('入力の窓', () => {
-  it('ベース URL と言語を # に入れ、名前を付けずに開く', async () => {
-    const { host, open, reply } = setup();
+  it('ベース URL・言語・合い言葉を # に入れて開き、合い言葉を窓ごとに変えてゲートウェイへ伝える', async () => {
+    const { host, open, sent, reply } = setup();
     const ready = new Promise((resolve) => host.keys.subscribe(() => resolve(null)));
     reply({ type: 'keys', urls: [] });
     await ready;
@@ -138,6 +138,11 @@ describe('入力の窓', () => {
     expect(new URLSearchParams(parsed.hash.slice(1)).get('base')).toBe(BASE);
     expect(new URLSearchParams(parsed.hash.slice(1)).get('lang')).toBe('ja');
     expect(target).toBe('_blank');
+    host.keys.openEntry(BASE);
+    await vi.waitFor(() => expect(sent).toHaveLength(2));
+    const tickets = sent.map((message) => (message.type === 'expectKey' ? message.ticket : ''));
+    expect(new URLSearchParams(parsed.hash.slice(1)).get('ticket')).toBe(tickets[0]);
+    expect(new Set(tickets).size).toBe(2);
   });
 
   it('止められて開けなかったら blocked', async () => {

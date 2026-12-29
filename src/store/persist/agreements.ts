@@ -1,13 +1,14 @@
+import { DEPLOYMENT, HAS_TERMS } from '@/lib/deployment';
 import { finiteNumber, isRecord, parseJsonOrNull } from '@/lib/guards';
 import { safeStorage } from '@/lib/safe-storage';
 
-export const TERMS_REVISION = 1;
+export const TERMS_REVISION: number = DEPLOYMENT?.terms?.revision ?? 0;
 
-export const TERMS_EFFECTIVE_DATE = '2026-10-24';
+export const TERMS_EFFECTIVE_DATE: string = DEPLOYMENT?.terms?.effectiveDate ?? '';
 
-export const PRIVACY_EFFECTIVE_DATE = '2026-10-24';
+export const PRIVACY_EFFECTIVE_DATE: string = DEPLOYMENT?.terms?.privacyEffectiveDate ?? '';
 
-export const NOTICE_REVISION = 2;
+export const NOTICE_REVISION: number = DEPLOYMENT?.noticeRevision ?? 2;
 
 const AGREEMENT_PREFIX = 'kisaraui.agreement.';
 
@@ -57,6 +58,13 @@ export function isAccepted(
   current: number = TERMS_REVISION,
 ): boolean {
   return saved !== null && saved.revision >= current;
+}
+
+export function hasConsented(records: {
+  readonly accepted: TermsAcceptance | null;
+  readonly notice: TermsAcceptance | null;
+}): boolean {
+  return HAS_TERMS ? isAccepted(records.accepted) : isAccepted(records.notice, NOTICE_REVISION);
 }
 
 export function createAcceptance(revision: number): TermsAcceptance {

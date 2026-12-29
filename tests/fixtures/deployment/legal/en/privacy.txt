@@ -1,0 +1,5 @@
+1. Sample
+A sample policy for the tests.
+
+2. Contact
+Use the contact form (https://contact.example.test).

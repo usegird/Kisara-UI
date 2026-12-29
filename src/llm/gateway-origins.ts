@@ -1,12 +1,16 @@
-const PRODUCTION_GATEWAY = 'https://gw.kisara-ui.com';
-const PRODUCTION_APP = 'https://kisara-ui.com';
-const DEV_GATEWAY = 'http://localhost:5186';
-const DEV_APP = /^http:\/\/localhost:\d+$/u;
+import { DEPLOYMENT } from '@/lib/deployment';
 
-export const GATEWAY_ORIGIN: string = import.meta.env.DEV ? DEV_GATEWAY : PRODUCTION_GATEWAY;
+const SPLIT =
+  DEPLOYMENT === null || DEPLOYMENT.gatewayOrigin === null
+    ? null
+    : { app: DEPLOYMENT.appOrigin, gateway: DEPLOYMENT.gatewayOrigin };
+
+export const GATEWAY_ORIGIN: string = SPLIT?.gateway ?? globalThis.location.origin;
+
+export const APP_ORIGIN: string = SPLIT?.app ?? globalThis.location.origin;
 
 export function isAppOrigin(origin: string): boolean {
-  return import.meta.env.DEV ? DEV_APP.test(origin) : origin === PRODUCTION_APP;
+  return origin === APP_ORIGIN;
 }
 
 export const GATEWAY_FRAME_PATH = '/gateway.html';

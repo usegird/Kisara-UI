@@ -104,26 +104,42 @@
         </div>
         <div class="welcome-side">
           <section class="welcome-panel" aria-labelledby="welcome-start">
-            <h2 id="welcome-start" class="mb-3 text-base font-semibold" data-t="terms.accept"></h2>
+            <deploy-if data-has="terms">
+              <h2
+                id="welcome-start"
+                class="mb-3 text-base font-semibold"
+                data-t="terms.accept"
+              ></h2>
+            </deploy-if>
+            <deploy-if data-lacks="terms">
+              <h2 id="welcome-start" class="mb-3 text-base font-semibold" data-t="terms.start"></h2>
+            </deploy-if>
             <div class="flex flex-col gap-3 text-xs">
-              <p hidden data-revised data-t="terms.revisedSummary" data-params="date:termsDate"></p>
-              <p data-t="terms.landingSummary">
-                <template data-part="terms"
-                  ><button
-                    type="button"
-                    class="agreement-link"
-                    data-open="terms-view"
-                    data-t="terms.title"
-                  ></button></template
-                ><template data-part="privacy"
-                  ><button
-                    type="button"
-                    class="agreement-link"
-                    data-open="privacy-view"
-                    data-t="privacy.title"
-                  ></button
-                ></template>
-              </p>
+              <deploy-if data-has="terms">
+                <p
+                  hidden
+                  data-revised
+                  data-t="terms.revisedSummary"
+                  data-params="date:termsDate"
+                ></p>
+                <p data-t="terms.landingSummary">
+                  <template data-part="terms"
+                    ><button
+                      type="button"
+                      class="agreement-link"
+                      data-open="terms-view"
+                      data-t="terms.title"
+                    ></button></template
+                  ><template data-part="privacy"
+                    ><button
+                      type="button"
+                      class="agreement-link"
+                      data-open="privacy-view"
+                      data-t="privacy.title"
+                    ></button
+                  ></template>
+                </p>
+              </deploy-if>
               <div class="flex items-center gap-2 has-disabled:opacity-50">
                 <input
                   type="checkbox"
@@ -140,10 +156,12 @@
                     ></button></template
                 ></span>
               </div>
-              <label class="flex items-start gap-2 has-disabled:opacity-50">
-                <input type="checkbox" id="consent-check" class="mt-0.5" />
-                <span data-t="terms.consent"></span>
-              </label>
+              <deploy-if data-has="terms">
+                <label class="flex items-start gap-2 has-disabled:opacity-50">
+                  <input type="checkbox" id="consent-check" class="mt-0.5" />
+                  <span data-t="terms.consent"></span>
+                </label>
+              </deploy-if>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <button type="button" class="welcome-start" data-start="chat" disabled>
                   <i data-icon="bot" class="size-5"></i>
@@ -184,26 +202,24 @@
                 <i data-icon="book-open" class="size-4"></i>
                 <span data-t="app.welcome.guide"></span>
               </a>
-              <a
-                class="welcome-link"
-                href="https://github.com/usegird/Kisara-UI"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <i data-icon="code-xml" class="size-4"></i>
-                <span data-t="app.welcome.source"></span>
-              </a>
+              <deploy-if data-has="source">
+                <a
+                  class="welcome-link"
+                  href="__SOURCE_URL__"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i data-icon="code-xml" class="size-4"></i>
+                  <span data-t="app.welcome.source"></span>
+                </a>
+              </deploy-if>
             </div>
           </section>
         </div>
       </div>
     </main>
 
-    <dialog
-      id="welcome-system"
-      class="welcome-dialog"
-      aria-labelledby="welcome-system-title"
-    >
+    <dialog id="welcome-system" class="welcome-dialog" aria-labelledby="welcome-system-title">
       <div class="welcome-dialog-header">
         <h2
           id="welcome-system-title"
@@ -332,75 +348,77 @@
       </div>
     </dialog>
 
-    <dialog
-      id="terms-view"
-      class="welcome-dialog welcome-dialog-wide"
-      aria-labelledby="terms-view-title"
-    >
-      <div class="welcome-dialog-header">
-        <h2
-          id="terms-view-title"
-          class="min-w-0 truncate text-sm font-semibold"
-          data-t="terms.title"
-        ></h2>
-        <button
-          type="button"
-          class="welcome-dialog-close"
-          data-close
-          data-t-aria-label="common.close"
-        >
-          <i data-icon="x" class="size-4"></i>
-        </button>
-      </div>
-      <div
-        tabindex="0"
-        role="region"
+    <deploy-if data-has="terms">
+      <dialog
+        id="terms-view"
+        class="welcome-dialog welcome-dialog-wide"
         aria-labelledby="terms-view-title"
-        class="welcome-dialog-body"
       >
-        <div class="document-text">
-          <div class="contents" data-legal="terms"></div>
-          <p
-            class="mt-2"
-            data-t="terms.version"
-            data-params="revision:termsRevision,date:termsDate"
-          ></p>
+        <div class="welcome-dialog-header">
+          <h2
+            id="terms-view-title"
+            class="min-w-0 truncate text-sm font-semibold"
+            data-t="terms.title"
+          ></h2>
+          <button
+            type="button"
+            class="welcome-dialog-close"
+            data-close
+            data-t-aria-label="common.close"
+          >
+            <i data-icon="x" class="size-4"></i>
+          </button>
         </div>
-      </div>
-    </dialog>
-
-    <dialog
-      id="privacy-view"
-      class="welcome-dialog welcome-dialog-wide"
-      aria-labelledby="privacy-view-title"
-    >
-      <div class="welcome-dialog-header">
-        <h2
-          id="privacy-view-title"
-          class="min-w-0 truncate text-sm font-semibold"
-          data-t="privacy.title"
-        ></h2>
-        <button
-          type="button"
-          class="welcome-dialog-close"
-          data-close
-          data-t-aria-label="common.close"
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="terms-view-title"
+          class="welcome-dialog-body"
         >
-          <i data-icon="x" class="size-4"></i>
-        </button>
-      </div>
-      <div
-        tabindex="0"
-        role="region"
-        aria-labelledby="privacy-view-title"
-        class="welcome-dialog-body"
-      >
-        <div class="document-text">
-          <div class="contents" data-legal="privacy"></div>
-          <p class="mt-2" data-t="privacy.version" data-params="date:privacyDate"></p>
+          <div class="document-text">
+            <div class="contents" data-legal="terms"></div>
+            <p
+              class="mt-2"
+              data-t="terms.version"
+              data-params="revision:termsRevision,date:termsDate"
+            ></p>
+          </div>
         </div>
-      </div>
-    </dialog>
+      </dialog>
+
+      <dialog
+        id="privacy-view"
+        class="welcome-dialog welcome-dialog-wide"
+        aria-labelledby="privacy-view-title"
+      >
+        <div class="welcome-dialog-header">
+          <h2
+            id="privacy-view-title"
+            class="min-w-0 truncate text-sm font-semibold"
+            data-t="privacy.title"
+          ></h2>
+          <button
+            type="button"
+            class="welcome-dialog-close"
+            data-close
+            data-t-aria-label="common.close"
+          >
+            <i data-icon="x" class="size-4"></i>
+          </button>
+        </div>
+        <div
+          tabindex="0"
+          role="region"
+          aria-labelledby="privacy-view-title"
+          class="welcome-dialog-body"
+        >
+          <div class="document-text">
+            <div class="contents" data-legal="privacy"></div>
+            <p class="mt-2" data-t="privacy.version" data-params="date:privacyDate"></p>
+          </div>
+        </div>
+      </dialog>
+    </deploy-if>
 
     <dialog id="usage-notice-view" class="welcome-dialog" aria-labelledby="usage-notice-view-title">
       <div class="welcome-dialog-header">

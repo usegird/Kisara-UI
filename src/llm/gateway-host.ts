@@ -133,7 +133,9 @@ function createKeyPort(
     },
     openEntry: (baseUrl) => {
       if (!book.ready) return 'unready';
-      const params = new URLSearchParams({ base: baseUrl.trim(), lang: options.locale() });
+      const ticket = newTicket();
+      post({ type: 'expectKey', ticket });
+      const params = new URLSearchParams({ base: baseUrl.trim(), lang: options.locale(), ticket });
       const url = `${options.gatewayOrigin}${GATEWAY_ENTRY_PATH}#${params.toString()}`;
       return options.open(url, '_blank', ENTRY_FEATURES) === null ? 'blocked' : 'opened';
     },
@@ -144,6 +146,13 @@ function createKeyPort(
     reportVerified: (baseUrl, outcome) => post({ type: 'verified', baseUrl, outcome }),
     forgetKey: (baseUrl) => post({ type: 'forget', baseUrl }),
   };
+}
+
+const TICKET_BYTES = 16;
+
+function newTicket(): string {
+  const bytes = globalThis.crypto.getRandomValues(new Uint8Array(TICKET_BYTES));
+  return [...bytes].map((byte) => String(byte)).join('-');
 }
 
 function createFrame(document: Document, src: string): HTMLIFrameElement {

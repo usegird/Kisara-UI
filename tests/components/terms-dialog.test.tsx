@@ -26,8 +26,8 @@ describe('プライバシーポリシー', () => {
     render(<TermsFields />);
     fireEvent.click(screen.getByRole('button', { name: 'プライバシーポリシー' }));
     const policy = await screen.findByRole('dialog', { name: 'プライバシーポリシー' });
-    const link = within(policy).getByRole('link', { name: 'https://contact.kisara-ui.com' });
-    expect(link.getAttribute('href')).toBe('https://contact.kisara-ui.com');
+    const link = within(policy).getByRole('link', { name: 'https://contact.example.test' });
+    expect(link.getAttribute('href')).toBe('https://contact.example.test');
     expect([link.getAttribute('target'), link.getAttribute('rel')]).toEqual([
       '_blank',
       'noopener noreferrer',

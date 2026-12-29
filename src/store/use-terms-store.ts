@@ -2,7 +2,7 @@ import { create } from 'zustand';
 
 import {
   createAcceptance,
-  isAccepted,
+  hasConsented,
   isAgreementKey,
   loadAgreement,
   NOTICE_REVISION,
@@ -15,6 +15,7 @@ import {
 } from '@/store/persist/agreements';
 
 export {
+  hasConsented,
   isAccepted,
   NOTICE_REVISION,
   parseAcceptance,
@@ -63,7 +64,7 @@ globalThis.addEventListener?.('storage', (event: StorageEvent) => {
 });
 
 export function termsAccepted(): boolean {
-  return isAccepted(useTermsStore.getState().accepted);
+  return hasConsented(useTermsStore.getState());
 }
 
 export function cloudAgreed(): boolean {

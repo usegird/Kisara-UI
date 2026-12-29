@@ -52,7 +52,7 @@ describe('入力の窓からキーを渡す', () => {
   it('開いた窓の中のどの iframe にも、送り先をゲートウェイに限って渡す', () => {
     const first = { postMessage: vi.fn() };
     const second = { postMessage: vi.fn() };
-    const message = { type: KEY_TYPE, baseUrl: BASE, key: 'sk-1' } as const;
+    const message = { type: KEY_TYPE, baseUrl: BASE, key: 'sk-1', ticket: 't' } as const;
     const opener = { frames: { length: 2, 0: first, 1: second } };
     expect(postKeyToOpener(opener, message, 'https://gateway.example')).toBe(true);
     expect(first.postMessage).toHaveBeenCalledWith(message, 'https://gateway.example');

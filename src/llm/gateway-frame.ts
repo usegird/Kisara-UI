@@ -38,6 +38,7 @@ interface KeyStorage {
 export function serveGateway(options: GatewayFrameOptions): void {
   const keys = loadKeys(options.storage);
   const entries = new Map<string, EntryWindow>();
+  const tickets = new Set<string>();
   const running = new Map<number, AbortController>();
   const client = options.createClient((base) => keys.get(base) ?? '');
   let host: MessagePort | null = null;
@@ -52,6 +53,10 @@ export function serveGateway(options: GatewayFrameOptions): void {
     if (message === null) return;
     if (message.type === 'abort') {
       running.get(message.id)?.abort();
+      return;
+    }
+    if (message.type === 'expectKey') {
+      tickets.add(message.ticket);
       return;
     }
     if (message.type === 'forget') {
@@ -103,6 +108,10 @@ export function serveGateway(options: GatewayFrameOptions): void {
     const key = parseKeyMessage(event.data);
     const base = key === null ? null : normalizeLlmBaseUrl(key.baseUrl);
     if (key === null || base === null) return;
+    if (!tickets.has(key.ticket)) {
+      refuseEntry(event.source, options.gatewayOrigin);
+      return;
+    }
     keys.set(base, key.key);
     saveKeys();
     if (isEntryWindow(event.source)) entries.set(base, event.source);
@@ -135,6 +144,11 @@ function loadKeys(storage: KeyStorage): Map<string, string> {
     if (base !== null && typeof key === 'string' && key.length > 0) keys.set(base, key);
   }
   return keys;
+}
+
+function refuseEntry(source: unknown, gatewayOrigin: string): void {
+  if (!isEntryWindow(source)) return;
+  source.postMessage({ type: VERIFIED_TYPE, outcome: 'failed' }, gatewayOrigin);
 }
 
 function isEntryWindow(value: unknown): value is EntryWindow {

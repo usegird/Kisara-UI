@@ -1,0 +1,12 @@
+{
+  "appOrigin": "https://app.example.test",
+  "gatewayOrigin": "https://gw.example.test",
+  "contactUrl": "https://contact.example.test",
+  "sourceUrl": "https://source.example.test/kisara",
+  "terms": {
+    "revision": 1,
+    "effectiveDate": "2026-01-01",
+    "privacyEffectiveDate": "2026-01-01"
+  },
+  "noticeRevision": null
+}

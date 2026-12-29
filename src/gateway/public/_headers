@@ -6,9 +6,9 @@
   Origin-Agent-Cluster: ?1
 
 /gateway
-  Content-Security-Policy: frame-ancestors https://kisara-ui.com
+  Content-Security-Policy: frame-ancestors __APP_ORIGIN__
 /gateway.html
-  Content-Security-Policy: frame-ancestors https://kisara-ui.com
+  Content-Security-Policy: frame-ancestors __APP_ORIGIN__
 
 /gateway-entry
   Content-Security-Policy: frame-ancestors 'none'

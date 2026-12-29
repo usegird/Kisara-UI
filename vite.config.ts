@@ -9,6 +9,7 @@ import tailwindcss from '@tailwindcss/vite';
 import react, { reactCompilerPreset } from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
+import { deploymentPlugin, readDeployment } from './scripts/deployment.ts';
 import { guidePages } from './scripts/guide-pages.ts';
 import { thirdPartyNotices } from './scripts/third-party-notices.ts';
 import { welcomePages } from './scripts/welcome-pages.ts';
@@ -49,7 +50,7 @@ function ownLicense(root: string): Plugin {
   };
 }
 
-const GATEWAY_PAGES = ['/gateway.html', '/gateway-entry.html'];
+const GATEWAY_PAGES = ['gateway.html', 'gateway-entry.html'];
 
 function gatewayPagesOnly(): Plugin {
   return {
@@ -58,7 +59,7 @@ function gatewayPagesOnly(): Plugin {
       server.middlewares.use((request, response, next) => {
         const path = (request.url ?? '/').split(/[?#]/u)[0] ?? '/';
         const page = request.headers.accept?.includes('text/html') === true;
-        if (!page || GATEWAY_PAGES.includes(path)) {
+        if (!page || GATEWAY_PAGES.includes(path.slice(1))) {
           next();
           return;
         }
@@ -73,10 +74,23 @@ function gatewayPagesOnly(): Plugin {
 export default defineConfig(({ mode }) => {
   const profiling = mode === PROFILING_MODE;
   const gateway = mode === GATEWAY_MODE;
-  const notices = thirdPartyNotices(fileURLToPath(new URL('.', import.meta.url)));
+  const root = fileURLToPath(new URL('.', import.meta.url));
+  const deployment = readDeployment(
+    root,
+    process.env.VITEST ? join(root, 'tests/fixtures/deployment') : process.env.KISARA_DEPLOYMENT,
+  );
+  const split = (deployment?.settings.gatewayOrigin ?? null) !== null;
+  if (gateway && !split) {
+    throw new Error(
+      'Set gatewayOrigin in KISARA_DEPLOYMENT to build or serve the gateway separately.',
+    );
+  }
+  const pages = split ? SITE_PAGES : [...SITE_PAGES, ...GATEWAY_PAGES];
+  const notices = thirdPartyNotices(root);
   return {
     define: {
-      __KISARA_BUILD__: JSON.stringify(buildInfo(fileURLToPath(new URL('.', import.meta.url)))),
+      __KISARA_BUILD__: JSON.stringify(buildInfo(root)),
+      __KISARA_DEPLOYMENT__: JSON.stringify(deployment?.settings ?? null),
     },
     ...(gateway ? { publicDir: 'src/gateway/public' } : {}),
     ...(gateway ? { cacheDir: 'node_modules/.vite-gateway' } : {}),
@@ -85,12 +99,13 @@ export default defineConfig(({ mode }) => {
       babel({ include: COMPILED_SOURCES, presets: [reactCompilerPreset()] }),
       tailwindcss(),
       notices.main,
+      deploymentPlugin(deployment),
       ownLicense(fileURLToPath(new URL('.', import.meta.url))),
       ...(gateway
         ? []
         : [
-            ...welcomePages(fileURLToPath(new URL('.', import.meta.url)), process.env.SITE_URL),
-            guidePages(fileURLToPath(new URL('.', import.meta.url)), process.env.SITE_URL),
+            ...welcomePages(root, deployment),
+            guidePages(root, deployment?.settings.appOrigin),
           ]),
       ...(gateway ? [gatewayPagesOnly()] : []),
     ],
@@ -105,14 +120,14 @@ export default defineConfig(({ mode }) => {
     build: profiling
       ? {
           outDir: 'dist-profiling',
-          rolldownOptions: { input: SITE_PAGES, output: { keepNames: true } },
+          rolldownOptions: { input: pages, output: { keepNames: true } },
         }
       : gateway
         ? {
             outDir: 'dist-gateway',
-            rolldownOptions: { input: ['gateway.html', 'gateway-entry.html'] },
+            rolldownOptions: { input: GATEWAY_PAGES },
           }
-        : { rolldownOptions: { input: SITE_PAGES } },
+        : { rolldownOptions: { input: pages } },
     server: {
       port: 5173,
       strictPort: true,

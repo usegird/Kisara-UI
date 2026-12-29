@@ -6,7 +6,9 @@ Thank you for your interest in contributing.
 
 KisaraUI itself is distributed under the Functional Source License, Version 1.1,
 MIT Future License (FSL-1.1-MIT, see `LICENSE`).
-Contributions are accepted under a different, permissive license.
+Contributions are accepted under a different, permissive license. The reason is to keep the reserved
+rights from being spread across many holders: if each contribution came with its own restrictions, every
+contributor would hold separate rights over a part of KisaraUI.
 
 By submitting a contribution to this project (a pull request, a patch, or any other
 material), you agree that:

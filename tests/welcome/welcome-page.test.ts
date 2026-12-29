@@ -39,7 +39,9 @@ async function openPage(code = 'ja'): Promise<void> {
       const entry = lookupEntry(ja, key) ?? lookupEntry(en, key);
       return typeof entry === 'object' ? entry.other : entry;
     },
-    legal: (document) => readFileSync(join(ROOT, 'legal', 'ja', `${document}.txt`), 'utf8'),
+    legal: (document) =>
+      readFileSync(join(ROOT, 'tests/fixtures/deployment/legal/ja', `${document}.txt`), 'utf8'),
+    sourceUrl: 'https://source.example.test/kisara',
     icon: () => '<svg aria-hidden="true"></svg>',
   });
   const inner = /<html[^>]*>([\s\S]*)<\/html>/.exec(html)?.[1] ?? '';
@@ -124,7 +126,7 @@ describe('はじめの画面の文言', () => {
   it('規約の本文の URL を新しいタブで開くリンクにし、版と日付を実行時に埋める', async () => {
     await openPage();
     const policy = dialog('privacy-view');
-    const link = policy.querySelector('a[href="https://contact.kisara-ui.com"]');
+    const link = policy.querySelector('a[href="https://contact.example.test"]');
     expect(link?.getAttribute('rel')).toBe('noopener noreferrer');
     expect(dialog('terms-view').textContent).toContain(`版 ${String(TERMS_REVISION)}・`);
   });
@@ -153,6 +155,27 @@ describe('はじめの画面の文言', () => {
     );
     expect(paths.length).toBeGreaterThan(0);
     expect(paths.filter((path) => !existsSync(join(ROOT, path)))).toEqual([]);
+  });
+});
+
+describe('規約とソースコードの URL の無い配信', () => {
+  it('同意のチェック・規約の全文・ソースコードのリンクを出さず、注意事項の確認は残す', () => {
+    const html = fillWelcome(TEMPLATE, {
+      locale: 'ja',
+      message: (key) => {
+        const entry = lookupEntry(ja, key) ?? lookupEntry(en, key);
+        return typeof entry === 'object' ? entry.other : entry;
+      },
+      legal: null,
+      sourceUrl: null,
+      icon: () => '',
+    });
+    const page = new DOMParser().parseFromString(html, 'text/html');
+    expect(page.querySelectorAll('#consent-check, #terms-view, #privacy-view')).toHaveLength(0);
+    expect(page.querySelector('#notice-check')).not.toBeNull();
+    expect(page.querySelectorAll('#welcome-start')).toHaveLength(1);
+    expect(page.querySelector('#welcome-start')?.textContent).toBe('始める');
+    expect(html).not.toMatch(/__SOURCE_URL__|<\/deploy-if/);
   });
 });
 
@@ -342,7 +365,7 @@ describe('ポップアップと言語', () => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>('.welcome-link')];
     expect(links.map((link) => [link.textContent.trim(), link.pathname, link.target])).toEqual([
       ['ドキュメント', '/guide/ja/', '_blank'],
-      ['ソースコード', '/usegird/Kisara-UI', '_blank'],
+      ['ソースコード', '/kisara', '_blank'],
     ]);
   });
 

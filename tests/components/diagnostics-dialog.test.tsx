@@ -28,7 +28,7 @@ describe('中身', () => {
   it('説明の「問い合わせフォーム」は、フォームを新しいタブで開くリンク', async () => {
     await openDialog();
     const link = screen.getByRole('link', { name: '問い合わせフォーム' });
-    expect(link.getAttribute('href')).toBe('https://contact.kisara-ui.com');
+    expect(link.getAttribute('href')).toBe('https://contact.example.test');
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.closest('p')?.textContent).toMatch(/別途、問い合わせフォームなどから/);
   });

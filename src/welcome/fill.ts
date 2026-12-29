@@ -27,12 +27,15 @@ const LEGAL = /(<(\w+)[^>]*\sdata-legal="(terms|privacy)"[^>]*>)<\/\2>/g;
 
 const ICON = /<i\s+data-icon="([^"]+)"\s+class="([^"]*)"\s*><\/i>/g;
 
+const DEPLOY_IF = /<deploy-if data-(has|lacks)="(terms|source)"\s*>([\s\S]*?)<\/deploy-if\s*>/g;
+
 const CAPTURES = /<picture data-captures="([^"]+)"\s*>[\s\S]*?<\/picture\s*>/g;
 
 export interface WelcomeSources {
   readonly locale: string;
   readonly message: (key: string) => string | undefined;
-  readonly legal: (document: 'terms' | 'privacy') => string;
+  readonly legal: ((document: 'terms' | 'privacy') => string) | null;
+  readonly sourceUrl: string | null;
   readonly icon: (name: string, className: string) => string;
 }
 
@@ -44,9 +47,15 @@ export function fillWelcome(html: string, sources: WelcomeSources): string {
   };
   const captured = html.includes(`data-captures="${sources.locale}"`);
   const captures = captured ? sources.locale : SOURCE_LOCALE;
+  const { legal, sourceUrl } = sources;
+  const has = { terms: legal !== null, source: sourceUrl !== null };
   return html
+    .replace(DEPLOY_IF, (_whole, mode: string, part: 'terms' | 'source', inner: string) =>
+      has[part] === (mode === 'has') ? inner : '',
+    )
     .replace(CAPTURES, (whole, code: string) => (code === captures ? whole : ''))
     .replaceAll('__GUIDE_URL__', guidePathOf(sources.locale))
+    .replaceAll('__SOURCE_URL__', escapeHtml(sourceUrl ?? ''))
     .replace(LEAF, (...match: string[]) => fillElement(match, text, false))
     .replace(WITH_PARTS, (...match: string[]) => fillElement(match, text, true))
     .replace(ATTRIBUTE, (...match: string[]) => fillAttribute(match, text))
@@ -56,7 +65,7 @@ export function fillWelcome(html: string, sources: WelcomeSources): string {
       return `${open}${body.join('')}</${tag}>`;
     })
     .replace(LEGAL, (_whole, open: string, tag: string, document: 'terms' | 'privacy') => {
-      const paragraphs = sources.legal(document).split('\n\n');
+      const paragraphs = (legal?.(document) ?? '').split('\n\n');
       const body = paragraphs.map((p) => `<p class="whitespace-pre-wrap">${linkify(p)}</p>`);
       return `${open}${body.join('')}</${tag}>`;
     })

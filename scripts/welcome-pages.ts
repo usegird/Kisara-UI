@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 import {
@@ -24,6 +24,7 @@ import { LOCALES, SOURCE_LOCALE } from '../src/i18n/locales.ts';
 import { expandCaptures } from '../src/welcome/captures.ts';
 import { fillWelcome } from '../src/welcome/fill.ts';
 import { buildRobots, buildSeoHead, buildSitemap, normalizeSiteUrl } from '../src/welcome/seo.ts';
+import type { Deployment } from './deployment.ts';
 
 const ICONS: Readonly<Record<string, LucideIcon>> = {
   'app-window': AppWindow,
@@ -43,7 +44,7 @@ export const SOURCE_HTML_LANG = '<html lang="en">';
 
 const ASSET_MARK = /__VITE_ASSET__([\w$]+)__(?:\$_(.*?)__)?/g;
 
-export function welcomePages(root: string, siteUrl: string | undefined): Plugin[] {
+export function welcomePages(root: string, deployment: Deployment | null): Plugin[] {
   const entry = resolve(root, 'index.html');
   let unfilled: string | null = null;
   const captures: Plugin = {
@@ -62,7 +63,7 @@ export function welcomePages(root: string, siteUrl: string | undefined): Plugin[
         if (resolve(context.filename) !== entry) return html;
         if (context.server === undefined) unfilled = html;
         const code = codeOfPath(context.originalUrl ?? context.path);
-        return fillPage(root, html, code, siteUrl);
+        return fillPage(root, html, code, deployment);
       },
     },
     generateBundle: {
@@ -72,10 +73,10 @@ export function welcomePages(root: string, siteUrl: string | undefined): Plugin[
         const html = withAssetNames(unfilled, (id) => this.getFileName(id));
         for (const { code } of LOCALES) {
           if (code === SOURCE_LOCALE) continue;
-          const source = fillPage(root, html, code, siteUrl);
+          const source = fillPage(root, html, code, deployment);
           this.emitFile({ type: 'asset', fileName: `${code}/index.html`, source });
         }
-        const site = normalizeSiteUrl(siteUrl);
+        const site = siteUrlOf(deployment);
         this.emitFile({ type: 'asset', fileName: 'robots.txt', source: buildRobots(site) });
         if (site !== null) {
           this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: buildSitemap(site) });
@@ -102,14 +103,22 @@ export function fillPage(
   root: string,
   html: string,
   code: string,
-  siteUrl: string | undefined,
+  deployment: Deployment | null,
 ): string {
   const own = readCatalog(root, code);
   const source = readCatalog(root, SOURCE_LOCALE);
+  const hasTerms = deployment !== null && deployment.settings.terms !== null;
+  const replaced = (locale: string, key: string): string | undefined =>
+    deployment?.texts.get(locale)?.messages[key];
   const filled = fillWelcome(html, {
     locale: code,
-    message: (key) => textOf(lookupEntry(own, key) ?? lookupEntry(source, key)),
-    legal: (document) => readLegal(root, code, document),
+    message: (key) =>
+      replaced(code, key) ??
+      textOf(lookupEntry(own, key)) ??
+      replaced(SOURCE_LOCALE, key) ??
+      textOf(lookupEntry(source, key)),
+    legal: hasTerms ? (document) => legalOf(deployment, code, document) : null,
+    sourceUrl: deployment?.settings.sourceUrl ?? null,
     icon: (name, className) => {
       const icon = ICONS[name];
       if (icon === undefined) throw new Error(`はじめの画面: 知らないアイコン: ${name}`);
@@ -118,7 +127,7 @@ export function fillPage(
   });
   return filled
     .replace(SOURCE_HTML_LANG, `<html lang="${code}">`)
-    .replace('</head>', `${buildSeoHead(normalizeSiteUrl(siteUrl), code)}</head>`);
+    .replace('</head>', `${buildSeoHead(siteUrlOf(deployment), code)}</head>`);
 }
 
 export function messageOf(root: string, code: string, key: string): string {
@@ -132,10 +141,12 @@ function readCatalog(root: string, code: string): unknown {
   return JSON.parse(readFileSync(join(root, 'src/i18n/locales', `${code}.json`), 'utf8'));
 }
 
-function readLegal(root: string, code: string, document: string): string {
-  const own = join(root, 'legal', code, `${document}.txt`);
-  const path = existsSync(own) ? own : join(root, 'legal', SOURCE_LOCALE, `${document}.txt`);
-  return readFileSync(path, 'utf8');
+function siteUrlOf(deployment: Deployment | null): string | null {
+  return normalizeSiteUrl(deployment?.settings.appOrigin);
+}
+
+function legalOf(deployment: Deployment, code: string, document: string): string {
+  return deployment.texts.get(code)?.legal[document] ?? '';
 }
 
 function textOf(entry: ReturnType<typeof lookupEntry>): string | undefined {

@@ -5,6 +5,7 @@ import { SETTING_HEADING_CLASS } from '@/components/ui/appearance-fields';
 import { AGREEMENT_LINK, DocumentBody, DocumentDialog } from '@/components/ui/document-body';
 import { UsageNoticeDialog } from '@/components/ui/usage-notice-dialog';
 import { activeLocale, legal, t } from '@/i18n';
+import { HAS_TERMS } from '@/lib/deployment';
 import {
   isAccepted,
   NOTICE_REVISION,
@@ -70,9 +71,6 @@ export function TermsFields({
 }: {
   readonly children?: React.ReactNode;
 }): React.ReactElement {
-  const [viewing, setViewing] = useState(false);
-  const [privacy, setPrivacy] = useState(false);
-  const acceptedAt = useTermsStore((state) => state.accepted?.acceptedAt ?? null);
   return (
     <>
       <span className={SETTING_HEADING_CLASS}>{t('terms.agreements')}</span>
@@ -87,24 +85,35 @@ export function TermsFields({
             {t('app.welcome.guide')}
           </a>
         </li>
-        <li className="flex flex-wrap items-baseline gap-x-2">
-          <button type="button" className={AGREEMENT_LINK} onClick={() => setViewing(true)}>
-            {t('terms.title')}
-          </button>
-          <span className="tabular-nums">{formatAgreed(acceptedAt)}</span>
-        </li>
-        <li className="flex flex-wrap items-baseline gap-x-2">
-          <button type="button" className={AGREEMENT_LINK} onClick={() => setPrivacy(true)}>
-            {t('privacy.title')}
-          </button>
-          <span className="tabular-nums">{formatAgreed(acceptedAt)}</span>
-        </li>
+        {HAS_TERMS ? <TermsRows /> : null}
         <UsageNoticeRow />
         {children}
         <AccessibilityStatementRow />
       </ul>
-      <TermsViewDialog open={viewing} onOpenChange={setViewing} />
-      <PrivacyDialog open={privacy} onOpenChange={setPrivacy} />
+    </>
+  );
+}
+
+function TermsRows(): React.ReactElement {
+  const [viewing, setViewing] = useState(false);
+  const [privacy, setPrivacy] = useState(false);
+  const acceptedAt = useTermsStore((state) => state.accepted?.acceptedAt ?? null);
+  return (
+    <>
+      <li className="flex flex-wrap items-baseline gap-x-2">
+        <button type="button" className={AGREEMENT_LINK} onClick={() => setViewing(true)}>
+          {t('terms.title')}
+        </button>
+        <span className="tabular-nums">{formatAgreed(acceptedAt)}</span>
+        <TermsViewDialog open={viewing} onOpenChange={setViewing} />
+      </li>
+      <li className="flex flex-wrap items-baseline gap-x-2">
+        <button type="button" className={AGREEMENT_LINK} onClick={() => setPrivacy(true)}>
+          {t('privacy.title')}
+        </button>
+        <span className="tabular-nums">{formatAgreed(acceptedAt)}</span>
+        <PrivacyDialog open={privacy} onOpenChange={setPrivacy} />
+      </li>
     </>
   );
 }

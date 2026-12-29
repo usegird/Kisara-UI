@@ -6,6 +6,7 @@ import { dialogButton } from '@/components/ui/dialog-button';
 import { AGREEMENT_LINK } from '@/components/ui/document-body';
 import { BYTES_PER_KIB } from '@/components/ui/units';
 import { t, tParts } from '@/i18n';
+import { CONTACT_URL } from '@/lib/deployment';
 import { downloadText } from '@/lib/download';
 import { clearTrace, traceSnapshot, type TraceLevels } from '@/lib/trace';
 import {
@@ -21,8 +22,6 @@ import {
 } from '@/store/diagnostics/diagnostics-file';
 import { useDiagnosticsDialogStore } from '@/store/use-diagnostics-dialog-store';
 import { useFaultStore } from '@/store/use-fault-store';
-
-const CONTACT_FORM_URL = 'https://contact.kisara-ui.com';
 
 interface View {
   readonly text: string;
@@ -46,6 +45,12 @@ function levelName(level: TraceLevels[keyof TraceLevels]): string {
 }
 
 function IntroText(): React.ReactElement {
+  const contactUrl = CONTACT_URL;
+  if (contactUrl === null) {
+    return (
+      <p className="text-muted-foreground">{t('settings.diagnostics.dialog.introWithoutForm')}</p>
+    );
+  }
   return (
     <p className="text-muted-foreground">
       {tParts('settings.diagnostics.dialog.intro').map((part, index) =>
@@ -54,7 +59,7 @@ function IntroText(): React.ReactElement {
         ) : (
           <a
             key={part}
-            href={CONTACT_FORM_URL}
+            href={contactUrl}
             target="_blank"
             rel="noopener noreferrer"
             className={AGREEMENT_LINK}

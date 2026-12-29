@@ -31,7 +31,8 @@ export type HostMessage =
     }
   | { readonly type: 'abort'; readonly id: number }
   | { readonly type: 'verified'; readonly baseUrl: string; readonly outcome: LlmKeyOutcome }
-  | { readonly type: 'forget'; readonly baseUrl: string };
+  | { readonly type: 'forget'; readonly baseUrl: string }
+  | { readonly type: 'expectKey'; readonly ticket: string };
 
 export type GatewayMessage =
   | { readonly type: 'keys'; readonly urls: readonly string[] }
@@ -44,6 +45,7 @@ export interface KeyMessage {
   readonly type: typeof KEY_TYPE;
   readonly baseUrl: string;
   readonly key: string;
+  readonly ticket: string;
 }
 
 interface FrameList {
@@ -70,9 +72,10 @@ export function isConnectMessage(value: unknown): boolean {
 
 export function parseKeyMessage(value: unknown): KeyMessage | null {
   if (!isRecord(value) || value.type !== KEY_TYPE) return null;
-  const { baseUrl, key } = value;
+  const { baseUrl, key, ticket } = value;
   if (typeof baseUrl !== 'string' || typeof key !== 'string' || key.length === 0) return null;
-  return { type: KEY_TYPE, baseUrl, key };
+  if (typeof ticket !== 'string') return null;
+  return { type: KEY_TYPE, baseUrl, key, ticket };
 }
 
 export function parseVerifiedMessage(value: unknown): LlmKeyOutcome | null {
@@ -82,15 +85,7 @@ export function parseVerifiedMessage(value: unknown): LlmKeyOutcome | null {
 
 export function parseHostMessage(value: unknown): HostMessage | null {
   if (!isRecord(value)) return null;
-  if (value.type === 'verified') {
-    const outcome = keyOutcomeOf(value.outcome);
-    if (typeof value.baseUrl !== 'string' || outcome === null) return null;
-    return { type: 'verified', baseUrl: value.baseUrl, outcome };
-  }
-  if (value.type === 'forget') {
-    return typeof value.baseUrl === 'string' ? { type: 'forget', baseUrl: value.baseUrl } : null;
-  }
-  if (typeof value.id !== 'number') return null;
+  if (typeof value.id !== 'number') return parseKeyControl(value);
   const { id } = value;
   if (value.type === 'abort') return { type: 'abort', id };
   if (value.type !== 'request' || typeof value.baseUrl !== 'string') return null;
@@ -102,6 +97,17 @@ export function parseHostMessage(value: unknown): HostMessage | null {
   const request = parseChatRequest(value.request);
   if (request === null) return null;
   return { type: 'request', id, op: 'streamChat', baseUrl, request, raw: value.raw === true };
+}
+
+function parseKeyControl(value: Readonly<Record<string, unknown>>): HostMessage | null {
+  const { type, ticket, baseUrl } = value;
+  if (type === 'expectKey') {
+    return typeof ticket === 'string' && ticket.length > 0 ? { type, ticket } : null;
+  }
+  if (typeof baseUrl !== 'string') return null;
+  if (type === 'forget') return { type, baseUrl };
+  const outcome = keyOutcomeOf(value.outcome);
+  return type === 'verified' && outcome !== null ? { type, baseUrl, outcome } : null;
 }
 
 export function parseGatewayMessage(value: unknown): GatewayMessage | null {

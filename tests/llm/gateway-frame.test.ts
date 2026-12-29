@@ -32,14 +32,25 @@ function setup(storage = new Map<string, string>()) {
   const dispatch = (init: { origin: string; source: unknown; data: unknown; ports?: unknown[] }) =>
     listener?.({ ports: [], ...init } as unknown as MessageEvent);
   const received: GatewayMessage[] = [];
+  let host: MessagePort | null = null;
   const connect = (origin = APP, source: unknown = parent) => {
     const channel = new MessageChannel();
+    if (origin === APP && source === parent) host = channel.port1;
     channel.port1.onmessage = (event) => received.push(event.data as GatewayMessage);
     dispatch({ origin, source, data: { type: CONNECT_TYPE }, ports: [channel.port2] });
     return channel.port1;
   };
-  const putKey = (origin: string, key = 'sk-1', source: unknown = {}) =>
-    dispatch({ origin, source, data: { type: KEY_TYPE, baseUrl: `${BASE}/`, key } });
+  const putKey = async (
+    origin: string,
+    key = 'sk-1',
+    source: unknown = {},
+    ticket = 'opened-by-app',
+  ) => {
+    (host ?? connect()).postMessage({ type: 'expectKey', ticket: 'opened-by-app' });
+    await settle();
+    dispatch({ origin, source, data: { type: KEY_TYPE, baseUrl: `${BASE}/`, key, ticket } });
+    await settle();
+  };
   return { connect, putKey, received, keyOf, listModels, storage };
 }
 
@@ -61,8 +72,8 @@ describe('キーを受ける', () => {
   it('ゲートウェイのオリジン（入力の窓）からだけ受け、整えたベース URL に結び付ける', async () => {
     const gateway = setup();
     gateway.connect();
-    gateway.putKey(APP, 'from-app');
-    gateway.putKey(GATEWAY);
+    await gateway.putKey(APP, 'from-app');
+    await gateway.putKey(GATEWAY);
     expect(gateway.keyOf.current(BASE)).toBe('sk-1');
     await vi.waitFor(() =>
       expect(gateway.received.slice(-2)).toEqual([
@@ -72,18 +83,33 @@ describe('キーを受ける', () => {
     );
   });
 
+  it('本体が開いていない窓のキーは受けず、本体にも知らせず、その窓へ失敗を返す', async () => {
+    const gateway = setup();
+    gateway.connect();
+    const entry = { postMessage: vi.fn() };
+    await gateway.putKey(GATEWAY, 'sk-1', entry, 'guessed');
+    await settle();
+    expect(gateway.keyOf.current(BASE)).toBe('');
+    expect(gateway.storage.size).toBe(0);
+    expect(gateway.received).toEqual([{ type: 'keys', urls: [] }]);
+    expect(entry.postMessage).toHaveBeenCalledWith(
+      { type: VERIFIED_TYPE, outcome: 'failed' },
+      GATEWAY,
+    );
+  });
+
   it('キーをタブごとの置き場に書き、読み込み直したら戻して本体へ知らせる', async () => {
     const first = setup();
-    first.putKey(GATEWAY);
+    await first.putKey(GATEWAY);
     const again = setup(first.storage);
     expect(again.keyOf.current(BASE)).toBe('sk-1');
     again.connect();
     await vi.waitFor(() => expect(again.received).toEqual([{ type: 'keys', urls: [BASE] }]));
   });
 
-  it('置き場へ直に足したキーを、次に始めたときに読む（前のキーは残る）', () => {
+  it('置き場へ直に足したキーを、次に始めたときに読む（前のキーは残る）', async () => {
     const { storage, putKey } = setup();
-    putKey(GATEWAY);
+    await putKey(GATEWAY);
     const target = {
       getItem: (name: string) => storage.get(name) ?? null,
       setItem: (name: string, value: string) => void storage.set(name, value),
@@ -106,7 +132,7 @@ describe('キーを受ける', () => {
     const gateway = setup();
     const host = gateway.connect();
     const entry = { postMessage: vi.fn() };
-    gateway.putKey(GATEWAY, 'sk-1', entry);
+    await gateway.putKey(GATEWAY, 'sk-1', entry);
     host.postMessage({ type: 'verified', baseUrl: 'https://other.example/v1', outcome: 'ok' });
     host.postMessage({ type: 'verified', baseUrl: `${BASE}/`, outcome: 'auth' });
     await vi.waitFor(() => expect(entry.postMessage).toHaveBeenCalledTimes(1));
@@ -121,7 +147,7 @@ describe('キーを外す', () => {
   it('本体が求めたベース URL のキーを外し、置き場から消して一覧を送り直す', async () => {
     const gateway = setup();
     const host = gateway.connect();
-    gateway.putKey(GATEWAY);
+    await gateway.putKey(GATEWAY);
     host.postMessage({ type: 'forget', baseUrl: 'https://other.example/v1' });
     host.postMessage({ type: 'forget', baseUrl: `${BASE}/` });
     await vi.waitFor(() => expect(gateway.received.at(-1)).toEqual({ type: 'keys', urls: [] }));
@@ -144,7 +170,7 @@ describe('要求を受ける', () => {
     );
     expect(gateway.listModels).not.toHaveBeenCalled();
 
-    gateway.putKey(GATEWAY);
+    await gateway.putKey(GATEWAY);
     host.postMessage({ type: 'request', id: 2, op: 'listModels', baseUrl: BASE });
     await vi.waitFor(() =>
       expect(gateway.received.at(-1)).toMatchObject({
@@ -158,8 +184,8 @@ describe('要求を受ける', () => {
 
   it('形の合わない要求は黙って捨てる', async () => {
     const gateway = setup();
-    gateway.putKey(GATEWAY);
     const host = gateway.connect();
+    await gateway.putKey(GATEWAY);
     host.postMessage({ type: 'request', id: 3, op: 'streamChat', baseUrl: BASE, request: {} });
     host.postMessage({ type: 'request', id: 4, op: 'fetch', baseUrl: BASE });
     host.postMessage({ type: 'request', id: 5, op: 'checkKey', baseUrl: BASE });

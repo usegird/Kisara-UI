@@ -5,7 +5,12 @@ import {
   type Catalog,
   type LocaleFormatters,
 } from '@/i18n/catalog-shape';
-import { initLegal, legalText, type LegalDocument } from '@/i18n/legal';
+import {
+  initDeploymentTexts,
+  legalText,
+  replacedMessage,
+  type LegalDocument,
+} from '@/i18n/deployment-texts';
 import { isLocaleCode, LOCALE_KEY, resolveLocale, SOURCE_LOCALE } from '@/i18n/locales';
 import en from '@/i18n/locales/en.json';
 import { safeStorage } from '@/lib/safe-storage';
@@ -66,7 +71,7 @@ export async function initLocale(
       console.error('[言語の表の読み込み]', error);
     }
   }
-  await initLegal(active.code);
+  await initDeploymentTexts(active.code);
   if (typeof document !== 'undefined') document.documentElement.lang = active.code;
 }
 
@@ -79,10 +84,10 @@ export function activeLocale(): string {
 }
 
 export function t(key: MessageKey, params: MessageParams = {}): string {
-  const own = lookupEntry(active.catalog, key);
+  const own = replacedMessage(key, active.code) ?? lookupEntry(active.catalog, key);
   if (own !== undefined) return formatEntry(own, active, params);
 
-  const fallback = lookupEntry(SOURCE, key);
+  const fallback = replacedMessage(key, SOURCE_LOCALE) ?? lookupEntry(SOURCE, key);
   return fallback === undefined ? key : formatEntry(fallback, SOURCE_ACTIVE, params);
 }
 

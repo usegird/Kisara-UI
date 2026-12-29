@@ -65,21 +65,22 @@
     "revisedSummary": "New terms apply from {date}.",
     "version": "Revision {revision} · effective {date}",
     "accept": "Agree and start",
-    "conditionsHeading": "Precautions for use (excerpted from the Terms of Use)",
+    "start": "Start",
+    "conditionsHeading": "Precautions for use",
     "condition2": "The data you create and set in this tool (including chats and images) lives in the browser's storage, so it can be lost when you clear the cache or site data, through mistaken operations, or through defects in the browser or the tool. Some browsers, such as Safari, automatically clean up their storage, so export the data you need each time or save it in some other way.",
     "condition3": "Unintended incidents such as breakdowns or large bills can occur. Watch the screen while processing is running, and always stop it before leaving your seat.",
-    "condition4": "Use the version delivered from our official domain, in the latest version of a currently maintained browser such as Chrome, Edge, Firefox or Safari. We verify how the tool runs in Chrome.",
+    "condition4": "Use the latest version of a currently maintained browser such as Chrome, Edge, Firefox or Safari. The tool is verified to run in Chrome.",
     "consent": "I am at least 18 and of legal age where I live, and I agree to the terms of use and the privacy policy",
     "noticeTitle": "Usage notes",
     "noticeCheck": "I have read the {notice}",
     "noticeCheckLabel": "I have read the usage notes",
-    "noticeIntro": "At first glance this tool may look as if it runs on a server at the URL, but the processing happens in your browser (locally). Please understand that, technically and morally alike, it is much the same as operating downloaded software on your own PC.\nBecause of how it works, we can neither monitor how it runs nor stop it on the spot when something goes wrong (Terms of Use, Article 2). Your operation of the tool, and the fees and any other events it causes at the Destinations, are under your control (Article 4). Fees and other charges at the Destinations are borne by you, and we do not reimburse them (Article 8).\nThe points that need particular attention are excerpted and supplemented below. The exact content is governed by the Terms of Use.",
+    "noticeIntro": "At first glance this tool may look as if it runs on a server at the URL, but the processing happens in your browser (locally). Please understand that, technically and morally alike, it is much the same as operating downloaded software on your own PC.\nBecause of how it works, whoever serves this page can neither monitor how it runs nor stop it on the spot when something goes wrong. Your operation of the tool, and the fees and any other events it causes at the services you connect to, are under your control. Fees and other charges at those services are borne by you.\nThe points that need particular attention are listed below.",
     "noticeAi4": "Today's AI has no mind; it only predicts a natural continuation of the text. Avoid conversations that use it for counseling or as an emotional anchor.",
     "noticeAi3": "Treat the output as a reference only. Do not rely on it for professional judgments such as medical, legal or tax matters, or for decisions that matter to you.",
     "noticeAi2": "Depending on the provider, input may be used for training and could leak unintentionally. Do not enter confidential information such as personal data or credentials.",
-    "noticeAi1": "AI can be wrong or produce false output. Do not take information at face value, and always check generated content before using it or showing it to others (Article 5).",
+    "noticeAi1": "AI can be wrong or produce false output. Do not take information at face value, and always check generated content before using it or showing it to others.",
     "noticeAiHeading": "About AI output",
-    "notice1": "Because of how the tool works, a single action may automatically send repeated, multiple requests to the Destination (Article 8).",
+    "notice1": "Because of how the tool works, a single action may automatically send repeated, multiple requests to the service you connect to.",
     "noticeConfirm": "I have read this",
     "agreements": "Terms and notices",
     "notAgreed": "Not confirmed",
@@ -93,7 +94,8 @@
   "accessibility": {
     "title": "Accessibility statement",
     "date": "Prepared {date}",
-    "body": "1. Commitment\nKisaraUI is designed with accessibility in mind, and we aim for the node list, the input fields, reordering and adding nodes to be operable with the keyboard alone.\n\n2. Scope\nThe screens of KisaraUI (the whole app running on this page). Content returned by the ComfyUI and LLM servers and services you connect to (generated images and text, node names, etc.) and the screens of those providers are not included.\n\n3. Target and conformance status\nWe aim for WCAG 2.1 Level AA and also take JIS X 8341-3:2016 Level AA into consideration. However, conformance has not been verified or guaranteed. In the wording of the Web Accessibility Infrastructure Committee (WAIC) of Japan, this corresponds to \"配慮\" (taken into consideration).\n\n4. How we check\nDuring development we check that the app can be operated with the keyboard alone, using automated tests and validation tools.\n\n5. Known limitations\n- The links between nodes in a workflow are drawn as a picture; the picture itself is not read aloud. The connections can be followed through names and text.\n- Images generated by the services you connect to are not described in text.\n\n6. Feedback\nPlease send us anything that is hard to use through the contact form (https://contact.kisara-ui.com)."
+    "body": "1. Commitment\nKisaraUI is designed with accessibility in mind, and we aim for the node list, the input fields, reordering and adding nodes to be operable with the keyboard alone.\n\n2. Scope\nThe screens of KisaraUI (the whole app running on this page). Content returned by the ComfyUI and LLM servers and services you connect to (generated images and text, node names, etc.) and the screens of those providers are not included.\n\n3. Target and conformance status\nWe aim for WCAG 2.1 Level AA and also take JIS X 8341-3:2016 Level AA into consideration. However, conformance has not been verified or guaranteed. In the wording of the Web Accessibility Infrastructure Committee (WAIC) of Japan, this corresponds to \"配慮\" (taken into consideration).\n\n4. How we check\nDuring development we check that the app can be operated with the keyboard alone, using automated tests and validation tools.\n\n5. Known limitations\n- The links between nodes in a workflow are drawn as a picture; the picture itself is not read aloud. The connections can be followed through names and text.\n- Images generated by the services you connect to are not described in text.",
+    "feedback": "6. Feedback\nPlease send us anything that is hard to use through the contact form ({url})."
   },
   "settings": {
     "language": {
@@ -172,6 +174,7 @@
       "dialog": {
         "title": "Export logs",
         "intro": "Exports a file for bug reports. The app does not send it anywhere, so provide it separately, for example through the {form}.",
+        "introWithoutForm": "Exports a file for bug reports. The app does not send it anywhere, so provide it separately.",
         "contactForm": "contact form",
         "counts": "{faults} errors · {events} recorded operations",
         "levels": "Log level: ComfyUI {comfy} · LLM {llm}",
@@ -536,7 +539,7 @@
     },
     "connection": {
       "remoteTitle": "Notice on connecting to an external ComfyUI",
-      "remoteNotice": "You are about to connect to a ComfyUI outside your own device or private network. Before connecting, please note:\n- Running workflows uses that ComfyUI's GPU and changes its state.\n- On paid hosting, the provider charges you based on usage time or runs. Checking the fees and managing how often, how long and at what cost you use it is up to you (Terms of Use, Article 4). We do not reimburse fees (Article 8).\n- On a shared server, its administrator and other users may be able to see what you send and generate.\n- Please use the server in line with its terms of use and applicable laws.\n- Our liability for damage arising from your use of external servers is as set out in Article 11 of the Terms of Use.\nIf you agree, please connect.",
+      "remoteNotice": "You are about to connect to a ComfyUI outside your own device or private network. Before connecting, please note:\n- Running workflows uses that ComfyUI's GPU and changes its state.\n- On paid hosting, the provider charges you based on usage time or runs. Checking the fees and managing how often, how long and at what cost you use it is up to you.\n- On a shared server, its administrator and other users may be able to see what you send and generate.\n- Please use the server in line with its terms of use and applicable laws.\nIf you agree, please connect.",
       "remoteAgree": "Agree and connect",
       "remoteCancel": "Cancel",
       "urlLabel": "ComfyUI URL to connect to",
@@ -1894,7 +1897,7 @@
         "other": "Connected - {count} models"
       },
       "permissionNote": "If the browser asks for permission to access your local network, choose \"Allow\".",
-      "cloudNotice": "You are about to connect to an external cloud service. Before connecting, please note:\n- What you enter and your settings will be sent to the service.\n- The service will charge you based on your usage. Please check the provider's page for exact pricing. A single action may send several requests.\n- Please use the service in line with its terms of use and applicable laws.\n- Our liability for damage arising from your use of external services is as set out in Article 11 of the Terms of Use.\nConditions for connecting with an API key (Terms of Use, Article 5):\n- Where the destination lets you set a spending limit, use an API key with a limit set\n- Do not use a setting that automatically tops up your balance when the limit is reached\n- Give API keys an expiry date, and revoke them at the destination when you stop using them\nIf you agree, please connect.",
+      "cloudNotice": "You are about to connect to an external cloud service. Before connecting, please note:\n- What you enter and your settings will be sent to the service.\n- The service will charge you based on your usage. Please check the provider's page for exact pricing. A single action may send several requests.\n- Please use the service in line with its terms of use and applicable laws.\nConditions for connecting with an API key:\n- Where the destination lets you set a spending limit, use an API key with a limit set\n- Do not use a setting that automatically adds funds when your balance runs low (auto top-up)\n- Give API keys an expiry date, and revoke them at the destination when you stop using them\nIf you agree, please connect.",
       "cloudTitle": "Notice on external cloud services",
       "cloudAgree": "Agree and connect",
       "cloudCancel": "Cancel"
@@ -2828,7 +2831,7 @@
       "noteListen": "The CORS setting does not allow network access from other PCs or the internet. That requires exposing the server on the network by widening the address it listens on, which is very risky, so avoid it unless you have the knowledge and a clear intent.",
       "noteSend": "What you enter and your settings are sent to the server or service you connect to.",
       "noteCost": "External cloud services charge by usage. Before you first connect, the full notice is shown and your agreement is asked.",
-      "noteKey": "KisaraUI keeps your API key only while the page is open and does not leave it in your browser. To save it, use your browser's password manager."
+      "noteKey": "Your API key is erased when you close the browser tab. To save it, use your browser's password manager."
     },
     "budget": {
       "title": "Continue sending to the LLM?",

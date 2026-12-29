@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { AccessibilityStatementRow } from '@/components/ui/accessibility-statement';
 
-const CONTACT_FORM_URL = 'https://contact.kisara-ui.com';
+const CONTACT_FORM_URL = 'https://contact.example.test';
 
 afterEach(cleanup);
 

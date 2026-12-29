@@ -18,7 +18,7 @@ import { useTabsStore } from '@/store/use-tabs-store';
 import { useTagsStore } from '@/store/use-tags-store';
 import {
   comfyRemoteAgreed,
-  isAccepted,
+  hasConsented,
   termsAccepted,
   useTermsStore,
 } from '@/store/use-terms-store';
@@ -104,7 +104,7 @@ export function useComfyConnect(): ComfyConnection {
 
 export function useComfyConnection(): ComfyConnection {
   const connection = useComfyConnect();
-  const accepted = useTermsStore((state) => isAccepted(state.accepted));
+  const accepted = useTermsStore(hasConsented);
   const urls = useComfyTargetsStore((state) => state.urls);
   const tried = useRef(new Set<string>());
   const markedAutoTried = useRef(false);

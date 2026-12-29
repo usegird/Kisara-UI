@@ -29,13 +29,13 @@ async function start(): Promise<void> {
   await initLocale(lang !== null && isLocaleCode(lang) ? lang : undefined);
   document.title = t('gateway.entry.title');
   const root = document.getElementById('entry');
-  if (root !== null) renderEntry(root, params.get('base') ?? '');
+  if (root !== null) renderEntry(root, params.get('base') ?? '', params.get('ticket') ?? '');
 }
 
-function renderEntry(root: HTMLElement, initialUrl: string): void {
+function renderEntry(root: HTMLElement, initialUrl: string, ticket: string): void {
   const opener = openerOf();
   root.append(element('h1', t('gateway.entry.title')));
-  if (opener === null && !import.meta.env.DEV) {
+  if (opener === null ? !import.meta.env.DEV : ticket.length === 0) {
     root.append(element('p', t('gateway.entry.noOpener'), 'error'));
     return;
   }
@@ -57,13 +57,18 @@ function renderEntry(root: HTMLElement, initialUrl: string): void {
   });
   form.addEventListener('submit', (event) => {
     event.preventDefault();
-    submit(form, fields, opener);
+    submit(form, fields, opener, ticket);
   });
   root.append(form);
   (initialUrl.length > 0 ? fields.key : fields.url).focus();
 }
 
-function submit(form: HTMLFormElement, fields: EntryFields, opener: Opener | null): void {
+function submit(
+  form: HTMLFormElement,
+  fields: EntryFields,
+  opener: Opener | null,
+  ticket: string,
+): void {
   const parsed = parseHttpBaseUrl(fields.url.value);
   const key = fields.key.value.trim();
   if (parsed.kind !== 'ok') {
@@ -89,7 +94,7 @@ function submit(form: HTMLFormElement, fields: EntryFields, opener: Opener | nul
     void requestSave(fields.url.value, key);
     checking.replaceWith(doneView());
   });
-  postKeyToOpener(opener, { type: KEY_TYPE, baseUrl: parsed.url, key }, GATEWAY_ORIGIN);
+  postKeyToOpener(opener, { type: KEY_TYPE, baseUrl: parsed.url, key, ticket }, GATEWAY_ORIGIN);
 }
 
 function waitForOutcome(): Promise<LlmKeyOutcome> {

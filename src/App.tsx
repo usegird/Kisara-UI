@@ -8,10 +8,10 @@ import { comfyShell } from '@/components/comfy/shell-parts';
 import { chatShell } from '@/components/llm/shell-parts';
 import { ErrorBoundary } from '@/components/ui/error-boundary';
 import { t } from '@/i18n';
-import { isAccepted, useTermsStore } from '@/store/use-terms-store';
+import { hasConsented, useTermsStore } from '@/store/use-terms-store';
 
 export function App(): React.ReactElement {
-  const accepted = useTermsStore((state) => isAccepted(state.accepted));
+  const accepted = useTermsStore(hasConsented);
   useEffect(() => {
     if (!accepted) moveToWelcome();
   }, [accepted]);

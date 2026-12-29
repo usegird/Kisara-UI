@@ -1,57 +1,131 @@
 # KisaraUI
 
-KisaraUI is a prompt-focused web UI for the [ComfyUI](https://github.com/comfyanonymous/ComfyUI)
-you already run: tag autocomplete, a LoRA browser, saved styles and wildcards. It opens your
-existing workflows and runs entirely in your browser. It has no server of its own.
+KisaraUI is a web UI for chatting with LLMs and generating images with ComfyUI. It runs in your
+browser, and no additional server is needed. Connect it to the LLM server, cloud API or ComfyUI you
+already use. You can use chat alone, image generation alone, or both together.
 
-You can also connect an LLM to edit workflows or to chat. Chat works without ComfyUI.
+KisaraUI is plain HTML and JavaScript, so you can use it without installing anything. The easiest
+way is to open the version served from our CDN:
 
-**[Open KisaraUI](https://kisara-ui.com)** | [Connect to ComfyUI](guide/en/1-5-connect-comfyui.md) | [Guide in Japanese](guide/ja/)
+**<https://kisara-ui.com>**
+
+To run it on your own PC instead, see [Run it locally](#run-it-locally).
+
+[Documentation](guide/en/) | [日本語ガイド](guide/ja/)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="guide/en/images/2-2-reply-dark.jpg">
+  <img src="guide/en/images/2-2-reply-light.jpg" alt="A chat with a character in KisaraUI: the conversation in the middle, the character's image next to it, and the prompt items sent to the LLM on the right">
+</picture>
+
+## Features
+
+### Chat with an LLM
+
+- **Characters:** open Character Card files (PNG or JSON) and show the character's image next to the chat.
+- **Prompt control:** reorder and edit the items sent to the LLM, and check the raw request and token counts.
+- **Dictionaries:** add lore and terms to the request only when their trigger words appear in the chat.
+- **Long text:** plan an outline with the LLM, then write a story or a report along it.
+- **Long chats:** regenerate replies, edit messages, branch a chat, and summarize it when it gets long.
+
+### Generate images with ComfyUI
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="guide/en/images/1-6-workflow-dark.jpg">
   <img src="guide/en/images/1-6-workflow-light.jpg" alt="A workflow open in KisaraUI: prompts and other chosen inputs in a column on the left, the nodes in a list in the middle">
 </picture>
 
-## Features
-
+- **Your existing workflows:** open them, change the values and run them. Nodes are shown as a simple
+  list, so build complex graphs in ComfyUI.
 - **Prompting:** tag autocomplete, `Ctrl` + `Up` / `Down` to change weights, and dialogs to insert
   LoRAs, styles and wildcards.
 - **Chosen inputs in one column:** pick the inputs you change often and keep them next to the workflow.
-- **Workflow edits with an LLM (optional):** ask for a change, review the proposed nodes and values,
-  then accept all of them or one node at a time.
-- **Chat with an LLM (optional):** characters with avatars, and image generation through your
-  ComfyUI workflows.
 
-Nodes are shown as a simple list. Build complex graphs in ComfyUI, then open them here.
+### Use both together
+
+- **Images in a chat:** the LLM writes a prompt, and you check it before your ComfyUI workflow runs.
+- **Workflow edits with an LLM:** ask for a change, review the proposed nodes and values, then accept
+  all of them or one node at a time.
 
 ## Getting started
 
-1. Start ComfyUI with `--enable-cors-header https://kisara-ui.com`. The
-   [connection guide](guide/en/1-5-connect-comfyui.md) shows where to add it.
-2. Open [kisara-ui.com](https://kisara-ui.com) in a browser on the same PC and accept the terms.
-3. Connect to ComfyUI and open a workflow.
+1. Open [kisara-ui.com](https://kisara-ui.com) in a browser and accept the terms.
+2. Connect to what you want to use:
+   - **LLM:** click `+` for a new chat tab. The dialog shows the launch command for a local LLM server.
+     For a cloud service, enter its base URL and API key. See [Connect to an LLM](guide/en/1-3-connect-llm.md).
+   - **ComfyUI:** start ComfyUI with `--enable-cors-header https://kisara-ui.com`, then click `+` for a
+     new image generation tab. See [Connect to ComfyUI](guide/en/1-5-connect-comfyui.md).
+3. Send a message, or open a workflow and run it.
+
+## Run it locally
+
+You can also run KisaraUI on your own PC instead of using kisara-ui.com.
+
+1. Install [Git](https://git-scm.com), [Node.js](https://nodejs.org) 24.22.1 or later, and pnpm:
+
+   ```bash
+   npm install -g pnpm@11.25.0
+   ```
+
+2. Download KisaraUI and start it:
+
+   ```bash
+   git clone https://github.com/usegird/Kisara-UI.git
+   cd Kisara-UI
+   pnpm install --frozen-lockfile
+   pnpm dev
+   ```
+
+3. Open `http://localhost:5173` and check the usage notice. Keep the terminal open while you use KisaraUI.
+4. Connect to what you want to use:
+   - **Local LLM server:** allow requests from `http://localhost:5173`. The connection dialog shows the command.
+   - **Cloud LLM service:** enter the API key in the window that opens from the connection dialog.
+   - **ComfyUI:** start it with `--enable-cors-header http://localhost:5173`.
+
+To update, stop KisaraUI, then run `git pull`, `pnpm install --frozen-lockfile` and `pnpm dev`.
+
+Chats and settings saved in the browser are separate for each address, so those from
+kisara-ui.com do not appear here.
+
+## Deploy it yourself
+
+The origins, the contact link and the terms shown in the app come from a folder outside this repository.
+Set `KISARA_DEPLOYMENT` to its absolute path when you build:
+
+| File | Contents |
+| --- | --- |
+| `deployment.json` | The app origin, the gateway origin (optional), the contact and source URLs, and the revision and dates of your terms |
+| `legal/<locale>/terms.txt`, `legal/<locale>/privacy.txt` | Your own terms and privacy policy |
+| `messages/<locale>.json` | Interface texts you want to replace (optional) |
+
+[`tests/fixtures/deployment`](tests/fixtures/deployment/) is a sample. `pnpm build` writes the app to
+`dist`.
+
+By default, the page that holds API keys (the gateway) is served from the same origin as the app. To keep
+keys out of reach of scripts running in the app, as kisara-ui.com does, set `gatewayOrigin` to a second
+origin, run `pnpm build:gateway` as well, and serve `dist-gateway` from that origin. Otherwise set
+`gatewayOrigin` to `null`.
 
 ## Requirements
 
-- For image generation: ComfyUI 0.4.0 or later. If you open KisaraUI from another address, such as
-  your own deployment, use that address in `--enable-cors-header`. Prefer a specific address over `*`.
+For chat and workflow edits with an LLM:
+
+- An LLM server or service with an OpenAI-compatible Chat Completions API.
+
+For image generation:
+
+- ComfyUI 0.4.0 or later. If you open KisaraUI from another address, such as your own deployment, use
+  that address in `--enable-cors-header`. Prefer a specific address over `*`.
 - For the built-in "SDXL (WebUI like)" workflow: an SDXL checkpoint. LoRA tags and wildcards in the
   prompt need Impact Pack, and Face Detailer also needs Impact Subpack.
 - For tag autocomplete: tags in the KisaraUI tag dictionary, or the tag list from the pysssss
   custom nodes.
-- For chat and workflow edits: an LLM server or service with an OpenAI-compatible Chat Completions API.
 
 KisaraUI is tested in Chrome.
 
 ## Development
 
-```bash
-pnpm install --frozen-lockfile
-pnpm dev
-```
-
-Before sending a change, run:
+Set up KisaraUI as in [Run it locally](#run-it-locally). Before sending a change, run:
 
 ```bash
 pnpm lint && pnpm exec tsc --noEmit && pnpm test && pnpm build
@@ -63,13 +137,13 @@ The Node.js version is pinned in `.nvmrc`, and the package manager is pnpm.
 
 Usegrid institute does not collect personal information through KisaraUI. What you enter stays in your
 browser, or in the user folder of the ComfyUI you connect to, and is sent only to the servers
-you specify. The full privacy policy is shown in the app.
+you specify. The full privacy policy is shown at kisara-ui.com.
 
 ## License
 
 KisaraUI is distributed under the Functional Source License, Version 1.1, MIT Future License
-([FSL-1.1-MIT](LICENSE)). It is source-available, not Open Source. Each version becomes
-available under the MIT License two years after we make it available.
+([FSL-1.1-MIT](LICENSE)). It is source-available. Each version becomes available under
+the MIT License two years after we make it available.
 
 - You may use, modify and redistribute it for any purpose other than a Competing Use. This
   includes internal use at a company and free, non-commercial deployments by individuals.
@@ -82,15 +156,14 @@ Images, text and other content you generate with KisaraUI are not restricted by 
 However, the models you use may have their own licenses or terms, and some of them also cover
 the content you generate. Check the license of each model and comply with it.
 
-The Terms of Service and the Privacy Policy in [`legal/`](legal/) are **not** part of the
-licensed software: they are (c) Usegrid institute, all rights reserved, and apply only to the official
-deployment. If you deploy or redistribute KisaraUI, replace them with your own texts
-(see [`legal/README.md`](legal/README.md)).
+The Terms of Use and the Privacy Policy of kisara-ui.com are not part of this repository. A build you
+make yourself does not include them. If you deploy KisaraUI for others, see
+[Deploy it yourself](#deploy-it-yourself).
 
 ## Contributing and security
 
 - Contributions: see [`CONTRIBUTING.md`](CONTRIBUTING.md). Contributions are accepted under
-  the MIT License.
+  the MIT License, to keep the reserved rights from being spread across many holders.
 - Bug reports and feature requests: open an issue using one of the templates. Issues are
   public: do not post personal information, API keys, or the URLs of your servers, including
   in screenshots.
