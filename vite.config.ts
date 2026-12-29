@@ -139,6 +139,7 @@ export default defineConfig(({ mode }) => {
       include: ['tests/**/*.test.ts', 'tests/**/*.test.tsx'],
       setupFiles: [
         'tests/setup/no-network.ts',
+        'tests/setup/store-guard.ts',
         'tests/setup/locale.ts',
         'tests/setup/tab-ui.ts',
         'tests/setup/target-stores.ts',

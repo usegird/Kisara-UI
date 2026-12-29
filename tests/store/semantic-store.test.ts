@@ -104,6 +104,50 @@ describe('当たり', () => {
     expect(passages[0]?.texts).toHaveLength(2);
   });
 
+  const bookOf = (name: string, count: number) => [
+    {
+      id: name,
+      entries: Array.from({ length: count }, (_, index) =>
+        loreEntry({
+          semantic: true,
+          content: index === 0 ? `treasure of ${name}` : `${name} ${String(index)}`,
+        }),
+      ),
+    },
+  ];
+  const embeddedPassages = () =>
+    port.embedded.filter((item) => item.kind === 'passage').map((item) => item.texts.length);
+
+  it('覚える数の上限を超える辞書でも、使っている間は計算し直さない', async () => {
+    await useSemanticStore.getState().load();
+    const large = bookOf('large', 2_100);
+    await semanticHitsOf(large, talk('treasure?'));
+    await semanticHitsOf(large, talk('Where is the treasure?'));
+    expect(embeddedPassages()).toEqual([2_100]);
+  });
+
+  it('上限を超えたら、長く使っていない文から忘れる', async () => {
+    await useSemanticStore.getState().load();
+    await semanticHitsOf(bookOf('old', 10), talk('treasure?'));
+    await semanticHitsOf(bookOf('used', 10), talk('treasure?'));
+    await semanticHitsOf(bookOf('fill', 1_980), talk('treasure?'));
+    await semanticHitsOf(bookOf('used', 10), talk('the treasure?'));
+    await semanticHitsOf(bookOf('new', 10), talk('treasure?'));
+    await semanticHitsOf(bookOf('used', 10), talk('treasure'));
+    expect(embeddedPassages()).toEqual([10, 10, 1_980, 10]);
+    await semanticHitsOf(bookOf('old', 10), talk('treasure?'));
+    expect(embeddedPassages()).toEqual([10, 10, 1_980, 10, 10]);
+  });
+
+  it('計算を待つ間に別の判定が文を忘れさせても、自分の文で当てる', async () => {
+    await useSemanticStore.getState().load();
+    const [first] = await Promise.all([
+      semanticHitsOf(bookOf('first', 10), talk('treasure?')),
+      semanticHitsOf(bookOf('second', 2_100), talk('treasure?')),
+    ]);
+    expect([...(first?.get('first') ?? [])]).toEqual([0]);
+  });
+
   it('今の発言で当たれば、直前の話題には引かれない', async () => {
     await useSemanticStore.getState().load();
     const messages = [

@@ -7,6 +7,8 @@ export const LEAK_ROUNDS = 10;
 
 export const LEAK_ALLOWANCE = 2;
 
+const realSetTimeout = globalThis.setTimeout;
+
 const SETTLE_MS = 20;
 
 function isCollector(value: unknown): value is () => void {
@@ -19,9 +21,10 @@ export async function collectGarbage(): Promise<void> {
     throw new Error('GC を呼べません（vite.config.ts の test.execArgv に --expose-gc が要る）');
   }
   for (let round = 0; round < 2; round += 1) {
-    await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
+    await new Promise((resolve) => realSetTimeout(resolve, SETTLE_MS));
     gc();
   }
+  await new Promise((resolve) => realSetTimeout(resolve, 0));
 }
 
 export function leakWatch(): LeakWatch {

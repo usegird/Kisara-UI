@@ -144,7 +144,7 @@ const NAMING = [
 ];
 
 const JSDOC_RULES = {
-  'jsdoc/check-tag-names': ['error', { definedTags: ['design', 'measured'], typed: true }],
+  'jsdoc/check-tag-names': ['error', { definedTags: ['design', 'measured', 'bound'], typed: true }],
   'jsdoc/no-types': 'error',
   'jsdoc/no-defaults': 'error',
   'jsdoc/check-param-names': ['error', { disableMissingParamChecks: true }],

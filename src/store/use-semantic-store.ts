@@ -51,7 +51,14 @@ let current: SemanticModel | null = null;
 
 let generic: readonly Float32Array[] = [];
 
-const passages = new Map<string, { readonly vector: Float32Array; readonly baseline: number }>();
+interface Passage {
+  readonly vector: Float32Array;
+  readonly baseline: number;
+}
+
+const PASSAGE_LIMIT = 2_000;
+
+const passages = new Map<string, Passage>();
 
 let generation = 0;
 
@@ -144,18 +151,38 @@ export const useSemanticStore = create<SemanticState>()((set, get) => ({
   },
 }));
 
-async function rememberPassages(targets: readonly SemanticTarget[]): Promise<boolean> {
-  const texts = new Set(targets.map((target) => target.text));
-  const missing = [...texts].filter((text) => !passages.has(text));
-  if (missing.length === 0) return true;
-  const vectors = await embeddingPort().embed(missing, 'passage');
-  if (vectors === null || vectors.length !== missing.length) return false;
-  missing.forEach((text, index) => {
-    const vector = vectors[index];
-    if (vector === undefined) return;
-    passages.set(text, { vector, baseline: baselineOf(vector, generic) });
-  });
-  return true;
+async function passagesOf(
+  targets: readonly SemanticTarget[],
+): Promise<ReadonlyMap<string, Passage> | null> {
+  const used = new Map<string, Passage>();
+  const missing = new Set<string>();
+  for (const { text } of targets) {
+    const known = passages.get(text);
+    if (known === undefined) missing.add(text);
+    else used.set(text, known);
+  }
+  if (missing.size > 0) {
+    const vectors = await embeddingPort().embed([...missing], 'passage');
+    if (vectors === null || vectors.length !== missing.size) return null;
+    [...missing].forEach((text, index) => {
+      const vector = vectors[index];
+      if (vector !== undefined) used.set(text, { vector, baseline: baselineOf(vector, generic) });
+    });
+  }
+  keepRecent(used);
+  return used;
+}
+
+function keepRecent(used: ReadonlyMap<string, Passage>): void {
+  for (const [text, passage] of used) {
+    passages.delete(text);
+    passages.set(text, passage);
+  }
+  const limit = Math.max(PASSAGE_LIMIT, used.size);
+  for (const text of passages.keys()) {
+    if (passages.size <= limit) return;
+    passages.delete(text);
+  }
 }
 
 export function semanticHitsOf(
@@ -173,12 +200,13 @@ export function semanticHitsOf(
 
 async function scoresFor(
   targets: readonly SemanticTarget[],
+  known: ReadonlyMap<string, Passage>,
   text: string,
 ): Promise<SemanticScore[] | null> {
   const [queryVector] = (await embeddingPort().embed([text], 'query')) ?? [];
   if (queryVector === undefined) return null;
   return targets.flatMap((target) => {
-    const passage = passages.get(target.text);
+    const passage = known.get(target.text);
     if (passage === undefined) return [];
     const score = similarity(queryVector, passage.vector) - passage.baseline;
     return [{ sourceId: target.sourceId, index: target.index, score }];
@@ -190,15 +218,16 @@ async function scoreTargets(
   query: SemanticQuery,
 ): Promise<SemanticHits> {
   try {
-    if (!(await rememberPassages(targets))) return NO_SEMANTIC_HITS;
+    const known = await passagesOf(targets);
+    if (known === null) return NO_SEMANTIC_HITS;
     const model = current;
     if (model === null) return NO_SEMANTIC_HITS;
-    const latest = await scoresFor(targets, query.latest);
+    const latest = await scoresFor(targets, known, query.latest);
     if (latest === null) return NO_SEMANTIC_HITS;
     const limit = useSettingsStore.getState().loreSemanticLimit;
     const hits = pickSemanticHits(latest, model.floor, limit);
     if (hits.size > 0 || query.context.length === 0) return hits;
-    const context = await scoresFor(targets, query.context);
+    const context = await scoresFor(targets, known, query.context);
     return context === null
       ? NO_SEMANTIC_HITS
       : pickSemanticHits(context, model.contextFloor, limit);
@@ -221,8 +250,9 @@ export async function nearestLabelOf(
     text: label,
   }));
   try {
-    if (!(await rememberPassages(targets))) return null;
-    const scores = await scoresFor(targets, text);
+    const known = await passagesOf(targets);
+    if (known === null) return null;
+    const scores = await scoresFor(targets, known, text);
     if (scores === null || scores.length === 0) return null;
     const best = scores.reduce((top, item) => (item.score > top.score ? item : top));
     return labels[best.index] ?? null;

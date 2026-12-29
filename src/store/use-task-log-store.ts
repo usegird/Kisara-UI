@@ -148,10 +148,13 @@ registerHolder('task-log', {
             ],
       ),
   release: (keys) => {
+    const releases = (entry: TaskLogEntry): boolean =>
+      entry.raw !== undefined && keys.has(entry.promptId);
     for (const [, store] of useTaskLogStore.entries()) {
+      if (!store.getState().entries.some(releases)) continue;
       store.setState((state) => ({
         entries: state.entries.map((entry) =>
-          keys.has(entry.promptId) ? { ...entry, raw: undefined } : entry,
+          releases(entry) ? { ...entry, raw: undefined } : entry,
         ),
       }));
     }
