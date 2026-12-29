@@ -22,11 +22,11 @@ To run it on your own PC instead, see [Run it locally](#run-it-locally).
 
 ### Chat with an LLM
 
-- **Characters:** open Character Card files (PNG or JSON) and show the character's image next to the chat.
 - **Prompt control:** reorder and edit the items sent to the LLM, and check the raw request and token counts.
 - **Dictionaries:** add lore and terms to the request only when their trigger words appear in the chat.
 - **Long text:** plan an outline with the LLM, then write a story or a report along it.
 - **Long chats:** regenerate replies, edit messages, branch a chat, and summarize it when it gets long.
+- **Characters:** open Character Card files (PNG or JSON) and show the character's image next to the chat.
 
 ### Generate images with ComfyUI
 
@@ -47,7 +47,7 @@ To run it on your own PC instead, see [Run it locally](#run-it-locally).
 - **Workflow edits with an LLM:** ask for a change, review the proposed nodes and values, then accept
   all of them or one node at a time.
 
-## Getting started
+## Getting started (CDN version)
 
 1. Open [kisara-ui.com](https://kisara-ui.com) in a browser and accept the terms.
 2. Connect to what you want to use:
@@ -67,13 +67,14 @@ You can also run KisaraUI on your own PC instead of using kisara-ui.com.
    npm install -g pnpm@11.25.0
    ```
 
-2. Download KisaraUI and start it:
+2. Download KisaraUI, build it and start it:
 
    ```bash
    git clone https://github.com/usegird/Kisara-UI.git
    cd Kisara-UI
    pnpm install --frozen-lockfile
-   pnpm dev
+   pnpm build
+   pnpm preview --port 5173
    ```
 
 3. Open `http://localhost:5173` and check the usage notice. Keep the terminal open while you use KisaraUI.
@@ -82,29 +83,36 @@ You can also run KisaraUI on your own PC instead of using kisara-ui.com.
    - **Cloud LLM service:** enter the API key in the window that opens from the connection dialog.
    - **ComfyUI:** start it with `--enable-cors-header http://localhost:5173`.
 
-To update, stop KisaraUI, then run `git pull`, `pnpm install --frozen-lockfile` and `pnpm dev`.
+To start KisaraUI again later, run only `pnpm preview --port 5173`. To update, stop KisaraUI, run
+`git pull`, `pnpm install --frozen-lockfile` and `pnpm build`, then start it again.
 
-Chats and settings saved in the browser are separate for each address, so those from
-kisara-ui.com do not appear here.
+## Differences from the CDN version
 
-## Deploy it yourself
+A build of this repository differs from [kisara-ui.com](https://kisara-ui.com) in two ways:
 
-The origins, the contact link and the terms shown in the app come from a folder outside this repository.
-Set `KISARA_DEPLOYMENT` to its absolute path when you build:
+- **Documents that are not in this repository:** kisara-ui.com shows its own terms, privacy policy and
+  contact link. They are kept in [another repository](https://github.com/usegird/kisara-ui-policy) and apply
+  only to kisara-ui.com. Without them, KisaraUI shows a usage notice instead.
+- **A separate domain for API keys:** kisara-ui.com serves the page that holds API keys (the gateway) from
+  `gw.kisara-ui.com`, out of reach of scripts running in the app. By default, a build serves it from the
+  same origin as the app.
 
-| File | Contents |
-| --- | --- |
-| `deployment.json` | The app origin, the gateway origin (optional), the contact and source URLs, and the revision and dates of your terms |
-| `legal/<locale>/terms.txt`, `legal/<locale>/privacy.txt` | Your own terms and privacy policy |
-| `messages/<locale>.json` | Interface texts you want to replace (optional) |
+To do the same on your own site, prepare your own versions and point the build to them:
 
-[`tests/fixtures/deployment`](tests/fixtures/deployment/) is a sample. `pnpm build` writes the app to
-`dist`.
+1. Prepare a folder outside this repository. [`tests/fixtures/deployment`](tests/fixtures/deployment/) is a sample.
 
-By default, the page that holds API keys (the gateway) is served from the same origin as the app. To keep
-keys out of reach of scripts running in the app, as kisara-ui.com does, set `gatewayOrigin` to a second
-origin, run `pnpm build:gateway` as well, and serve `dist-gateway` from that origin. Otherwise set
-`gatewayOrigin` to `null`.
+   | File | Contents |
+   | --- | --- |
+   | `deployment.json` | The app origin, the gateway origin, the contact and source URLs, and the revision and dates of your terms |
+   | `legal/<locale>/terms.txt`, `legal/<locale>/privacy.txt` | Your own terms and privacy policy, for every locale in the sample |
+   | `messages/<locale>.json` | Interface texts you want to replace (optional) |
+
+2. To separate the gateway, prepare a second domain and set it as `gatewayOrigin`. Otherwise set
+   `gatewayOrigin` to `null`.
+3. Set the environment variable `KISARA_DEPLOYMENT` to the absolute path of the folder, then build:
+   - `pnpm build` writes the app to `dist`.
+   - `pnpm build:gateway` writes the gateway to `dist-gateway`. Run it only if you set `gatewayOrigin`, and
+     serve the output from that domain.
 
 ## Requirements
 
@@ -125,7 +133,8 @@ KisaraUI is tested in Chrome.
 
 ## Development
 
-Set up KisaraUI as in [Run it locally](#run-it-locally). Before sending a change, run:
+Install KisaraUI as in [Run it locally](#run-it-locally), and use `pnpm dev` to see your changes as you edit.
+Before sending a change, run:
 
 ```bash
 pnpm lint && pnpm exec tsc --noEmit && pnpm test && pnpm build
@@ -158,7 +167,7 @@ the content you generate. Check the license of each model and comply with it.
 
 The Terms of Use and the Privacy Policy of kisara-ui.com are not part of this repository. A build you
 make yourself does not include them. If you deploy KisaraUI for others, see
-[Deploy it yourself](#deploy-it-yourself).
+[Differences from the CDN version](#differences-from-the-cdn-version).
 
 ## Contributing and security
 
