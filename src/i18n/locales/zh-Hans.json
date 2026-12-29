@@ -1075,7 +1075,7 @@
       "startWorkflow": "ComfyUI 工作流",
       "resume": "继续使用",
       "pricingHeading": "费用",
-      "pricing": "KisaraUI 可免费使用。\n用于 LLM 聊天和图像生成的服务器或 API 需自行准备。\n使用外部云服务或 API 时，适用服务提供方的条款和费用。",
+      "pricing": "KisaraUI 可免费使用。\n既可以直接使用本站提供的版本，也可以下载源代码在本地托管。\n用于 LLM 聊天和图像生成推理的服务器或 API 需自行准备。",
       "guide": "文档",
       "source": "源代码",
       "shots": "界面截图",

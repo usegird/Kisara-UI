@@ -1080,7 +1080,7 @@
       "startWorkflow": "ComfyUI workflow",
       "resume": "Resume",
       "pricingHeading": "Pricing",
-      "pricing": "KisaraUI is free to use.\nYou need your own server or API for LLM chat and image generation.\nWhen you use external cloud services or APIs, the service provider's terms and fees apply.",
+      "pricing": "KisaraUI is free to use.\nYou can use it as served from this site, or download the source code and host it locally.\nYou need your own server or API to run inference for LLM chat and image generation.",
       "guide": "Documentation",
       "source": "Source code",
       "shots": "Screenshots",

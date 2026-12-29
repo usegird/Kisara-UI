@@ -40,7 +40,7 @@ function moveToChosenLanguage(): void {
 
 function fillRuntimeParams(): void {
   const values: Readonly<Record<string, string>> = {
-    pageUrl: `${globalThis.location.origin}${globalThis.location.pathname}`,
+    pageUrl: globalThis.location.origin,
     termsRevision: String(TERMS_REVISION),
     termsDate: TERMS_EFFECTIVE_DATE,
     privacyDate: PRIVACY_EFFECTIVE_DATE,

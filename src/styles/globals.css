@@ -214,6 +214,17 @@ body,
   --caution: oklch(0.78 0.15 60);
   --tool-active: oklch(0.72 0.15 250);
   --pane: oklch(0.269 0 0 / 60%);
+  --figure-bg: #121822;
+  --figure-ink: #c9daf0;
+  --figure-muted: #a3b5cd;
+  --figure-box: #1b2431;
+  --figure-device-line: #6690bf;
+  --figure-browser: #26364c;
+  --figure-host-ink: #ec8f8d;
+  --figure-cloud-ink: #d9aea6;
+  --figure-local-ink: #a3c2ea;
+  --figure-arrow: #7fa6d3;
+  --figure-grid: #1b2432;
   --off-band: oklch(1 0 0 / 3%);
   --off-stripe: oklch(1 0 0 / 3%);
   --accent: oklch(0.269 0 0);

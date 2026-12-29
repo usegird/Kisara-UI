@@ -113,6 +113,14 @@ describe('はじめの画面の文言', () => {
     );
   });
 
+  it('配信元のアドレスは、言語の頁でもドメインまでを出す', async () => {
+    window.history.replaceState(null, '', '/ja/?from=test#system');
+    await openPage();
+    const figure = dialog('welcome-system').querySelector('[data-param="pageUrl"]');
+    expect(figure?.textContent).toBe(window.location.origin);
+    window.history.replaceState(null, '', '/');
+  });
+
   it('規約の本文の URL を新しいタブで開くリンクにし、版と日付を実行時に埋める', async () => {
     await openPage();
     const policy = dialog('privacy-view');
