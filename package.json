@@ -1,7 +1,7 @@
 {
   "name": "kisaraui",
   "private": true,
-  "version": "0.6.2",
+  "version": "0.6.3",
   "license": "FSL-1.1-MIT",
   "type": "module",
   "engines": {
